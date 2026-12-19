@@ -751,3 +751,37 @@ footer{background:var(--ink)!important}
 /* hero: calmer headline, single line of gold */
 .hero-hook .rot{display:block;color:var(--acc)}
 @media(min-width:901px){.hero-hook h1{font-size:clamp(2.2rem,3.4vw,3.2rem)}}
+
+/* ================= ATTRACTIVE PASS (still restrained) ================= */
+/* hero: bolder headline, deeper vignette for legibility */
+@media(min-width:901px){
+.hero-hook .hero-copy{max-width:30rem}
+.hero-hook h1{font-size:clamp(2.6rem,4.4vw,4.3rem);line-height:1;letter-spacing:-.015em}
+.hero-hook .rot{font-size:.74em;margin-top:.15em}
+.hero-hook .lead{font-size:1.1rem;max-width:25rem;line-height:1.55}
+.hero-hook .btn{padding:.9rem 1.5rem;font-size:1rem}
+.hero-hook .hero-art::before{background:linear-gradient(90deg,rgba(4,30,24,.78) 0%,rgba(4,30,24,.45) 28%,rgba(4,30,24,0) 52%),linear-gradient(0deg,rgba(4,30,24,.4) 0%,rgba(4,30,24,0) 30%)!important}
+}
+@media(max-width:900px){.hero-hook h1{font-size:clamp(2.4rem,10.5vw,3.2rem)}}
+/* statement band over a real-feeling photo with depth */
+.idea{position:relative;color:#fff;padding:clamp(90px,12vw,170px) 0;background:linear-gradient(90deg,rgba(4,30,24,.88) 0%,rgba(4,30,24,.55) 55%,rgba(4,30,24,.25) 100%),url(img/aerial.jpg) center/cover fixed;overflow:hidden}
+.idea .wrap{position:relative}
+.idea-k{font-weight:700;letter-spacing:.02em;color:var(--acc);margin:0 0 1rem;font-size:1rem}
+.idea h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.04;letter-spacing:-.015em;max-width:15ch;margin:0 0 1.2rem;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.idea-p{font-size:1.2rem;max-width:30rem;margin:0 0 1.8rem;color:rgba(255,255,255,.92)}
+@media(max-width:900px){.idea{background-attachment:scroll;background-position:62% center}.idea h2{max-width:none}}
+/* richer interaction */
+.fork a{transition:transform .35s ease,box-shadow .35s ease}
+.fork a:hover{transform:translateY(-6px);box-shadow:0 26px 50px -20px rgba(8,51,43,.55)}
+.fork img{transition:transform .8s ease}.fork a:hover img{transform:scale(1.06)}
+.mosaic figure{overflow:hidden}.mosaic img{transition:transform .9s ease}.mosaic figure:hover img{transform:scale(1.06)}
+.proj{overflow:hidden}.proj img{transition:transform .9s ease}.proj:hover img{transform:scale(1.05)}
+.post{transition:transform .3s ease,box-shadow .3s ease}.post:hover{transform:translateY(-5px);box-shadow:0 22px 40px -22px rgba(8,51,43,.45)}
+/* depth and polish on cards */
+.prin{box-shadow:none}
+#philosophy .prins{box-shadow:0 30px 60px -34px rgba(8,51,43,.35);border-radius:14px;overflow:hidden}
+.stats{background:linear-gradient(135deg,#08332B 0%,#0B4A40 100%)!important}
+#model{background:linear-gradient(160deg,#0E4A3D 0%,#08332B 100%)!important}
+.stat b{font-weight:400}
+.sec-head h2{font-size:clamp(2.2rem,4.2vw,3.5rem)}
+.btn{border-radius:999px}
