@@ -785,3 +785,68 @@ footer{background:var(--ink)!important}
 .stat b{font-weight:400}
 .sec-head h2{font-size:clamp(2.2rem,4.2vw,3.5rem)}
 .btn{border-radius:999px}
+
+/* ================= LIGHT GREEN PASS + ENHANCED COLOUR GRADE ================= */
+:root{--lg1:#F2F9E2;--lg2:#E1F1BF;--lg3:#CBE6A0;--leaf2:#2E9150;--acc:#F5A300}
+/* every former dark-green band becomes fresh light green with dark type */
+.band-ink,.stats,#model,#day{background:linear-gradient(160deg,var(--lg2) 0%,var(--lg3) 100%)!important;color:var(--ink)!important}
+#model{background:linear-gradient(160deg,#E9F5CF 0%,#D5EAAE 100%)!important}
+#day{background:linear-gradient(160deg,#E4F3C6 0%,#CFE7A6 100%)!important}
+.band-ink h1,.band-ink h2,.band-ink h3,.stats h2{color:var(--ink)!important}
+.band-ink .sec-head p,.band-ink p{color:#35503f!important}
+.stat{border-left-color:rgba(8,51,43,.2)}
+.stat b,.stat:nth-child(n) b{color:var(--leaf2)!important}
+.stat:nth-child(even) b{color:#E08600!important}
+.stat span{color:#2c4a38!important}
+.node,.node.n1,.node.n2,.node.n3,.node.n4{background:#fff!important;border:1px solid rgba(8,51,43,.12)!important;box-shadow:0 14px 30px -22px rgba(8,51,43,.5)}
+.node b{color:var(--leaf2)!important}.node span{color:#3a5645!important}
+.times button{border-color:rgba(8,51,43,.35);color:var(--ink)}
+.times button:hover{border-color:var(--acc)}
+.times button[aria-selected=true]{background:var(--acc)!important;border-color:var(--acc);color:#1d1400}
+#day .daycard h3{color:var(--ink)}#day .daycard p{color:#35503f}
+#day small,#day .note,#day .cap{color:#4d6a57!important}
+/* light statement band over the aerial photo */
+.idea{color:var(--ink);background:linear-gradient(90deg,rgba(242,249,226,.95) 0%,rgba(236,247,212,.82) 42%,rgba(236,247,212,.15) 100%),url(img/aerial.jpg) center/cover fixed}
+.idea h2{color:var(--ink);text-shadow:none}
+.idea-p{color:#2c4a38}
+.idea-k{color:#2E7D32}
+/* header after the hero: light and fresh */
+.nav.stuck{background:rgba(244,250,232,.97)!important;border-bottom:3px solid var(--acc);box-shadow:0 8px 24px -16px rgba(8,51,43,.4)}
+.nav.stuck a:not(.btn),.nav.stuck .brand,.nav.stuck .menu-btn{color:var(--ink)}
+.nav.stuck a[aria-current=page],.nav.stuck ul a.on{color:#B8690A}
+/* footer light green */
+footer{background:linear-gradient(180deg,var(--lg3),#B9DB8A)!important;color:#2c4a38}
+footer .brand,footer h4{color:var(--ink)}footer a:hover{color:#B8690A}
+/* hero overlay: lighter, warmer so the photo glows */
+@media(min-width:901px){.hero-hook .hero-art::before{background:linear-gradient(90deg,rgba(10,45,25,.62) 0%,rgba(10,45,25,.3) 26%,rgba(10,45,25,0) 48%),linear-gradient(0deg,rgba(10,45,25,.25) 0%,rgba(10,45,25,0) 26%)!important}}
+/* enhanced colour grade on photos: richer greens, warm highlights */
+.reel .slide,.hero-hook .reel .slide,.mosaic img,.vx-panel img,.fork img,.proj img,.photo-band img,.netzero>img,.scene img,.sky{filter:saturate(1.28) contrast(1.07) brightness(1.04)!important}
+.idea{background-blend-mode:normal}
+.mosaic figure::before,.proj::before{display:block!important;content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(255,196,60,.14),rgba(40,160,90,.16));mix-blend-mode:soft-light;pointer-events:none}
+.reel::after{display:block!important;content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,rgba(255,190,50,.16),rgba(40,170,95,.16));mix-blend-mode:soft-light;pointer-events:none}
+/* green accents instead of dark */
+.vx-list button[aria-selected=true]{background:var(--leaf2);color:#fff}
+.btn-dark{background:var(--leaf2)}
+.seg input:checked+label{background:var(--leaf2)!important;color:#fff}
+.band-sage,#philosophy{background:#EFF7DD!important}
+#projects{background:#E5F2C9!important}
+.sec-head h2::after{background:var(--acc)!important}
+.band-ink .btn:not(.btn-primary),.idea .btn:not(.btn-primary){color:var(--ink)!important;border-color:var(--ink)!important;background:transparent}
+/* ad-page heroes: light green instead of dark */
+.hero:not(.hero-hook){background:linear-gradient(135deg,#EAF6D2,#D5EAAE)!important;color:var(--ink)}
+.hero:not(.hero-hook) h1{color:var(--ink)}
+.hero:not(.hero-hook) h1 em{color:var(--leaf2);font-style:normal}
+.hero:not(.hero-hook) .lead,.hero:not(.hero-hook) p{color:#2c4a38}
+.hero:not(.hero-hook) .eyebrow{color:#2E7D32}
+.hero:not(.hero-hook) .btn-ghost{color:var(--ink);border-color:var(--ink)}
+.hero:not(.hero-hook) .facts,.hero:not(.hero-hook) .facts span{color:#2c4a38;border-color:rgba(8,51,43,.2)}
+.hero:not(.hero-hook) .facts b{color:#B8690A}
+.hero:not(.hero-hook) .hero-art{background:#CFE7A6}
+.hero:not(.hero-hook) .hero-art::before{background:linear-gradient(90deg,rgba(213,234,174,.55),rgba(213,234,174,0) 35%)!important}
+.hero.bg .hero-art::before{background:linear-gradient(90deg,rgba(234,246,210,.97) 0%,rgba(225,241,191,.86) 46%,rgba(225,241,191,.12) 100%)!important}
+.hero.bg .eyebrow,.hero.bg .kick{color:#2E7D32}
+@media(max-width:900px){.hero.bg .hero-art::before{background:rgba(234,246,210,.9)!important}}
+.nav:not(.stuck) .brand{color:#fff}
+body:not(:has(.hero-hook)) .nav:not(.stuck) .brand{color:var(--ink);text-shadow:none}
+body:not(:has(.hero-hook)) .nav:not(.stuck) .btn{text-shadow:none}
+.nav .btn,.nav .btn-primary{text-shadow:none!important}
