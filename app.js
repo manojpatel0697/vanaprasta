@@ -54,12 +54,10 @@
     if (mode === 'book') {
       return '<div class="fields bk">' +
         '<div class="seg" role="radiogroup" aria-label="I am interested in"><input type="radio" name="who' + id + '" id="wm' + id + '" value="member" checked><label for="wm' + id + '">I want to live here</label><input type="radio" name="who' + id + '" id="wd' + id + '" value="dev"><label for="wd' + id + '">I want to build one</label></div>' +
-        '<fieldset class="chipset"><legend>Preferred day</legend>' + chips('day', id, ['Today', 'Tomorrow', 'This weekend', 'Next week'], 2) + '</fieldset>' +
-        '<fieldset class="chipset"><legend>Preferred time</legend>' + chips('time', id, ['Morning', 'Afternoon', 'Evening'], 1) + '</fieldset>' +
         '<div class="row"><div class="field"><label for="n' + id + '">Your name</label><input id="n' + id + '" name="name" autocomplete="name" required><div class="err" data-e="name"></div></div>' +
         '<div class="field"><label for="p' + id + '">Mobile number</label><input id="p' + id + '" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" required><div class="err" data-e="phone"></div></div></div>' +
-        '<button class="btn btn-primary" type="submit">Request my slot</button><small>Our team will contact you to confirm the time. Nothing is booked until then.</small></div>' +
-        '<div class="thanks" role="status" aria-live="polite"><h3>Slot requested.</h3><p>Our team will confirm the time with you.</p></div>';
+        '<button class="btn btn-primary" type="submit">Contact me</button><small>We use your details only so our team can contact you.</small></div>' +
+        '<div class="thanks" role="status" aria-live="polite"><h3>Thank you.</h3><p>Our team will contact you.</p></div>';
     }
     var both = mode === 'both' || mode === 'book';
     var seg = both
@@ -174,11 +172,11 @@
   var stage = document.getElementById('stage');
   if (stage) {
     var stops = [
-      { t: '6:00 am', h: 6, title: 'Walk the Discovery Trail', text: 'Cool air, birdsong and a slow loop around the farm and the lake.' },
-      { t: '8:30 am', h: 8.5, title: 'Harvest in the greenhouse', text: 'Pick what is ripe from the hydroponic and aquaponic beds, then eat it together.' },
-      { t: '11:00 am', h: 11, title: 'Farm walk or a check-up', text: 'A guided farm walk, a Berry to Bake class, or an outpatient visit at Namma Clinic.' },
-      { t: '1:00 pm', h: 13, title: 'Long community lunch', text: 'A shared lunch of food grown on the estate.' },
-      { t: '5:30 pm', h: 17.5, title: 'Water, shade and mind games', text: 'Evenings are for company and mind games, or for sitting quietly by the water.' }
+      { t: '6:00 am', h: 6, title: 'Sunrise over the community', text: 'Cool air and birdsong, with the farm and the lake coming into view.' },
+      { t: '8:30 am', h: 8.5, title: 'Morning walk in the paddy', text: 'A walk along the fields and the Discovery Trail before the day warms up.' },
+      { t: '11:00 am', h: 11, title: 'Harvest in the greenhouse', text: 'Pick what is ripe from the hydroponic and aquaponic beds. A guided farm walk or a Berry to Bake class is also on offer.' },
+      { t: '1:00 pm', h: 13, title: 'Community lunch', text: 'A shared lunch of food grown on the estate.' },
+      { t: '5:30 pm', h: 17.5, title: 'Evening by the water', text: 'Time for company and mind games, or for sitting by the water.' }
     ];
     var sun = document.getElementById('sunG'), skies = stage.querySelectorAll('.sky');
     var tabs = document.querySelectorAll('.times button'), card = document.getElementById('daycard');

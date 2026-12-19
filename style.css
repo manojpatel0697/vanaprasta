@@ -711,3 +711,43 @@ main>section,.band{overflow-x:clip}
 .nav.stuck{animation:navin .35s ease both}
 @keyframes navin{from{transform:translateY(-100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.nav.stuck{animation:none}}
+
+/* ================= RESTRAINT PASS: calmer, more professional ================= */
+:root{--acc:#F2A61F}
+/* buttons: flat, one accent */
+.btn-primary{background:var(--acc)!important;color:#1d1400!important;box-shadow:none!important}
+.btn-primary:hover{filter:none;background:#FFB92E!important;transform:none}
+.btn-dark{background:var(--ink)}
+.times button[aria-selected=true]{background:var(--acc);color:#1d1400}
+.vx-list button[aria-selected=true]{background:var(--ink)}
+/* natural photos: no extra grading or tints */
+.reel .slide,.mosaic img,.vx-panel img,.fork img,.proj img,.photo-band img,.netzero>img,.scene img,.hero-hook .reel .slide{filter:none!important}
+.mosaic figure::before,.proj::before,.reel::after{display:none!important}
+.reel-cap,.hero-hook::after{display:none!important}
+/* bands: three colours only (deep green, cream, white) */
+.stats,#model,#day{background:var(--ink)!important}
+#model{background:var(--ink-2)!important}
+#philosophy,#life,#projects,#journal,#join.band{background:#FBF6E9!important;background-image:none!important}
+#verticals{background:#fff!important;background-image:none!important}
+#journal{background:#fff!important}
+footer{background:var(--ink)!important}
+.band-mist,.band-sage{background-image:none}
+/* one accent line under headings, not a rainbow */
+.band-mist .sec-head h2::after,.band-sage .sec-head h2::after,.band-ink .sec-head h2::after,.sec-head h2::after{background:var(--acc)!important;width:56px;height:4px}
+.bk-wrap{background:#fff;border-image:none;border-top:5px solid var(--acc);border-radius:0}
+.tier:nth-child(n),.persona:nth-child(n){border-top:5px solid var(--acc)}
+.node.n1,.node.n2,.node.n3,.node.n4{background:rgba(255,255,255,.07)}
+.prin:nth-child(n){background:#fff;color:var(--text)}
+.prin:nth-child(n) h3{color:var(--ink)}.prin:nth-child(n) p{color:var(--muted)}
+.post .tag,.post:nth-child(n) .tag{background:#EEF3E4;color:var(--ink)}
+/* numbers: quieter, one colour */
+.stat b{font-size:clamp(2.8rem,5vw,4.2rem)!important;color:var(--acc)!important}
+.stat:nth-child(n){--c:var(--acc)!important}
+/* section type scale back to something measured */
+.sec-head h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;letter-spacing:-.01em}
+.band{padding-block:clamp(64px,8vw,110px)}
+/* no scroll-in animation on every block */
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+/* hero: calmer headline, single line of gold */
+.hero-hook .rot{display:block;color:var(--acc)}
+@media(min-width:901px){.hero-hook h1{font-size:clamp(2.2rem,3.4vw,3.2rem)}}
