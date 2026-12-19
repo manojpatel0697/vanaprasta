@@ -659,7 +659,7 @@ footer{background:linear-gradient(180deg,#06343C,#041F24)!important}
 .hero-hook .glance span,.hero-hook .glance b{text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 14px rgba(0,0,0,.6)}
 .hero-hook .pill{background:rgba(0,0,0,.28);backdrop-filter:blur(6px)}
 .hero-hook .btn.ghost,.hero-hook .btn-ghost{background:rgba(0,0,0,.25)}
-body:not(.stuck) .nav,.nav:not(.stuck){background:transparent!important;box-shadow:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important}
+.nav:not(.stuck){background:transparent!important;box-shadow:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important}
 .nav:not(.stuck) a,.nav:not(.stuck) .logo,.nav:not(.stuck) .brand{text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 14px rgba(0,0,0,.5)}
 @media(min-width:901px){.hero-hook h1{font-size:clamp(3rem,7.4vw,7.2rem)}}
 @media(max-width:900px){.hero-hook .hero-art::before{background:linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.25) 100%)!important}}
@@ -707,3 +707,7 @@ main>section,.band{overflow-x:clip}
 /* readable text on the two choice cards */
 .fork a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,28,24,.9) 0%,rgba(5,28,24,.62) 50%,rgba(5,28,24,.12) 100%)}
 .fork h3,.fork p{text-shadow:0 1px 6px rgba(0,0,0,.55)}
+/* header appears once the hero has passed */
+.nav.stuck{animation:navin .35s ease both}
+@keyframes navin{from{transform:translateY(-100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.nav.stuck{animation:none}}

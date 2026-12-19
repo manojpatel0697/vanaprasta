@@ -34,7 +34,7 @@
   }
   var navEl = document.querySelector('.nav');
   if (navEl) {
-    var onScroll = function () { navEl.classList.toggle('stuck', window.scrollY > 90); };
+    var onScroll = function () { var h = document.querySelector('.hero'); var t = h ? Math.max(90, h.offsetHeight - 80) : 90; navEl.classList.toggle('stuck', window.scrollY > t); };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
   var mb = document.querySelector('.menu-btn'), nl = document.querySelector('.nav ul');
