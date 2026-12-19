@@ -13,9 +13,9 @@ import { pageMetadata } from '@/lib/metadata';
 import { FaqData } from '@/components/site/StructuredData';
 
 export const metadata = pageMetadata({
-  title: 'Join Vanaprastha | A farming community for your retirement',
-  description: 'Join the interest list for Vanaprastha, a self-sufficient farming community for retirement: your own food, power and water, an on-site clinic and neighbours who chose the same life.',
-  path: '/members', img: 'lunch.jpg',
+  title: 'Join Vanaprastha | A farming community for your family',
+  description: 'Join the interest list for Vanaprastha, a self-sufficient farming community for people aged 25 to 60 and their families: your own food, power and water, an on-site clinic and neighbours who chose the same life.',
+  path: '/members', img: 'lunch',
 });
 
 export default function MembersPage() {
@@ -24,11 +24,11 @@ export default function MembersPage() {
       <SiteHeader lite cta={{ href: '#join', label: 'Join the interest list' }} />
       <main id="main">
         <section className="hero bg">
-          <div className="hero-art"><Photo img="pond.jpg" alt="" priority style={{ objectPosition: '50% 45%' }} /></div>
+          <div className="hero-art"><Photo img="pond" alt="" priority style={{ objectPosition: '50% 45%' }} /></div>
           <div className="hero-copy">
-            <p className="eyebrow">For retirees and their families</p>
-            <h1>Retire among fields <em>and good company.</em></h1>
-            <p className="lead">Vanaprastha is a self-sufficient farming community for retirement. A planned community with farm plots, Earth Nest homes, a 10-bed clinic and neighbours who chose the same way of living. Membership details are shared when you get in touch.</p>
+            <p className="eyebrow">For people aged 25 to 60 and their families</p>
+            <h1>Raise your family among fields <em>and good company.</em></h1>
+            <p className="lead">Vanaprastha is a self-sufficient farming community for younger families and working people. A planned community with farm plots, Earth Nest homes, a 10-bed clinic and neighbours who chose the same way of living. Membership details are shared when you get in touch.</p>
             <div className="hero-cta"><a className="btn btn-primary" href="#join">Join the interest list</a><a className="btn btn-ghost" href="#inside">See what is inside</a></div>
             <div className="facts f4"><span>Created by <b>Sathyakkam V</b></span><span>Built on <b>Prakriti</b></span><span><b>10</b> verticals</span><span><b>2</b> communities planned</span></div>
           </div>
@@ -44,7 +44,7 @@ export default function MembersPage() {
           </div>
         </section>
 
-        <section className="photo-band"><Photo sizes="100vw" img="lunch.jpg" alt="Friends in their sixties and seventies laughing over a shared meal under a banyan tree" /><div className="cap"><p>Life in the community</p></div></section>
+        <section className="photo-band"><Photo sizes="100vw" img="lunch" alt="Neighbours of different ages laughing over a shared meal under a banyan tree" /><div className="cap"><p>Life in the community</p></div></section>
 
         <section className="band band-sage" id="inside">
           <div className="wrap">

@@ -3,10 +3,11 @@ import type { CSSProperties, ReactNode } from 'react';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { Photo } from './Photo';
+import type { PhotoName } from '@/lib/photos';
 
 type Props = {
   eyebrow: string; title: string; lead: string;
-  img: string; position?: string;
+  img: PhotoName; position?: string;
   actions?: ReactNode; children: ReactNode;
 };
 
@@ -46,7 +47,7 @@ export function InfoCards({ items }: { items: readonly { title: string; text: st
   return <div className="personas">{items.map(({ title, text }) => <div className="persona" key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>;
 }
 
-export function Split({ img, alt, flip, children }: { img: string; alt: string; flip?: boolean; children: ReactNode }) {
+export function Split({ img, alt, flip, children }: { img: PhotoName; alt: string; flip?: boolean; children: ReactNode }) {
   return <div className={flip ? 'wrap split flip' : 'wrap split'}><div className="split-copy">{children}</div><Photo img={img} alt={alt} /></div>;
 }
 

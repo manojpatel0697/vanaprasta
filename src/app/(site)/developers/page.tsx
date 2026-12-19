@@ -13,8 +13,8 @@ import { PhoneItem } from '@/components/site/PhoneLinks';
 
 export const metadata = pageMetadata({
   title: 'License the Vanaprastha model | For developers and landowners',
-  description: 'License the Vanaprastha model for self-sufficient retirement communities. Choose concept only, concept plus know-how, or full execution on your land.',
-  path: '/developers', img: 'aerial.jpg',
+  description: 'License the Vanaprastha model for self-sufficient farming communities for people aged 25 to 60 and their families. Choose concept only, concept plus know-how, or full execution on your land.',
+  path: '/developers', img: 'aerial',
 });
 
 function ComparisonCell({ value }: { value: boolean | string }) {
@@ -35,7 +35,7 @@ export default function DevelopersPage() {
             <div className="hero-cta"><a className="btn btn-primary" href="#join">Talk about my project</a><a className="btn btn-ghost" href="#tiers">See the three tiers</a></div>
             <div className="facts"><span>Created by <b>Sathyakkam V</b></span><span><b>10</b> verticals</span><span><b>3</b> licensing tiers</span></div>
           </div>
-          <div className="hero-art"><Photo img="aerial.jpg" alt="Farming community at sunrise with solar-roofed cottages and crop rows" style={{ objectPosition: '50% 55%' }} priority /></div>
+          <div className="hero-art"><Photo img="aerial" alt="Farming community at sunrise with solar-roofed cottages and crop rows" style={{ objectPosition: '50% 55%' }} priority /></div>
         </section>
 
         <section className="band band-mist" id="why">

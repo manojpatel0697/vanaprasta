@@ -6,19 +6,19 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata({
   title: 'Prakriti Resort | Vanaprastha',
   description: 'Prakriti is the proposed 50-key net-zero farm resort at Vanaprastha, with a spa, farm-to-table restaurant and space for small retreats.',
-  path: '/resort', img: 'resort-lake.jpg',
+  path: '/resort', img: 'resort-lake',
 });
 
 export default function ResortPage() {
   return (
     <InnerPage
       eyebrow="Proposed, at the planning stage" title="Prakriti Resort"
-      lead="A resort on a working farm, where you can stay, eat well and rest on the land itself."
-      img="resort-lake.jpg" position="50% 40%" actions={<><a className="btn btn-primary" href="#inside">See what is planned</a></>}
+      lead="A resort on a working farm, where families, couples and friends can stay, eat well and rest on the land itself."
+      img="resort-lake" position="50% 40%" actions={<><a className="btn btn-primary" href="#inside">See what is planned</a></>}
     >
       <FactBand facts={RESORT_FACTS} />
       <section className="band band-mist">
-        <Split img="resort-reception.jpg" alt="An open reception hall with a stone desk and cane lamps">
+        <Split img="resort-reception" alt="An open reception hall with a stone desk and cane lamps">
           <h2>Stay on a farm. Rest in nature.</h2>
           <p>Prakriti is planned as a place to stay on a working farm, visit the spa, share a meal and spend an evening outdoors.</p>
           <p>It will welcome plot owners and public guests alike. It is meant to earn income for the farming community, as an extension of the farm and not a separate luxury enclave.</p>

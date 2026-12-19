@@ -6,14 +6,14 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata({
   title: 'Journal | Vanaprastha',
   description: 'Notes from Vanaprastha on farming, philosophy, the land and the way of living.',
-  path: '/journal', img: 'journal.jpg',
+  path: '/journal', img: 'journal',
 });
 
 export default function JournalPage() {
   return (
     <InnerPage
       eyebrow="Journal" title="Notes from the farm" lead="On farming, philosophy, the land and the life we are building together."
-      img="journal.jpg" position="76% 15%"
+      img="journal" position="76% 15%"
     >
       <section className="band band-mist">
         <div className="wrap"><div className="sec-head"><h2>Articles</h2><p>For shorter updates, follow <InstagramLink /></p></div><ArticleCards /></div>

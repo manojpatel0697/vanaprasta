@@ -25,7 +25,7 @@ export function SiteFooter({ withLinks }: { withLinks?: boolean }) {
           </>
         )}
         <div className="legal-links">{LEGAL_LINKS.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}<CookieSettings /></div>
-        <p className="copy">&copy; <CurrentYear built={new Date().getFullYear()} /> {BUSINESS.legalName ?? 'Vanaprastha'}. Images are illustrative and show the intended way of life, not a finished project.{BUSINESS.address && ` ${BUSINESS.address}.`}{BUSINESS.gstin && ` GSTIN: ${BUSINESS.gstin}.`}{BUSINESS.reraNumber && ` RERA registration: ${BUSINESS.reraNumber}.`}</p>
+        <p className="copy">&copy; <CurrentYear built={new Date().getFullYear()} /> {BUSINESS.legalName}. Images are illustrative and show the intended way of life, not a finished project.{BUSINESS.reraNumber && ` RERA registration: ${BUSINESS.reraNumber}.`}</p>
       </div>
     </footer>
   );

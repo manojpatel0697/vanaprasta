@@ -6,9 +6,9 @@ type LegalPage = { title: string; description: string; sections: LegalSection[] 
 
 export const LEGAL_UPDATED = '19 December 2026';
 
-const us = BUSINESS.legalName ?? 'Vanaprastha';
+const us = BUSINESS.legalName;
 const trackers = ANALYTICS_ID ? 'Meta and Google' : 'Meta';
-const contact = `Write to ${CONTACT_EMAIL}${BUSINESS.address ? `, or to ${us}, ${BUSINESS.address}` : ''}.`;
+const contact = `Write to ${CONTACT_EMAIL}.`;
 
 export const PRIVACY: LegalPage = {
   title: 'Privacy policy',
@@ -30,7 +30,7 @@ export const PRIVACY: LegalPage = {
     { title: 'How long we keep it', paragraphs: ['We keep your enquiry while we are in conversation with you about Vanaprastha. We delete it when you ask us to, unless the law requires us to keep it. Deleted details can remain in automatic backups for up to 35 days.'] },
     { title: 'Your choices and rights', paragraphs: [`You can ask to see, correct or delete your details, withdraw your consent, or name someone to act for you if you die or cannot act yourself. ${contact} If you are not satisfied with our answer, you can complain to the Data Protection Board of India.`] },
     { title: 'How to have your details deleted', paragraphs: [`Email ${CONTACT_EMAIL} with the subject "Delete my details" and the mobile number you used in the form, so that we can find your enquiry. We will confirm when it is done.`] },
-    { title: 'Complaints', paragraphs: [`${BUSINESS.grievanceOfficer ? `Our grievance officer is ${BUSINESS.grievanceOfficer}. ` : ''}If you have a complaint about how we handle your details, email ${CONTACT_EMAIL} with the subject "Grievance".`] },
+    { title: 'Complaints', paragraphs: [`If you have a complaint about how we handle your details, email ${CONTACT_EMAIL} with the subject "Grievance".`] },
     { title: 'Enquiring for someone else', paragraphs: ['If you enquire for a parent or relative, please give your own contact details, and tell us about them only with their agreement. This website is meant for adults.'] },
     { title: 'Security and changes', paragraphs: ['Details are encrypted when they are sent to this website and when they are stored in our database. If we change this policy, we will publish the new version here with a new date.'] },
   ],
