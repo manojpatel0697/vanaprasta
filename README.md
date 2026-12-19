@@ -72,7 +72,7 @@ visitor -> CloudFront -> S3            images, scripts, styles
 | --- | --- |
 | `src/content` | All text and lists shown on the public pages |
 | `src/components` | Interface |
-| `public/img` | Photos. Run `npm run photos` after adding or changing one: it makes the smaller copies that phones load |
+| `photos` | Original photos and logos. Run `npm run photos` after adding or changing one: it makes the WebP copies in `public/img` that visitors load |
 | `src/lib` | Lead rules, shared by browser and server |
 | `src/server` | Email and the backup copy |
 | `lambda/handler.mjs` | Connects API Gateway to the Next.js server |

@@ -15,7 +15,7 @@ export const RESORT_AMENITIES = [
 ] as const;
 
 export const RESORT_PHOTOS = [
-  { img: 'resort-reception.jpg', alt: 'An open reception hall with a stone desk and cane lamps', caption: 'A warm welcome' },
-  { img: 'resort-garden.jpg', alt: 'A tiled cottage beside a garden at sunset', caption: 'Rooms in the garden' },
-  { img: 'berry-farm.jpg', alt: 'Rows of blueberry bushes beside a tiled cottage', caption: 'On a working farm' },
+  { img: 'resort-reception', alt: 'An open reception hall with a stone desk and cane lamps', caption: 'A warm welcome' },
+  { img: 'resort-garden', alt: 'A tiled cottage beside a garden at sunset', caption: 'Rooms in the garden' },
+  { img: 'berry-farm', alt: 'Rows of blueberry bushes beside a tiled cottage', caption: 'On a working farm' },
 ] as const;

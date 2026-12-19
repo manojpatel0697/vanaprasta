@@ -1,6 +1,6 @@
 /* Logo, menu, footer and the dedicated pages. Loaded after globals.css, which holds the approved design. */
-.brand-logo{display:block;width:213px;height:46px;background:currentColor;-webkit-mask:url(/img/s/logo.webp) left center/contain no-repeat;mask:url(/img/s/logo.webp) left center/contain no-repeat}
-.brand-logo.with-tagline{width:min(270px,100%);height:84px;-webkit-mask-image:url(/img/s/logo-tagline.webp);mask-image:url(/img/s/logo-tagline.webp)}
+.brand-logo{display:block;width:213px;height:46px;background:currentColor;-webkit-mask:url(/img/logo.webp) left center/contain no-repeat;mask:url(/img/logo.webp) left center/contain no-repeat}
+.brand-logo.with-tagline{width:min(270px,100%);height:84px;-webkit-mask-image:url(/img/logo-tagline.webp);mask-image:url(/img/logo-tagline.webp)}
 .nav:not(.stuck) .brand{filter:drop-shadow(0 1px 5px rgba(0,0,0,.45))}
 body:not(:has(.hero-hook,.page-hero,.done)) .nav:not(.stuck) .brand{filter:none}
 .nav ul{gap:1.5rem}

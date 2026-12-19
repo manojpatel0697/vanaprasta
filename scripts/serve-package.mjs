@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { startLocalAws } from './local-aws.mjs';
 
 const PORT = Number(process.env.E2E_PORT ?? 4100);
-const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 
 const outbox = [];
 const aws = await startLocalAws((email) => outbox.push(email));

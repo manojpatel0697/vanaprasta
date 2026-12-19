@@ -1,10 +1,11 @@
 import { BUSINESS, CONTACT_EMAIL, INSTAGRAM, SITE_URL } from '@/content/site';
+import { photoUrl, type PhotoName } from '@/lib/photos';
 
 const address = (path: string) => `${SITE_URL ?? ''}${path}`;
 
 const ORGANIZATION = {
-  '@type': 'Organization', name: BUSINESS.legalName ?? 'Vanaprastha', url: address('/'), logo: address('/img/brand/logo.png'),
-  email: CONTACT_EMAIL, telephone: BUSINESS.phone, address: BUSINESS.address, sameAs: [INSTAGRAM.url],
+  '@type': 'Organization', name: BUSINESS.legalName, url: address('/'), logo: address('/img/logo.webp'),
+  email: CONTACT_EMAIL, telephone: BUSINESS.phone, sameAs: [INSTAGRAM.url],
   founder: { '@type': 'Person', name: 'Sathyakkam V' },
 };
 
@@ -24,10 +25,10 @@ export const FaqData = ({ items }: { items: readonly { q: string; a: string }[] 
   }} />
 );
 
-type ArticleProps = { slug: string; title: string; summary: string; date: string; img: string };
+type ArticleProps = { slug: string; title: string; summary: string; date: string; img: PhotoName };
 export const ArticleData = ({ slug, title, summary, date, img }: ArticleProps) => (
   <StructuredData data={{
     '@type': 'Article', headline: title, description: summary, datePublished: new Date(`${date} UTC`).toISOString().slice(0, 10),
-    image: address(`/img/${img}`), mainEntityOfPage: address(`/journal/${slug}`), author: ORGANIZATION, publisher: ORGANIZATION,
+    image: address(photoUrl(img)), mainEntityOfPage: address(`/journal/${slug}`), author: ORGANIZATION, publisher: ORGANIZATION,
   }} />
 );

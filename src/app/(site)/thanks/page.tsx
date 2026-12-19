@@ -16,7 +16,7 @@ export default function ThanksPage() {
       <SiteHeader lite cta={{ href: '/', label: 'Back to home' }} />
       <main id="main">
         <section className="done">
-          <div className="bg"><Photo img="couple.jpg" alt="" style={{ objectPosition: '50% 35%' }} /></div>
+          <div className="bg"><Photo img="family" alt="" style={{ objectPosition: '84% 40%' }} /></div>
           <div className="box">
             <div className="tick"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 21l8 8 14-17" /></svg></div>
             <h1>Thank you. We have your details.</h1>

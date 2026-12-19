@@ -18,7 +18,7 @@ test('the short form on the home page sends a lead and shows the thank-you page'
 });
 
 test('the member form keeps the ad source from an earlier page', async ({ page }) => {
-  await page.goto('/?utm_campaign=retire');
+  await page.goto('/?utm_campaign=family');
   await page.locator('.fork a[href="/members"]').click();
   await expect(page).toHaveURL(/\/members$/);
   const form = page.locator('#join form');
@@ -30,7 +30,7 @@ test('the member form keeps the ad source from an earlier page', async ({ page }
   const request = sent(page);
   await form.getByRole('checkbox').check();
   await form.getByRole('button', { name: 'Join the interest list' }).click();
-  expect(await request).toMatchObject({ mode: 'member', age: '45 to 54', utm_campaign: 'retire' });
+  expect(await request).toMatchObject({ mode: 'member', age: '45 to 54', utm_campaign: 'family' });
   await expect(page).toHaveURL(/\/thanks$/);
 });
 

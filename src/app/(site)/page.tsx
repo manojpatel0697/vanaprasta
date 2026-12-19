@@ -18,9 +18,9 @@ import { OrganizationData } from '@/components/site/StructuredData';
 import { PhoneItem } from '@/components/site/PhoneLinks';
 
 export const metadata = pageMetadata({
-  title: 'Vanaprastha | A farming community for retirement',
-  description: 'Vanaprastha is a replicable model for self-sufficient, retirement-oriented farming communities, built on the Prakriti philosophy. A concept by Sathyakkam V.',
-  path: '/', img: 'couple.jpg',
+  title: 'Vanaprastha | A farming community for families',
+  description: 'Vanaprastha is a replicable model for self-sufficient farming communities for people aged 25 to 60 and their families, built on the Prakriti philosophy. A concept by Sathyakkam V.',
+  path: '/', img: 'family',
 });
 
 export default function HomePage() {
@@ -31,7 +31,7 @@ export default function HomePage() {
         <section className="hero hero-hook">
           <div className="hero-copy">
             <h1>Leave the noise behind. <span className="rot" id="rot"><span className="on">Wake to birdsong.</span></span></h1>
-            <p className="lead">A farming village planned for retirement, with fields, forest and a lake.</p>
+            <p className="lead">A farming village for people aged 25 to 60 and their families, with fields, forest and a lake.</p>
             <div className="hero-cta"><a className="btn btn-primary" href="#book">Book a conversation</a><a className="btn btn-ghost" href="#life">Explore village life</a></div>
           </div>
           <HeroReel />
@@ -39,7 +39,7 @@ export default function HomePage() {
 
         <section className="bookbar" id="book">
           <div className="wrap bk-wrap">
-            <div className="bk-copy"><h2>Talk to our team</h2><p>Whether you want to live in a farming community or build one on your land, leave your details. Our team will contact you.</p></div>
+            <div className="bk-copy"><h2>Talk to our team</h2><p>Whether you want to bring your family to a farming community or build one on your land, leave your details. Our team will contact you.</p></div>
             <LeadForm variant="book" />
           </div>
         </section>
@@ -58,7 +58,7 @@ export default function HomePage() {
           <div className="wrap">
             <p className="idea-k">The Vanaprastha idea</p>
             <h2>Farming is the foundation of every community we plan.</h2>
-            <p className="idea-p">Fields, forest and a lake at the centre. Homes, a clinic and shared spaces around them.</p>
+            <p className="idea-p">Fields, forest and a lake at the centre. Around them, homes for young families and working people, a clinic and shared spaces.</p>
             <a className="btn btn-primary" href="#philosophy">Read the Prakriti philosophy</a>
           </div>
         </section>
@@ -67,8 +67,8 @@ export default function HomePage() {
           <div className="wrap">
             <div className="sec-head"><h2>Which describes you?</h2></div>
             <div className="fork">
-              <Link href="/members" className="f-member"><Photo img="lunch.jpg" alt="" /><h3>I want to live here</h3><p>Join the interest list for a permanent home in a farming community built for retirement.</p><span className="go">See membership</span></Link>
-              <Link href="/developers" className="f-dev"><Photo img="aerial.jpg" alt="" style={{ objectPosition: '30% 50%' }} /><h3>I want to build one</h3><p>License the Vanaprastha model for your land or project, at the level of support you need.</p><span className="go">See the tiers</span></Link>
+              <Link href="/members" className="f-member"><Photo img="lunch" alt="" /><h3>I want to live here</h3><p>Join the interest list for a permanent home in a farming community, for you and your family.</p><span className="go">See membership</span></Link>
+              <Link href="/developers" className="f-dev"><Photo img="aerial" alt="" style={{ objectPosition: '30% 50%' }} /><h3>I want to build one</h3><p>License the Vanaprastha model for your land or project, at the level of support you need.</p><span className="go">See the tiers</span></Link>
             </div>
           </div>
         </section>
@@ -102,7 +102,7 @@ export default function HomePage() {
 
         <section className="band band-mist gallery-band" id="life">
           <div className="wrap">
-            <div className="sec-head"><h2>Explore village life</h2><p>Guided farm walks, harvest days, Berry to Bake classes and the Discovery Trail.</p></div>
+            <div className="sec-head"><h2>Explore village life</h2><p>Guided farm walks, harvest days, Berry to Bake classes and the Discovery Trail, to enjoy with your family and neighbours.</p></div>
             <div className="mosaic">
               {GALLERY.map(({ slot, img, alt, position, caption }) => (
                 <figure className={slot} key={slot}><Photo img={img} alt={alt} style={{ objectPosition: position }} /><figcaption>{caption}</figcaption></figure>
@@ -114,7 +114,7 @@ export default function HomePage() {
         <DayExplorer />
 
         <section className="netzero cut" id="netzero" style={{ clipPath: 'polygon(0 var(--cut),100% 0,100% 100%,0 100%)', marginTop: 'calc(var(--cut) * -1)' }}>
-          <Photo sizes="(max-width: 600px) 200vw, 100vw" img="aerial.jpg" alt="Farming community at sunrise with solar-roofed cottages, crop rows and a rainwater lake" style={{ objectPosition: '50% 60%' }} />
+          <Photo sizes="(max-width: 600px) 200vw, 100vw" img="aerial" alt="Farming community at sunrise with solar-roofed cottages, crop rows and a rainwater lake" style={{ objectPosition: '50% 60%' }} />
           <div className="wrap"><div className="nz-grid">
             <h2>Net-Zero Aim: powered by the sun, watered by the rain.</h2>
             <ul className="nz-list"><li>Solar energy, with floating solar on the lake</li><li>Solar street lights through the community</li><li>Rainwater harvesting</li><li>A biogas plant and biochar production</li></ul>
@@ -125,8 +125,8 @@ export default function HomePage() {
           <div className="wrap">
             <div className="sec-head"><h2>Two communities planned</h2><p>A 40-acre and a 300-acre community. Locations are still to be announced.</p></div>
             <div className="projects">
-              <article className="proj"><Photo img="pond.jpg" alt="Lily pond and shaded walking path at sunrise" /><div><span className="size">40 Acres</span><br /><span className="tba">Location to be announced</span></div></article>
-              <article className="proj p2"><Photo img="aerial.jpg" alt="Aerial view of a farming community at sunrise" /><div><span className="size">300 Acres</span><br /><span className="tba">Location to be announced</span></div></article>
+              <article className="proj"><Photo img="pond" alt="Lily pond and shaded walking path at sunrise" /><div><span className="size">40 Acres</span><br /><span className="tba">Location to be announced</span></div></article>
+              <article className="proj p2"><Photo img="aerial" alt="Aerial view of a farming community at sunrise" /><div><span className="size">300 Acres</span><br /><span className="tba">Location to be announced</span></div></article>
             </div>
           </div>
         </section>
