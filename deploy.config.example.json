@@ -1,0 +1,11 @@
+{
+  "stackName": "vanaprastha",
+  "region": "ap-south-1",
+  "notifyEmail": "team@example.com",
+  "senderEmail": "",
+  "domainNames": [],
+  "certificateArn": "",
+  "metaPixelId": "",
+  "metaDomainVerification": "",
+  "googleAnalyticsId": ""
+}
