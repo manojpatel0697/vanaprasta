@@ -11,7 +11,7 @@ const withLinks = (text: string) => text.split(CONTACT_EMAIL).map((part, i) => <
 export function LegalPage({ title, sections }: { title: string; sections: LegalSection[] }) {
   return (
     <>
-      <SiteHeader cta={{ href: '/members', label: 'Apply for membership' }} />
+      <SiteHeader cta={{ href: '/members', label: 'Join the interest list' }} />
       <main id="main">
         <div className="wrap"><article className="article legal">
           <h1>{title}</h1>

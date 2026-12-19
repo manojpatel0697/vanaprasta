@@ -1,18 +1,27 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { PageLink } from './PageLink';
 
-/** Mobile button fixed to the bottom of the ad pages. It steps aside while the form is on screen. */
-export function StickyCta({ children }: { children: string }) {
-  const [formVisible, setFormVisible] = useState(false);
+/** Places that already offer the form or a button to it. */
+const OFFERS = '.hero-copy, .page-hero, #join, #book, .closing, #last, footer';
+
+/** Button fixed to the bottom of a phone screen. It steps aside wherever the page already offers the same thing. */
+export function StickyCta({ children, href = '#join' }: { children: string; href?: string }) {
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const form = document.getElementById('join');
-    if (!form) return;
-    const observer = new IntersectionObserver(([entry]) => setFormVisible(Boolean(entry?.isIntersecting)), { threshold: 0.15 });
-    observer.observe(form);
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      }
+      setShown(visible.size === 0);
+    }, { rootMargin: '-8% 0px' });
+    document.querySelectorAll(OFFERS).forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  return <div className={formVisible ? 'sticky-cta off' : 'sticky-cta'}><a className="btn btn-primary" href="#join">{children}</a></div>;
+  return <div className={shown ? 'sticky-cta' : 'sticky-cta off'}><PageLink className="btn btn-primary" href={href}>{children}</PageLink></div>;
 }

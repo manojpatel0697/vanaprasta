@@ -9,7 +9,7 @@ type Email = { to: string; replyTo?: string; subject: string; text: string };
 
 const ROWS: [keyof Lead, string][] = [
   ['name', 'Name'], ['phone', 'Mobile'], ['email', 'Email'], ['city', 'City'], ['age', 'Age group'], ['when', 'Moving'],
-  ['tier', 'Tier'], ['land', 'Has land'], ['page', 'Page'], ['utm_source', 'Source'],
+  ['tier', 'Tier'], ['land', 'Has land'], ['reason', 'Drawn by'], ['page', 'Page'], ['utm_source', 'Source'],
   ['utm_medium', 'Medium'], ['utm_campaign', 'Campaign'], ['utm_content', 'Ad'], ['utm_term', 'Term'],
 ];
 

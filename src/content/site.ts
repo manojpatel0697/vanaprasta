@@ -23,18 +23,23 @@ export const PREVIEW = process.env.SITE_PREVIEW === '1';
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/concept', label: 'Our concept' },
+  { href: '/eco-village', label: 'Eco Village' },
   { href: '/resort', label: 'Resort' },
+  { href: '/social-impact', label: 'Social impact' },
   { href: '/clinic', label: 'Clinic' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/journal', label: 'Journal' },
   { href: '/contact', label: 'Contact' },
 ] as const;
+
+export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/journal', label: 'Journal' }] as const;
 
 export const LEGAL_LINKS = [
   { href: '/privacy', label: 'Privacy policy' },
   { href: '/cookies', label: 'Cookie policy' },
   { href: '/terms', label: 'Terms and disclaimer' },
 ] as const;
+
+/** The only project announced so far. */
+export const FIRST_PROJECT = { name: 'Vanaprastha Eco Village', size: '100 acres' } as const;
 
 /** The two landing pages with their own enquiry forms. */
 export const JOIN_LINKS = [
@@ -48,4 +53,5 @@ export const DAY_STOPS = [
   { time: '11:00 am', title: 'Harvest in the greenhouse', text: 'Pick what is ripe from the hydroponic and aquaponic beds. A guided farm walk or a Berry to Bake class is also on offer.', img: 'greenhouse', alt: 'A resident tending lettuce in the greenhouse', position: '50% 38%' },
   { time: '1:00 pm', title: 'Community lunch', text: 'Lunch with your neighbours, with food grown on the estate.', img: 'lunch', alt: 'Residents sharing lunch under the banyan tree', position: '50% 55%' },
   { time: '5:30 pm', title: 'Evening by the water', text: 'The working day is done. Time for family, friends and games by the water.', img: 'pond', alt: 'The pond and walking path in the evening', position: '50% 62%' },
+  { time: '8:00 pm', title: 'Stars over the lake', text: 'On clear nights the observatory roof slides open. Find a star on the sky map, then see it through the telescope.', img: 'sky-gallery', alt: 'A guide pointing out stars to families beside telescopes on a lakeside terrace', position: '50% 75%' },
 ] as const;

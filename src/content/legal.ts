@@ -4,7 +4,7 @@ import { BUSINESS, CONTACT_EMAIL } from './site';
 export type LegalSection = { title: string; paragraphs?: string[]; list?: string[] };
 type LegalPage = { title: string; description: string; sections: LegalSection[] };
 
-export const LEGAL_UPDATED = '19 December 2026';
+export const LEGAL_UPDATED = '20 December 2026';
 
 const us = BUSINESS.legalName;
 const trackers = ANALYTICS_ID ? 'Meta and Google' : 'Meta';
@@ -16,7 +16,7 @@ export const PRIVACY: LegalPage = {
   sections: [
     { title: 'Who we are', paragraphs: [`This website is run by ${us}. In this policy, "we" means ${us}. ${contact}`] },
     { title: 'What we collect', list: [
-      'What you enter in an enquiry form: your name and mobile number, and, if you give them, your email address, city, age group, when you may move, the support you are interested in and whether you have land.',
+      'What you enter in an enquiry form: your name and mobile number, and, if you give them, your email address, city, age group, when you may move, the support you are interested in, whether you have land and what draws you to Vanaprastha.',
       'Which page you sent the form from, and the labels in the link that brought you here, such as the name of an ad.',
       `If you accept cookies, information about your visit collected by ${trackers}. Our cookie policy explains this.`,
       'Your internet address, which our hosting provider uses to deliver the pages and protect the site. When you send a form, we also keep a scrambled copy of it, and of your email address, for a few days to stop repeated or automated enquiries.',

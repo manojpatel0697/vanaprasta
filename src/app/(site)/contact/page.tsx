@@ -3,6 +3,7 @@ import { EmailLink } from '@/components/site/EmailLink';
 import { InnerPage } from '@/components/site/InnerPage';
 import { InstagramLink } from '@/components/site/InstagramLink';
 import { LeadForm } from '@/components/site/LeadForm';
+import { NextSteps } from '@/components/site/NextSteps';
 import { Photo } from '@/components/site/Photo';
 import { pageMetadata } from '@/lib/metadata';
 import { PhoneItem } from '@/components/site/PhoneLinks';
@@ -17,13 +18,15 @@ export default function ContactPage() {
   return (
     <InnerPage
       eyebrow="Contact" title="Talk to our team" lead="Whether you want to move your family to a community or build one, we would love to hear from you."
-      img="trail" position="78% 20%"
+      img="trail" position="78% 20%" joinHref="#join"
+      actions={<a className="btn btn-primary" href="#join">Leave your details</a>}
     >
       <section className="band band-sage" id="join">
         <div className="wrap join">
           <div className="join-copy">
             <h2>Leave your details. We will contact you.</h2>
             <p>Membership details, costs and land requirements are shared in your first conversation. There is no obligation.</p>
+            <NextSteps />
             <ul className="contact-list"><PhoneItem label="Phone: " /><li>Email: <EmailLink /></li><li>Instagram: <InstagramLink /></li></ul>
           </div>
           <LeadForm variant="both" />

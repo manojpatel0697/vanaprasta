@@ -9,6 +9,7 @@ import { StepList } from '@/components/site/StepList';
 import { StickyCta } from '@/components/site/StickyCta';
 import { AFTER_JOINING, INSIDE, MEMBER_FAQ, PERSONAS } from '@/content/members';
 import { Photo } from '@/components/site/Photo';
+import { OWNER_STEPS } from '@/content/eco-village';
 import { pageMetadata } from '@/lib/metadata';
 import { FaqData } from '@/components/site/StructuredData';
 
@@ -28,9 +29,9 @@ export default function MembersPage() {
           <div className="hero-copy">
             <p className="eyebrow">For people aged 25 to 60 and their families</p>
             <h1>Raise your family among fields <em>and good company.</em></h1>
-            <p className="lead">Vanaprastha is a self-sufficient farming community for younger families and working people. A planned community with farm plots, Earth Nest homes, a 10-bed clinic and neighbours who chose the same way of living. Membership details are shared when you get in touch.</p>
+            <p className="lead">A planned, self-sufficient farming community with farm plots, Earth Nest homes, a 10-bed clinic and neighbours who chose the same way of living. Membership details are shared when you get in touch.</p>
             <div className="hero-cta"><a className="btn btn-primary" href="#join">Join the interest list</a><a className="btn btn-ghost" href="#inside">See what is inside</a></div>
-            <div className="facts f4"><span>Created by <b>Sathyakkam V</b></span><span>Built on <b>Prakriti</b></span><span><b>10</b> verticals</span><span><b>2</b> communities planned</span></div>
+            <div className="facts f4"><span>Created by <b>Sathyakkam V</b></span><span>Built on <b>Prakriti</b></span><span><b>10</b> verticals</span><span><b>100</b> acre first project</span></div>
           </div>
           <div className="hero-form" id="join"><LeadForm variant="member" title="Join the interest list" /></div>
         </section>
@@ -60,14 +61,18 @@ export default function MembersPage() {
           </div>
         </section>
 
+        <section className="band band-mist" id="steps">
+          <div className="wrap">
+            <div className="sec-head"><h2>Three steps to your farm home</h2><p>Start with the land, let the farm grow, then build your house.</p></div>
+            <StepList steps={OWNER_STEPS} />
+          </div>
+        </section>
+
         <DayExplorer />
 
         <section className="band band-mist" id="faq">
-          <div className="wrap">
-            <div className="sec-head"><h2>Questions people ask</h2></div>
-            <Faq items={MEMBER_FAQ} />
-            <FaqData items={MEMBER_FAQ} />
-          </div>
+          <Faq title="Questions people ask" items={MEMBER_FAQ} />
+          <FaqData items={MEMBER_FAQ} />
         </section>
 
         <section className="band band-ink" id="after">

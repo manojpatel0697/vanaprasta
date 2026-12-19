@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/concept', '/resort', '/clinic', '/projects', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
+const PAGES = ['/', '/concept', '/resort', '/clinic', '/eco-village', '/social-impact', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
 
 for (const path of PAGES) {
   test(`${path} loads without errors`, async ({ page }) => {
@@ -31,7 +31,7 @@ test('every internal link leads to a page that exists', async ({ page, request }
 test('addresses from vanaprastha.life lead to the new pages', async ({ request }) => {
   const moved = {
     '/vanaprastha': '/concept', '/vanaprastha/prakriti-resort': '/resort', '/vanaprastha/namma-clinic': '/clinic',
-    '/blog': '/journal', '/blog/why-we-chose-this-land': '/journal/why-we-chose-this-land',
+    '/projects': '/eco-village', '/blog': '/journal', '/blog/why-we-chose-this-land': '/journal/why-we-chose-this-land',
   };
   for (const [from, to] of Object.entries(moved)) {
     const response = await request.get(from);
@@ -66,9 +66,10 @@ test('the lead endpoint rejects bad requests and ignores bots', async ({ request
 });
 
 test('the explorers respond to clicks', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/concept');
   await page.getByRole('tab', { name: 'Namma Clinic' }).click();
   await expect(page.locator('.vx-body')).toContainText('Emergency triage');
+  await page.goto('/');
   await page.getByRole('tab', { name: '1:00 pm' }).click();
   await expect(page.locator('#daycard')).toContainText('Community lunch');
   await page.keyboard.press('ArrowRight');
@@ -87,16 +88,69 @@ test('one visitor cannot send enquiries without end, even with made-up addresses
   expect(await send(1, '198.51.100.7')).toBe(201);
 });
 
-test('each page has one main heading, its own title and description, and a name for every control', async ({ page }) => {
-  const titles = new Set<string>();
-  for (const path of PAGES) {
+for (const path of PAGES) {
+  test(`${path} has one main heading, a description and a name for every control`, async ({ page }) => {
     await page.goto(path);
-    await expect(page.locator('h1'), path).toHaveCount(1);
-    titles.add(await page.title());
-    expect((await page.locator('meta[name=description]').getAttribute('content'))?.length, path).toBeGreaterThan(40);
-    expect(await page.locator('img:not([alt])').count(), path).toBe(0);
-    for (const control of await page.locator('a[href], button, input:not([type=hidden]):not([aria-hidden]), select').filter({ visible: true }).all()) await expect(control, path).toHaveAccessibleName(/\S/);
-    for (const data of await page.locator('script[type="application/ld+json"]').allTextContents()) expect(JSON.parse(data)['@type'], path).toBeTruthy();
-  }
-  expect(titles.size).toBe(PAGES.length);
+    await expect(page.locator('h1')).toHaveCount(1);
+    expect((await page.locator('meta[name=description]').getAttribute('content'))?.length).toBeGreaterThan(40);
+    expect(await page.locator('img:not([alt])').count()).toBe(0);
+    for (const control of await page.locator('a[href], button, input:not([type=hidden]):not([aria-hidden]), select, textarea').filter({ visible: true }).all()) await expect(control).toHaveAccessibleName(/\S/);
+    for (const data of await page.locator('script[type="application/ld+json"]').allTextContents()) expect(JSON.parse(data)['@type']).toBeTruthy();
+  });
+}
+
+test('each page has its own title', async ({ request }) => {
+  const titles = await Promise.all(PAGES.map(async (path) => (await (await request.get(path)).text()).match(/<title>(.+?)<\/title>/)?.[1]));
+  expect(titles.every(Boolean)).toBe(true);
+  expect(new Set(titles).size).toBe(PAGES.length);
+});
+
+test('a video tour loads only when it is played', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'The test version of Safari cannot play MP4 outside macOS.');
+  const videos: string[] = [];
+  page.on('request', (r) => { if (r.url().endsWith('.mp4')) videos.push(r.url()); });
+  await page.goto('/eco-village', { waitUntil: 'networkidle' });
+  expect(videos).toEqual([]);
+  const tour = page.getByLabel('Villa and veranda');
+  await tour.evaluate((video: HTMLVideoElement) => video.play());
+  await expect.poll(() => tour.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
+});
+
+test('the home page does not download the banner photos of other pages', async ({ page }) => {
+  const photos: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/img/')) photos.push(r.url()); });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(photos.filter((url) => /terraces|clinic-village|resort-lake|trail/.test(url))).toEqual([]);
+});
+
+test('the home banner lines up with the logo, and the questions lead to the full list', async ({ page }) => {
+  await page.goto('/');
+  const left = async (selector: string) => (await page.locator(selector).first().boundingBox())!.x;
+  expect(Math.abs(await left('.hero-hook h1') - await left('.nav .brand'))).toBeLessThanOrEqual(1);
+  await page.getByText('Where will it be?').click();
+  await expect(page.getByText('Its location is still to be announced.')).toBeVisible();
+  await page.getByRole('link', { name: 'See all questions' }).click();
+  await expect(page).toHaveURL(/\/members#faq$/);
+});
+
+test('on a phone, the fixed button appears only where the page offers no other way to join', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const button = page.locator('.sticky-cta');
+  await expect(button).toBeHidden();
+  await page.locator('#explore').scrollIntoViewIfNeeded();
+  await page.locator('#explore .photo-card').nth(3).scrollIntoViewIfNeeded();
+  await expect(button).toBeVisible();
+  await page.locator('footer .copy').scrollIntoViewIfNeeded();
+  await expect(button).toBeHidden();
+});
+
+test('the phone menu closes with Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.getByRole('button', { name: 'Menu' });
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
 });

@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: Props) {
       </section>
       <section className="band band-sage"><div className="wrap"><div className="sec-head"><h2>Read next</h2></div><ArticleCards except={slug} /></div></section>
       <ArticleData {...article} />
-      <ClosingBand title="Interested in living this way?" text="Leave your details and our team will contact you." href="/members" label="Apply for membership" />
+      <ClosingBand title="Interested in living this way?" text="Leave your details and our team will contact you." href="/members" label="Join the interest list" />
     </InnerPage>
   );
 }

@@ -18,7 +18,7 @@ export default function JournalPage() {
       <section className="band band-mist">
         <div className="wrap"><div className="sec-head"><h2>Articles</h2><p>For shorter updates, follow <InstagramLink /></p></div><ArticleCards /></div>
       </section>
-      <ClosingBand title="Want to be part of the story?" text="Leave your details and our team will contact you." href="/members" label="Apply for membership" />
+      <ClosingBand title="Want to be part of the story?" text="Leave your details and our team will contact you." href="/members" label="Join the interest list" />
     </InnerPage>
   );
 }

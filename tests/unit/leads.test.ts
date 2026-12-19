@@ -43,6 +43,11 @@ describe('leadInputSchema', () => {
   it('never loses a lead over an unanswered or unknown choice', () => {
     expect(leadInputSchema.parse({ ...valid, age: '', when: 'Never' })).toMatchObject({ name: 'Asha Rao' });
   });
+  it('keeps the reason for either kind of enquiry, on one line and cut to length', () => {
+    for (const mode of ['member', 'dev']) expect(leadInputSchema.parse({ ...valid, mode, reason: 'The farm\r\nMobile: 1' }).reason).toBe('The farm Mobile: 1');
+    expect(leadInputSchema.parse({ ...valid, reason: 'a'.repeat(600) }).reason).toHaveLength(500);
+    expect(leadInputSchema.parse({ ...valid, reason: 5 }).reason).toBeUndefined();
+  });
   it('drops fields it does not know', () => {
     expect(leadInputSchema.parse({ ...valid, status: 'converted', id: 'x' })).not.toHaveProperty('status');
   });

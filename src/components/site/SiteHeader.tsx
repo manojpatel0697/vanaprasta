@@ -1,10 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { JOIN_LINKS, NAV_LINKS } from '@/content/site';
 import { Brand } from './Brand';
+import { PageLink } from './PageLink';
 
 type Props = { cta: { href: string; label: string }; lite?: boolean };
 
@@ -24,6 +24,13 @@ export function SiteHeader({ cta, lite }: Props) {
     return () => window.removeEventListener('scroll', update);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [open]);
+
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -33,13 +40,13 @@ export function SiteHeader({ cta, lite }: Props) {
           <nav aria-label="Main">
             <ul className={open ? 'open' : undefined} onClick={() => setOpen(false)}>
               {NAV_LINKS.map(({ href, label }) => (
-                <li key={href}><Link href={href} aria-current={href === pathname || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'page' : undefined}>{label}</Link></li>
+                <li key={href}><PageLink href={href} aria-current={href === pathname || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'page' : undefined}>{label}</PageLink></li>
               ))}
               {/* The header button is hidden on small screens, so the menu offers these instead. */}
-              {JOIN_LINKS.map(({ href, label }) => <li key={href} className="menu-only"><Link href={href}>{label}</Link></li>)}
+              {JOIN_LINKS.map(({ href, label }) => <li key={href} className="menu-only"><PageLink href={href}>{label}</PageLink></li>)}
             </ul>
           </nav>
-          <Link href={cta.href} className="btn btn-primary">{cta.label}</Link>
+          <PageLink href={cta.href} className="btn btn-primary">{cta.label}</PageLink>
           <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /></button>
         </div>
       </header>
