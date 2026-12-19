@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { PREVIEW } from '@/content/site';
 import { campaignTags } from '@/lib/campaign';
-import { AGE_GROUPS, LAND_ANSWERS, MOVE_TIMES, TIERS, normaliseEmail, normalisePhone, type LeadMode } from '@/lib/lead-fields';
+import { AGE_GROUPS, LAND_ANSWERS, MOVE_TIMES, REASON_LIMIT, TIERS, normaliseEmail, normalisePhone, type LeadMode } from '@/lib/lead-fields';
 
 declare global {
   interface Window { fbq?: (...args: unknown[]) => void; gtag?: (...args: unknown[]) => void }
@@ -189,7 +189,7 @@ export function LeadForm({ variant, title }: Props) {
 
   return (
     // method="post" keeps personal details out of the address bar if JavaScript has not loaded yet.
-    <form ref={form} className={status === 'sent' ? 'form sent' : 'form'} data-mode={mode} method="post" noValidate onSubmit={onSubmit}>
+    <form ref={form} className={status === 'sent' ? 'form sent' : 'form'} data-mode={mode} method="post" noValidate onSubmit={onSubmit} onFocus={() => router.prefetch('/thanks')}>
       {/* Only bots fill this in; the server ignores those submissions. */}
       <input className="sr" name="vp_check" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {short ? (
@@ -213,6 +213,10 @@ export function LeadForm({ variant, title }: Props) {
           </div>
           {selectField('when', 'When are you thinking of moving?', MOVE_TIMES, 'is-member')}
           {selectField('land', 'Do you have land?', LAND_ANSWERS, 'is-dev')}
+          <div className="field">
+            <label htmlFor={`reason-${id}`}>What draws you to Vanaprastha? (optional)</label>
+            <textarea id={`reason-${id}`} name="reason" rows={3} maxLength={REASON_LIMIT} />
+          </div>
           {submit}
           <small>Costs and details are shared in your first conversation.</small>
         </div>

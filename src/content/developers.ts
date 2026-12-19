@@ -1,5 +1,5 @@
 export const PILLARS = [
-  { title: 'A blueprint of ten verticals', text: 'Working agriculture, modern growing, forestry and water, adventure and recreation, community living, a 50-key resort, a 10-bed clinic, farmer-led biochar, farm experiences and a net-zero aim.' },
+  { title: 'A blueprint of ten verticals', text: 'Working agriculture, modern growing, forestry and water, adventure and recreation, community living, a 50-room resort, a 10-bed clinic, farmer-led biochar, farm experiences and a net-zero aim.' },
   { title: 'Built on the Prakriti philosophy', text: 'Take only what you need. Care for what sustains you. Give back through everyday choices.' },
   { title: 'Choose how much we carry', text: 'Three tiers, from the concept alone to full execution.' },
 ] as const;
@@ -28,6 +28,6 @@ export const CONVERSATION = [
 export const DEVELOPER_FAQ = [
   { q: 'Do I need to own land?', a: 'Yes. In every tier the land is yours, and you bring it to the project.' },
   { q: 'What does licensing cost?', a: 'Scope and terms are agreed in conversation, based on your land and goals, so you see the full picture before you decide.' },
-  { q: 'Has a Vanaprastha been built yet?', a: 'Two communities are planned, 40 Acres and 300 Acres, with locations still to be announced. The images on this page are illustrative.' },
+  { q: 'Has a Vanaprastha been built yet?', a: 'The first project, Vanaprastha Eco Village, is planned on 100 acres and is coming soon. The images on this page are illustrative.' },
   { q: 'What do I get at each tier?', a: 'Adopt the concept gives you the framework and a walkthrough of its requirements. License the know-how adds the full playbook for land selection, community design, systems and operations. Full execution is a partnership to design and deliver the entire project.' },
 ] as const;

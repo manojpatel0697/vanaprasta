@@ -1,8 +1,8 @@
 export const CLINIC_FACTS = [
-  { value: '10 beds', label: 'in the first phase', color: '#B8E65A' },
-  { value: '15 beds', label: 'after the planned expansion', color: '#FFC83D' },
-  { value: '24 / 7', label: 'emergency triage', color: '#FF7A4D' },
-  { value: 'Own road', label: 'and an independent ambulance bay', color: '#8FE0C0' },
+  { value: '10 beds', label: 'in the first phase' },
+  { value: '15 beds', label: 'after the planned expansion' },
+  { value: '24 / 7', label: 'emergency triage' },
+  { value: 'Own road', label: 'and an independent ambulance bay' },
 ] as const;
 
 export const CLINIC_SERVICES = [

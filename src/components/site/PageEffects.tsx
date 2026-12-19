@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { rememberCampaign } from '@/lib/campaign';
 import { prefersReducedMotion } from './reduced-motion';
 
-const REVEALED = '.sec-head,.prin,.post,.persona,.tier,.node,.step,.proj,.fork a,.mosaic figure,.vx,.faq details';
+const REVEALED = '.sec-head,.prin,.post,.persona,.tier,.node,.step,.proj,.fork a,.photo-card,.vx,.faq details';
 
 /** Behaviour shared by every public page: ad source, scroll progress bar, gentle reveal on scroll. */
 export function PageEffects() {

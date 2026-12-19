@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AGE_GROUPS, LAND_ANSWERS, LEAD_MODES, MOVE_TIMES, TIERS, normaliseEmail, normalisePhone } from './lead-fields';
+import { AGE_GROUPS, LAND_ANSWERS, LEAD_MODES, MOVE_TIMES, REASON_LIMIT, TIERS, normaliseEmail, normalisePhone } from './lead-fields';
 
 // Control characters become spaces, so a value can never add its own lines to the team's email.
 const line = (max: number) =>
@@ -26,6 +26,8 @@ export const leadInputSchema = z
     when: choice(MOVE_TIMES),
     tier: choice(TIERS),
     land: choice(LAND_ANSWERS),
+    // In the visitor's own words, so too long or odd an answer is cut or dropped, never refused.
+    reason: optionalLine(REASON_LIMIT).catch(undefined),
     consent: z.literal(true, 'Please agree to be contacted.'),
     page: optionalLine(100),
     utm_source: optionalLine(300),

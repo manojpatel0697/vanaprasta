@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/site/SiteHeader';
 import { StepList } from '@/components/site/StepList';
 import { StickyCta } from '@/components/site/StickyCta';
 import { COMPARISON, CONVERSATION, DEVELOPER_FAQ, PILLARS, TIER_CARDS } from '@/content/developers';
+import { MODEL_STEPS } from '@/content/home';
 import { Photo } from '@/components/site/Photo';
 import { pageMetadata } from '@/lib/metadata';
 import { FaqData } from '@/components/site/StructuredData';
@@ -47,6 +48,15 @@ export default function DevelopersPage() {
           </div>
         </section>
 
+        <section className="band band-ink how" id="model">
+          <div className="wrap">
+            <div className="sec-head"><h2>How the model works</h2><p>The framework is not tied to one location or one developer.</p></div>
+            <div className="flow">
+              {MODEL_STEPS.map(({ title, text }, i) => <div className={`node n${i + 1}`} key={title}><b>{title}</b><span>{text}</span></div>)}
+            </div>
+          </div>
+        </section>
+
         <section className="band band-sage" id="tiers">
           <div className="wrap">
             <div className="sec-head"><h2>Three ways to work together</h2><p>Pick the level of support that fits what you already have. Exact scope and terms are agreed in conversation.</p></div>
@@ -81,11 +91,8 @@ export default function DevelopersPage() {
         </section>
 
         <section className="band band-sage" id="faq">
-          <div className="wrap">
-            <div className="sec-head"><h2>Questions landowners ask</h2></div>
-            <Faq items={DEVELOPER_FAQ} />
-            <FaqData items={DEVELOPER_FAQ} />
-          </div>
+          <Faq title="Questions landowners ask" items={DEVELOPER_FAQ} />
+          <FaqData items={DEVELOPER_FAQ} />
         </section>
 
         <section className="band band-mist" id="join">

@@ -5,6 +5,8 @@ export const MOVE_TIMES = ['Within a year', 'In one to three years', 'Just explo
 export const TIERS = ['Adopt the concept', 'License the know-how', 'Full execution', 'Not sure yet'] as const;
 export const LAND_ANSWERS = ['Yes', 'Not yet'] as const;
 
+export const REASON_LIMIT = 500;
+
 export type LeadMode = (typeof LEAD_MODES)[number];
 
 export const MODE_LABELS: Record<LeadMode, string> = { member: 'Wants to live here', dev: 'Wants to build one' };

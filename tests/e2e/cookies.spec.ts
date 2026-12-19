@@ -56,3 +56,14 @@ test('Accept loads the Pixel and Analytics, which report the visit and the lead,
   await expect(trackers(page)).toHaveCount(0);
   expect(await context.cookies()).toEqual([]);
 });
+
+for (const [device, width, height] of [['phone', 390, 844], ['laptop', 1366, 768]] as const) {
+  test(`the cookie question leaves the main button clear on a ${device}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const path of ['/', '/concept', '/eco-village', '/members', '/developers']) {
+      await page.goto(path);
+      const button = (await page.locator('main .hero-cta .btn-primary').first().boundingBox())!;
+      expect(button.y + button.height, path).toBeLessThanOrEqual((await bar(page).boundingBox())!.y);
+    }
+  });
+}

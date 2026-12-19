@@ -9,12 +9,12 @@ type Article = {
 export const ARTICLES: Article[] = [
   {
     slug: 'why-we-chose-this-land', tag: 'The Land', title: 'Why we chose this land', date: '15 March 2024', minutes: 5,
-    summary: 'The land we chose: its soil, its growing climate, forty acres, and how it was found.',
+    summary: 'The land we chose: its soil, its growing climate, its slopes, and how it was found.',
     img: 'terraces', alt: 'Terraced fields seen from above',
     paragraphs: [
       'We looked at eleven sites before we found the right one. Some were too flat. Some were too close to the city. Some had the right soil but no water. This land had everything, and it had something harder to name, a quality of stillness that made you want to stay.',
       'The red laterite soil is mineral-rich and well-draining. It responds well to organic amendment and supports a wide range of crops. The elevation gives a climate that allows year-round growing without the extremes of the coast or the plains.',
-      'The forty acres we are working with are not flat. There are gentle slopes that will allow us to manage water naturally, directing rainfall toward the proposed living lake and away from the building zones. The topography is an asset, not a challenge.',
+      'The land we are working with is not flat. There are gentle slopes that will allow us to manage water naturally, directing rainfall toward the proposed living lake and away from the building zones. The topography is an asset, not a challenge.',
       'We are not the first people to farm this land. The soil has memory. Our job is to listen to it.',
     ],
   },

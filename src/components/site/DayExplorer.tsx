@@ -7,7 +7,7 @@ import { Photo } from './Photo';
 
 /** "A day in the community": plays by itself while on screen, until the visitor picks a time. */
 export function DayExplorer() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(2); // not the photo that opens the home page
   const [picked, setPicked] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);

@@ -41,6 +41,7 @@ test('an enquiry emails the team and confirms to the visitor', async ({ page, re
   await form.getByLabel('Full name').fill('Asha Rao');
   await form.getByLabel('Mobile number').fill('9876543210');
   await form.getByLabel('City').fill('Mysuru');
+  await form.getByLabel('What draws you to Vanaprastha?').fill('Fresh food and the night sky');
   await form.getByRole('textbox', { name: 'Email' }).fill('asha@');
   await form.getByRole('checkbox').check();
   await form.getByRole('button', { name: 'Send my details' }).click();
@@ -54,6 +55,7 @@ test('an enquiry emails the team and confirms to the visitor', async ({ page, re
   expect(team).toHaveLength(1);
   expect(team[0]).toMatchObject({ to: 'team@example.com', subject: 'New Vanaprastha enquiry: Asha Rao' });
   expect(team[0]!.text).toContain('Mobile: +919876543210');
+  expect(team[0]!.text).toContain('Drawn by: Fresh food and the night sky');
   const visitor = outbox.filter((m) => m.to === address);
   expect(visitor).toHaveLength(1);
   expect(visitor[0]!.subject).toBe('We have received your Vanaprastha enquiry');
