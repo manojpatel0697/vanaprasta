@@ -24,13 +24,14 @@ export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/concept', label: 'Our concept' },
   { href: '/eco-village', label: 'Eco Village' },
+  { href: '/agri-startup-village', label: 'Startup Village' },
   { href: '/resort', label: 'Resort' },
   { href: '/social-impact', label: 'Social impact' },
   { href: '/clinic', label: 'Clinic' },
   { href: '/contact', label: 'Contact' },
 ] as const;
 
-export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/journal', label: 'Journal' }] as const;
+export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/philosophy', label: 'Our philosophy' }, { href: '/net-zero', label: 'Net zero' }, { href: '/journal', label: 'Journal' }] as const;
 
 export const LEGAL_LINKS = [
   { href: '/privacy', label: 'Privacy policy' },

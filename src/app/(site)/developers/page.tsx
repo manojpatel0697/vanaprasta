@@ -41,6 +41,7 @@ export default function DevelopersPage() {
 
         <section className="band band-mist" id="why">
           <div className="wrap prakriti">
+            <h2 className="sr">What the model includes</h2>
             <p className="quote">One model, repeated <em>wherever the land allows.</em> Each community includes all ten verticals, from farming to a clinic.</p>
             <div className="pillars">
               {PILLARS.map(({ title, text }) => <div className="pillar" key={title}><h3>{title}</h3><p>{text}</p></div>)}

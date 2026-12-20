@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
   title: 'Prakriti Resort | Vanaprastha',
-  description: 'Prakriti is the proposed 50-room net-zero farm resort at Vanaprastha, with a spa, farm-to-table restaurant and space for small retreats.',
+  description: 'Prakriti is the proposed 50-room farm resort at Vanaprastha, aiming for net zero, with a spa, farm-to-table restaurant and space for small retreats.',
   path: '/resort', img: 'resort-lake',
 });
 

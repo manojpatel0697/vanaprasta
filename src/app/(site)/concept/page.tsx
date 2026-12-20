@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import { Icon } from '@/components/site/Icon';
-import { ClosingBand, InfoCards, InnerPage, Split } from '@/components/site/InnerPage';
-import { StepList } from '@/components/site/StepList';
+import { ClosingBand, InnerPage, Split } from '@/components/site/InnerPage';
 import { VerticalExplorer } from '@/components/site/VerticalExplorer';
-import { CERTIFICATION_STEPS, CONCEPT_SECTIONS, NET_ZERO, TOGETHER } from '@/content/concept';
+import { CONCEPT_SECTIONS } from '@/content/concept';
 import { PRINCIPLES } from '@/content/home';
-import { PhotoCards } from '@/components/site/PhotoCards';
+import { PageLink } from '@/components/site/PageLink';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -19,7 +18,7 @@ export default function ConceptPage() {
     <InnerPage
       eyebrow="Simple living. High thinking." title="Not a gated community. A complete world."
       lead="Vanaprastha is a framework for self-sufficient farming communities, where farming is the foundation and not the backdrop."
-      img="terraces" sections={CONCEPT_SECTIONS} actions={<><a className="btn btn-primary" href="#verticals">Explore the ten verticals</a><a className="btn btn-ghost" href="#net-zero">See the net-zero aim</a></>}
+      img="terraces" sections={CONCEPT_SECTIONS} actions={<><a className="btn btn-primary" href="#verticals">Explore the verticals</a><PageLink className="btn btn-ghost" href="/net-zero">See the net-zero aim</PageLink></>}
     >
       <section className="band band-mist">
         <Split img="farmer" alt="A farmer gathering greens into a cane basket">
@@ -37,43 +36,32 @@ export default function ConceptPage() {
         </div>
       </section>
 
-      <section className="band band-mist" id="together">
-        <div className="wrap">
-          <div className="sec-head"><h2>Live together. Grow old together. Earn together.</h2><p>We are inspired by the spirit of Vrindavan: harmony with nature, with one another and within ourselves.</p></div>
-          <InfoCards items={TOGETHER} />
-        </div>
-      </section>
-
-      <section className="band band-sage" id="flame">
+      <section className="band band-mist" id="founding">
         <Split flip img="lunch" alt="Neighbours of different ages sharing a meal under a banyan tree">
-          <h2>One flame, many lamps</h2>
-          <p>Whatever your faith, or if you follow none, you belong here on equal terms. Religion, caste, creed or social standing should never decide who has a seat at the table.</p>
-          <p>At the heart of the village we hope to light an Eternal Flame of Humanity that belongs to no one religion. A thousand lamps can be lit from it without dimming it.</p>
+          <h2>A modern village with an ancient soul</h2>
+          <p>We are inspired by the spirit of Vrindavan: harmony with nature, with one another and with oneself.</p>
+          <p>Whatever your faith, or if you follow none, you belong here on equal terms. At the heart of the village we propose to light an Eternal Flame that belongs to no one religion and respects them all.</p>
+          <PageLink className="btn btn-line" href="/philosophy">Read our founding philosophy</PageLink>
         </Split>
       </section>
 
-      <section className="band band-mist" id="verticals">
+      <section className="band band-sage" id="verticals">
         <div className="wrap">
-          <div className="sec-head"><h2>Ten verticals, one community</h2><p>Each vertical supports the others. Pick one to see what is planned inside it.</p></div>
+          <div className="sec-head"><h2>Life @ Vanaprastha</h2><p>Ten verticals, one community. Pick one to see the activities planned inside it.</p></div>
           <VerticalExplorer />
         </div>
       </section>
 
-      <section className="band band-sage" id="net-zero">
-        <div className="wrap">
-          <div className="sec-head"><h2>The net-zero aim</h2><p>Each community is designed to produce as much energy as it uses, harvest the rain that falls on it and return carbon to the soil.</p></div>
-          <PhotoCards items={NET_ZERO} />
-        </div>
+      <section className="band band-mist" id="net-zero">
+        <Split img="solar-floating" alt="A raft of solar panels on a village lake">
+          <h2>Beyond net zero</h2>
+          <p>Our long-term ambition is to give back more than we take. We plan to measure our footprint from the start, cut what we can, and take responsibility for what remains.</p>
+          <p>Solar, rainwater, biogas and biochar are part of the design, guided by the Living Building Challenge.</p>
+          <PageLink className="btn btn-line" href="/net-zero">See how we plan to do it</PageLink>
+        </Split>
       </section>
 
-      <section className="band band-ink" id="certification">
-        <div className="wrap">
-          <div className="sec-head"><h2>Aiming for the Living Building Challenge</h2><p>It is an international green building certification run by the International Living Future Institute, based in Seattle. We plan to apply for it.</p></div>
-          <StepList steps={CERTIFICATION_STEPS} />
-        </div>
-      </section>
-
-      <section className="band band-mist" id="earth-nest">
+      <section className="band band-sage" id="earth-nest">
         <Split flip img="resort-garden" alt="A compact tiled cottage with a large garden">
           <h2>Earth Nest homes</h2>
           <p>Homes are compact, so more of each plot stays a living landscape: a kitchen garden, fruit trees and a place for the family to be outside.</p>

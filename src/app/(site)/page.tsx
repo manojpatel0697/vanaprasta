@@ -15,6 +15,7 @@ import { SiteHeader } from '@/components/site/SiteHeader';
 import { OWNER_STEPS } from '@/content/eco-village';
 import { HIGHLIGHTS, STATS } from '@/content/home';
 import { FirstProject } from '@/components/site/FirstProject';
+import { Split } from '@/components/site/InnerPage';
 import { PageLink } from '@/components/site/PageLink';
 import { Photo } from '@/components/site/Photo';
 import { PhotoCards } from '@/components/site/PhotoCards';
@@ -69,7 +70,7 @@ export default function HomePage() {
             <p className="idea-k">The Vanaprastha idea</p>
             <h2>Farming is the foundation of every community we plan.</h2>
             <p className="idea-p">Fields, forest and a lake at the centre. Around them, homes for young families and working people, a clinic and shared spaces.</p>
-            <PageLink className="btn btn-primary" href="/concept">Read our concept</PageLink>
+            <div className="hero-cta"><PageLink className="btn btn-primary" href="/concept">Read our concept</PageLink><PageLink className="btn btn-line" href="/philosophy">Our founding philosophy</PageLink></div>
           </div>
         </section>
 
@@ -92,6 +93,16 @@ export default function HomePage() {
             <div className="sec-head"><h2>Explore Vanaprastha</h2><p>Everything we are planning, one part at a time.</p></div>
             <PhotoCards items={HIGHLIGHTS} />
           </div>
+        </section>
+
+        <section className="band band-mist" id="startup-village">
+          <Split img="startup-village" alt="Women packing food in a bright village processing centre">
+            <p className="eyebrow">Women and farmers first</p>
+            <h2>Agri Startup Village</h2>
+            <p>A proposed food processing centre where local women and farmers turn what they grow and know into enterprises they can help own.</p>
+            <p><b>50 to 60 activities</b> are planned, with more than <b>500 product ideas</b>, from cold-pressed oils to pickles and honey.</p>
+            <PageLink className="btn btn-primary" href="/agri-startup-village">Explore the Agri Startup Village</PageLink>
+          </Split>
         </section>
 
         <DayExplorer />
