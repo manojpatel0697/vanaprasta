@@ -63,7 +63,7 @@ export default function EcoVillagePage() {
         <Split flip img="village-square" alt="Farmers selling fresh vegetables at a lakeside market">
           <h2>Nammura Village Square</h2>
           <p>The meeting place of the village, on the shore of the lake. On market mornings, farmers bring the harvest straight to the weekly Nammura Santhe.</p>
-          <p>Watch a potter at work, stop for coffee by the water, or come back at dusk for live music and stories.</p>
+          <p>Watch a potter at work, stop for coffee by the water, or come back at dusk for Yakshagana, concerts and traditional games.</p>
         </Split>
       </section>
 

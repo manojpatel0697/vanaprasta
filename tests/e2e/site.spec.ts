@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/concept', '/resort', '/clinic', '/eco-village', '/social-impact', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
+const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/eco-village', '/social-impact', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
 
 for (const path of PAGES) {
   test(`${path} loads without errors`, async ({ page }) => {
@@ -67,8 +67,9 @@ test('the lead endpoint rejects bad requests and ignores bots', async ({ request
 
 test('the explorers respond to clicks', async ({ page }) => {
   await page.goto('/concept');
-  await page.getByRole('tab', { name: 'Namma Clinic' }).click();
-  await expect(page.locator('.vx-body')).toContainText('Emergency triage');
+  await page.getByRole('tab', { name: 'Green Infrastructure' }).click();
+  await expect(page.locator('.vx-body')).toContainText('Farmer-led biochar');
+  await expect(page.locator('.vx-list').getByRole('tab')).toHaveCount(10);
   await page.goto('/');
   await page.getByRole('tab', { name: '1:00 pm' }).click();
   await expect(page.locator('#daycard')).toContainText('Community lunch');

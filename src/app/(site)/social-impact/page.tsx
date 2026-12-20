@@ -1,5 +1,6 @@
 import { ClosingBand, InfoCards, InnerPage, Split } from '@/components/site/InnerPage';
-import { FARM_LEARNING, IMPACT_SECTIONS, STARTUP_VILLAGE } from '@/content/social-impact';
+import { PageLink } from '@/components/site/PageLink';
+import { FARM_LEARNING, IMPACT_SECTIONS } from '@/content/social-impact';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -30,16 +31,17 @@ export default function SocialImpactPage() {
         </Split>
       </section>
       <section className="band band-mist" id="startup-village">
-        <div className="wrap">
-          <div className="sec-head"><h2>Agri Startup Village</h2><p>A proposed food processing centre where local women and farmers turn what they grow and know into enterprises they can help own.</p></div>
-          <InfoCards items={STARTUP_VILLAGE} />
-          <p className="by">This is a proposed model. Membership, ownership and sharing terms are still to be agreed, and no income or return is promised.</p>
-        </div>
+        <Split img="startup-village" alt="Women packing food in a bright village processing centre">
+          <h2>Agri Startup Village</h2>
+          <p>A proposed food processing centre where local women and farmers turn what they grow and know into enterprises they can help own.</p>
+          <p>50 to 60 activities are planned, from cold-pressed oils and millet flours to pickles, honey and dairy.</p>
+          <PageLink className="btn btn-primary" href="/agri-startup-village">Explore the Agri Startup Village</PageLink>
+        </Split>
       </section>
       <section className="band band-sage" id="learning">
         <div className="wrap">
           <div className="sec-head"><h2>Learning beyond classrooms</h2><p>Farm visits for schools, families and residents, led by the people who grow the food.</p></div>
-          <InfoCards items={FARM_LEARNING} />
+          <div className="pairs"><InfoCards items={FARM_LEARNING} /></div>
         </div>
       </section>
       <ClosingBand title="Want to work with us?" text="We would like to hear from growers, women’s groups, schools and partners." href="/contact" label="Get in touch" />

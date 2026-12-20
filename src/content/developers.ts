@@ -1,5 +1,5 @@
 export const PILLARS = [
-  { title: 'A blueprint of ten verticals', text: 'Working agriculture, modern growing, forestry and water, adventure and recreation, community living, a 50-room resort, a 10-bed clinic, farmer-led biochar, farm experiences and a net-zero aim.' },
+  { title: 'A blueprint of ten verticals', text: 'Farm homes, growing, the Agri Startup Village, a café and weekly market, a nature retreat, learning, health, recreation, culture, and green infrastructure with farmer-led biochar.' },
   { title: 'Built on the Prakriti philosophy', text: 'Take only what you need. Care for what sustains you. Give back through everyday choices.' },
   { title: 'Choose how much we carry', text: 'Three tiers, from the concept alone to full execution.' },
 ] as const;

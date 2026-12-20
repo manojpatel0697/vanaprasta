@@ -7,8 +7,9 @@ import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { StepList } from '@/components/site/StepList';
 import { StickyCta } from '@/components/site/StickyCta';
-import { AFTER_JOINING, INSIDE, MEMBER_FAQ, PERSONAS } from '@/content/members';
+import { AFTER_JOINING, MEMBER_FAQ, PERSONAS } from '@/content/members';
 import { Photo } from '@/components/site/Photo';
+import { VERTICALS } from '@/content/home';
 import { OWNER_STEPS } from '@/content/eco-village';
 import { pageMetadata } from '@/lib/metadata';
 import { FaqData } from '@/components/site/StructuredData';
@@ -49,12 +50,16 @@ export default function MembersPage() {
 
         <section className="band band-sage" id="inside">
           <div className="wrap">
-            <div className="sec-head"><h2>What is inside the community</h2><p>Ten verticals that work together, so daily life is simple and nothing important is far away.</p></div>
+            <div className="sec-head"><h2>Life @ Vanaprastha</h2><p>Ten verticals that work together, so daily life is simple and nothing important is far away.</p></div>
             <div className="verts">
-              {INSIDE.map(({ icon, style, img, title, text }) => (
-                <article className={`v ${style}`} key={title}>
-                  {img && <div className="scene"><Photo img={img} alt="" /></div>}
-                  <span className="ic"><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p>
+              {VERTICALS.map(({ icon, img, name, text }, i) => [0, VERTICALS.length - 1].includes(i) ? ( // wide photo cards first and last, to fill the grid
+                <article className="v v-hero" key={name}>
+                  <div className="scene"><Photo img={img} alt="" /></div>
+                  <span className="ic"><Icon name={icon} /></span><h3>{name}</h3><p>{text}</p>
+                </article>
+              ) : (
+                <article className="v v-sm" key={name}>
+                  <span className="ic"><Icon name={icon} /></span><h3>{name}</h3><p>{text}</p>
                 </article>
               ))}
             </div>
