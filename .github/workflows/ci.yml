@@ -16,7 +16,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      - run: npm run package
+      - run: shellcheck infra/*.sh
+      - run: sed 's/__SITE__/:80/' infra/Caddyfile | docker run --rm -i caddy:2 sh -c 'cat > /tmp/Caddyfile && caddy validate --adapter caddyfile --config /tmp/Caddyfile'
+      - run: npm run package -- --test
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e
         env: { ALL_BROWSERS: 1 }

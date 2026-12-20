@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SendEnquiryEmailsOnly",
+      "Effect": "Allow",
+      "Action": "ses:SendEmail",
+      "Resource": "*",
+      "Condition": { "StringEquals": { "ses:FromAddress": "enquiries@vanaprastha.life" } }
+    }
+  ]
+}

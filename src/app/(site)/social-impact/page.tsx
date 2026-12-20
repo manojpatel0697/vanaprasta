@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
 export default function SocialImpactPage() {
   return (
     <InnerPage
+      path="/social-impact"
       eyebrow="Social responsibility" title="Women and farmers come first"
       lead="Empowering local women and empowering farmers are the two main aims of our social responsibility work."
       img="farmer" position="60% 35%" sections={IMPACT_SECTIONS}

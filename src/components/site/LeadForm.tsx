@@ -2,13 +2,11 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { CONTACT_EMAIL, PREVIEW } from '@/content/site';
+import { Fragment, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { DEFAULT_PLOT, farmText, homeText } from '@/content/studio';
 import { campaignTags } from '@/lib/campaign';
 import { saveDesign, useDesign } from '@/lib/design';
-import { enquiryMail } from '@/lib/enquiry-mail';
-import { AGE_GROUPS, LAND_ANSWERS, MODE_LABELS, MOVE_TIMES, REASON_LIMIT, TIERS, normaliseEmail, normalisePhone, type LeadMode } from '@/lib/lead-fields';
+import { AGE_GROUPS, LAND_ANSWERS, MOVE_TIMES, REASON_LIMIT, TIERS, normaliseEmail, normalisePhone, type LeadMode } from '@/lib/lead-fields';
 
 declare global {
   interface Window { fbq?: (...args: unknown[]) => void; gtag?: (...args: unknown[]) => void }
@@ -67,10 +65,8 @@ export function LeadForm({ variant, title, button }: Props) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const thanks = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<LeadMode>(variant === 'dev' ? 'dev' : 'member');
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'too-many'>('idle');
-  const [mail, setMail] = useState<string>(); // used on the preview only
 
   const design = useDesign();
   const plot = design.plot ?? DEFAULT_PLOT;
@@ -106,6 +102,7 @@ export function LeadForm({ variant, title, button }: Props) {
     e.preventDefault();
     if (status === 'sending') return;
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const mode: LeadMode = variant === 'both' ? (data.mode === 'dev' ? 'dev' : 'member') : variant;
     const fields = CHECKED.filter((field) => field in data);
     const found: Errors = Object.fromEntries(fields.map((field) => [field, check(field, data[field] ?? '')]));
     if (!data.consent) found.consent = CONSENT_HELP;
@@ -113,13 +110,6 @@ export function LeadForm({ variant, title, button }: Props) {
     const firstBad = [...fields, 'consent' as const].find((field) => found[field]);
     if (firstBad) {
       (e.currentTarget.elements.namedItem(firstBad) as HTMLInputElement).focus();
-      return;
-    }
-
-    if (PREVIEW) {
-      const link = enquiryMail({ ...data, farm, home }, MODE_LABELS[mode]);
-      setMail(link);
-      window.location.href = link;
       return;
     }
 
@@ -172,10 +162,14 @@ export function LeadForm({ variant, title, button }: Props) {
     );
   }
 
-  const modeSwitch: ReactNode = (
+  // The browser keeps this choice, so it also counts if it is made before the script has loaded.
+  const modeSwitch = (
     <div className="seg" role="radiogroup" aria-label="I am interested in">
       {([['member', 'I want to live here'], ['dev', 'I want to build one']] as const).map(([value, label]) => (
-        <ModeOption key={value} id={`${value}-${id}`} name={`who-${id}`} value={value} label={label} checked={mode === value} onSelect={setMode} />
+        <Fragment key={value}>
+          <input type="radio" id={`${value}-${id}`} name="mode" value={value} defaultChecked={value === 'member'} />
+          <label htmlFor={`${value}-${id}`}>{label}</label>
+        </Fragment>
       ))}
     </div>
   );
@@ -206,12 +200,10 @@ export function LeadForm({ variant, title, button }: Props) {
         <label htmlFor={`consent-${id}`}>I agree that the Vanaprastha team may contact me by phone, WhatsApp or email about my enquiry, as the <Link href="/privacy">privacy policy</Link> explains.</label>
         <div className="err" id={`consent-${id}-error`}>{errors.consent}</div>
       </div>
-      {PREVIEW && <p className="preview-note">This website is still a preview, so the form does not send or save anything itself. The button opens your email app with your answers written out, for you to check and send to our team.</p>}
       <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
-        {PREVIEW ? 'Write to our team' : status === 'sending' ? <><span className="spin" aria-hidden="true" /> Sending</>
+        {status === 'sending' ? <><span className="spin" aria-hidden="true" /> Sending</>
           : button ?? (variant === 'member' ? 'Join the interest list' : 'Send my details')}
       </button>
-      {mail && <p className="preview-note" role="status">If no email opened, <a href={mail}>try again</a> or write to {CONTACT_EMAIL}.</p>}
       {status === 'failed' && <div className="err" role="alert">{SEND_FAILED}</div>}
       {status === 'too-many' && <div className="err" role="alert">{TOO_MANY}</div>}
     </>
@@ -219,7 +211,7 @@ export function LeadForm({ variant, title, button }: Props) {
 
   return (
     // method="post" keeps personal details out of the address bar if JavaScript has not loaded yet.
-    <form ref={form} className={status === 'sent' ? 'form sent' : 'form'} data-mode={mode} method="post" noValidate onSubmit={onSubmit} onFocus={() => router.prefetch('/thanks')}>
+    <form ref={form} className={status === 'sent' ? 'form sent' : 'form'} data-mode={variant === 'both' ? undefined : variant} method="post" noValidate onSubmit={onSubmit} onFocus={() => router.prefetch('/thanks')}>
       {/* Only bots fill this in; the server ignores those submissions. */}
       <input className="sr" name="vp_check" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="fields">
@@ -244,18 +236,5 @@ export function LeadForm({ variant, title, button }: Props) {
         <p>Our team will contact you soon.</p>
       </div>
     </form>
-  );
-}
-
-type ModeOptionProps = {
-  id: string; name: string; value: LeadMode; label: string; checked: boolean; onSelect: (mode: LeadMode) => void;
-};
-
-function ModeOption({ id, name, value, label, checked, onSelect }: ModeOptionProps) {
-  return (
-    <>
-      <input type="radio" id={id} name={name} value={value} checked={checked} onChange={() => onSelect(value)} />
-      <label htmlFor={id}>{label}</label>
-    </>
   );
 }

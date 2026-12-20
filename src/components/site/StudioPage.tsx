@@ -5,6 +5,7 @@ import { LeadForm } from './LeadForm';
 import { NextSteps } from './NextSteps';
 
 type Props = {
+  path: string;
   title: string; lead: string; img: PhotoName; position?: string;
   heading: string; intro: string;
   /** What the visitor designs here, as in "your farm". */
@@ -12,9 +13,10 @@ type Props = {
 };
 
 /** Frame shared by the Farm Studio and the Home Studio. */
-export function StudioPage({ title, lead, img, position, heading, intro, subject, children }: Props) {
+export function StudioPage({ path, title, lead, img, position, heading, intro, subject, children }: Props) {
   return (
     <InnerPage
+      path={path}
       eyebrow="Vanaprastha Eco Village" title={title} lead={lead} img={img} position={position} joinHref="#join"
       sticky={{ href: '#output', label: `See your ${subject}` }} actions={<a className="btn btn-primary" href="#design">Start designing</a>}
     >

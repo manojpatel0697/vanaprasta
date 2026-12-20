@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
 export default function ClinicPage() {
   return (
     <InnerPage
+      path="/clinic"
       eyebrow="Proposed, at the planning stage" title="Namma Clinic"
       lead="Care closer to home for every member of the family: a small rural clinic, proposed for outpatient care, diagnostics and emergency triage."
       img="clinic-village" position="82% 35%" actions={<a className="btn btn-primary" href="#services">See the services</a>}

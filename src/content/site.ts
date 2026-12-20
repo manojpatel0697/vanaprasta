@@ -6,7 +6,7 @@ type Business = {
   /** With country code, for example +919876543210. Each one adds its own link or button to the site. */
   phone?: string; whatsapp?: string;
 };
-/** An optional detail appears on the site as soon as it is filled in. `npm run deploy` lists what is missing. */
+/** An optional detail appears on the site as soon as it is filled in. README.md lists what is still missing. */
 export const BUSINESS: Business = {
   legalName: 'Vanaprastha',
   reraNumber: undefined,
@@ -14,20 +14,17 @@ export const BUSINESS: Business = {
   whatsapp: undefined,
 };
 
-/** Public address, set at build time once the domain is decided, e.g. https://www.vanaprastha.life */
+/** Public address, set at build time once the domain is decided, e.g. https://vanaprastha.life */
 export const SITE_URL = process.env.SITE_URL || undefined;
-
-/** The copy on Vercel, where the client approves the site. It has no email or database, so the forms deliver nothing and say so. */
-export const PREVIEW = process.env.SITE_PREVIEW === '1';
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/concept', label: 'Our concept' },
   { href: '/eco-village', label: 'Eco Village' },
   { href: '/agri-startup-village', label: 'Startup Village' },
-  { href: '/resort', label: 'Prakriti' },
+  { href: '/resort', label: 'Prakriti Resort' },
   { href: '/social-impact', label: 'Social impact' },
-  { href: '/clinic', label: 'Clinic' },
+  { href: '/clinic', label: 'Namma Clinic' },
   { href: '/contact', label: 'Contact' },
 ] as const;
 

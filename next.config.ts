@@ -18,14 +18,12 @@ const csp = [
 ].join('; ');
 
 const config: NextConfig = {
-  // AWS runs the standalone server. Vercel, which sets VERCEL, packages the site itself.
-  output: process.env.VERCEL ? undefined : 'standalone',
-  env: { SITE_PREVIEW: process.env.VERCEL ? '1' : '' }, // see PREVIEW in src/content/site.ts
+  output: 'standalone', // a folder that runs on its own, see scripts/package.mjs
   poweredByHeader: false,
-  compress: false, // CloudFront compresses
+  compress: false, // Caddy compresses, see infra/Caddyfile
   reactStrictMode: true,
   devIndicators: false,
-  // Images are served as they are. scripts/package.mjs leaves out the native image library.
+  // scripts/photos.mjs has already made every size that visitors need.
   images: { unoptimized: true },
   async headers() {
     return [{
@@ -33,6 +31,8 @@ const config: NextConfig = {
       headers: [
         { key: 'Content-Security-Policy', value: csp },
         { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+        // A copy without its final address stays out of search results.
+        ...(process.env.SITE_URL ? [] : [{ key: 'X-Robots-Tag', value: 'noindex' }]),
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'X-Frame-Options', value: 'DENY' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
@@ -40,7 +40,7 @@ const config: NextConfig = {
       ],
     }];
   },
-  // Addresses used by the previous vanaprastha.life website and the static preview.
+  // Addresses used by the previous vanaprastha.life website and the first static version.
   async redirects() {
     return [
       { source: '/vanaprastha', destination: '/concept', permanent: true },

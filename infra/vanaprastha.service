@@ -1,0 +1,33 @@
+[Unit]
+Description=Vanaprastha website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vanaprastha
+Group=vanaprastha
+WorkingDirectory=/srv/vanaprastha/current
+EnvironmentFile=/etc/vanaprastha.env
+Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=3000 DATA_DIR=/var/lib/vanaprastha
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=2
+
+# The website can write only to its own folder, which holds the copies of enquiries.
+StateDirectory=vanaprastha
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -16,6 +16,7 @@ export const metadata = pageMetadata({
 export default function EcoVillagePage() {
   return (
     <InnerPage
+      path="/eco-village"
       eyebrow="Our first project, at the planning stage" title="Vanaprastha Eco Village"
       lead="A village planned around a lake, with miniature farms, compact homes and neighbours you know."
       img="eco-village" position="50% 12%" sections={VILLAGE_SECTIONS}

@@ -25,7 +25,7 @@ export default async function ArticlePage({ params }: Props) {
   const article = await findArticle(params);
   const { slug, tag, title, summary, minutes, img, paragraphs } = article;
   return (
-    <InnerPage eyebrow={tag} title={title} lead={summary} img={img}>
+    <InnerPage path={`/journal/${slug}`} eyebrow={tag} title={title} lead={summary} img={img}>
       <section className="band band-mist">
         <div className="wrap"><article className="article"><p className="meta">{minutes} min read</p>{paragraphs.map((p) => <p key={p}>{p}</p>)}</article></div>
       </section>

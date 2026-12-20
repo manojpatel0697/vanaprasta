@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4100;
 
-// Runs against the packaged build: `npm run package` first.
+// Runs against the packaged build: `npm run package -- --test` first.
 export default defineConfig({
   testDir: 'tests/e2e',
   forbidOnly: Boolean(process.env.CI),

@@ -17,6 +17,7 @@ export const metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <InnerPage
+      path="/contact"
       eyebrow="Contact" title="Talk to our team" lead="Whether you would like to live in a community or build one, we would love to hear from you."
       img="trail" position="78% 20%" joinHref="#join"
       actions={<a className="btn btn-primary" href="#join">Leave your details</a>}

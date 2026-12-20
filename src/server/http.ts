@@ -22,7 +22,7 @@ export async function readJson(request: Request): Promise<unknown> {
   }
 }
 
-/** Logs an unexpected error under a marker that infra/template.yaml raises an alarm on. */
+/** Logs an unexpected error. The visitor is told nothing about its cause. */
 export function unexpected(where: string, e: unknown) {
   console.error('REQUEST_FAILED', where, e);
   return fail(500, 'Something went wrong. Please try again.');

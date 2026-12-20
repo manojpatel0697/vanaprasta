@@ -191,7 +191,7 @@ p{max-width:62ch}
 .err{color:var(--clay);font-size:.9rem;min-height:1.2em}
 .form .btn{width:100%;margin-top:.3rem}
 .form small{display:block;margin-top:.9rem;color:var(--muted);font-size:.88rem}
-.form[data-mode="member"] .is-dev,.form[data-mode="dev"] .is-member{display:none}
+.form[data-mode="member"] .is-dev,.form[data-mode="dev"] .is-member,.form:has([name=mode][value=member]:checked) .is-dev,.form:has([name=mode][value=dev]:checked) .is-member{display:none}
 .thanks{display:none}.thanks h3{font-size:1.8rem;margin-bottom:.8rem}.thanks p{color:var(--muted)}
 .form.sent .fields{display:none}.form.sent .thanks{display:block}
 
@@ -650,7 +650,7 @@ footer{background:var(--ink)!important}
 .btn{border-radius:999px}
 
 /* ================= LIGHT GREEN PASS + ENHANCED COLOUR GRADE ================= */
-:root{--lg2:#E1F1BF;--lg3:#CBE6A0;--leaf2:#278246;--acc:#F5A300}
+:root{--lg2:#E1F1BF;--lg3:#CBE6A0;--leaf2:#1F6E3A;--acc:#F5A300}
 /* every former dark-green band becomes fresh light green with dark type */
 .band-ink,.stats,#model,#day{background:linear-gradient(160deg,var(--lg2) 0%,var(--lg3) 100%)!important;color:var(--ink)!important}
 #model{background:linear-gradient(160deg,#E9F5CF 0%,#D5EAAE 100%)!important}

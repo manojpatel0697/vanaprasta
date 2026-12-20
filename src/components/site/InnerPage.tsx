@@ -4,9 +4,12 @@ import { SiteHeader } from './SiteHeader';
 import { PageLink } from './PageLink';
 import { Photo } from './Photo';
 import { StickyCta } from './StickyCta';
+import { BreadcrumbData } from './StructuredData';
 import type { PhotoName } from '@/lib/photos';
 
 type Props = {
+  /** Address of the page, for search engines. */
+  path: string;
   eyebrow: string; title: string; lead: string;
   img: PhotoName; position?: string;
   /** Links to the parts of a long page, shown under the banner. */
@@ -19,7 +22,7 @@ type Props = {
 };
 
 /** Frame shared by the dedicated pages: header, photo banner, content and footer. */
-export function InnerPage({ eyebrow, title, lead, img, position, sections, actions, children, joinHref = '/members#join', sticky = { href: joinHref, label: 'Join the interest list' } }: Props) {
+export function InnerPage({ path, eyebrow, title, lead, img, position, sections, actions, children, joinHref = '/members#join', sticky = { href: joinHref, label: 'Join the interest list' } }: Props) {
   return (
     <>
       <SiteHeader cta={{ href: joinHref, label: 'Join the interest list' }} />
@@ -37,6 +40,7 @@ export function InnerPage({ eyebrow, title, lead, img, position, sections, actio
         {children}
       </main>
       <StickyCta href={sticky.href}>{sticky.label}</StickyCta>
+      <BreadcrumbData path={path} title={title} />
       <SiteFooter withLinks />
     </>
   );

@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
 export default function JournalPage() {
   return (
     <InnerPage
+      path="/journal"
       eyebrow="Journal" title="Notes from the farm" lead="On farming, philosophy, the land and the life we are building together."
       img="journal" position="76% 15%"
     >

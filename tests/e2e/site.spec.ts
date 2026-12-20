@@ -87,9 +87,10 @@ test('the explorers respond to clicks', async ({ page }) => {
 });
 
 test('one visitor cannot send enquiries without end, even with made-up addresses', async ({ request }) => {
+  // serve-package.mjs replaces x-client-ip as Caddy does, and x-test-visitor stands for the real address.
   const send = (i: number, visitor: string) => request.post('/api/leads', {
     data: { mode: 'member', name: 'Flood', phone: '9876543210', consent: true },
-    headers: { 'x-forwarded-for': `10.0.0.${i}, ${visitor}`, 'x-client-ip': `10.0.1.${i}` },
+    headers: { 'x-test-visitor': visitor, 'x-forwarded-for': `10.0.0.${i}`, 'x-client-ip': `10.0.1.${i}` },
   }).then((r) => r.status());
   const visitor = `203.0.113.${Date.now() % 250}`;
   const statuses = [];
@@ -163,4 +164,33 @@ test('the phone menu closes with Escape', async ({ page }) => {
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('search and answer engines get the full address of every page', async ({ request }) => {
+  expect(await (await request.get('/robots.txt')).text()).toMatch(/Allow: \/\n[^]*Sitemap: https:\/\/site\.example\/sitemap\.xml/);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const llms = await (await request.get('/llms.txt')).text();
+  for (const path of PAGES.filter((p) => p !== '/thanks')) {
+    const address = `https://site.example${path}`;
+    expect(sitemap).toContain(`<loc>${address}</loc>`);
+    if (!['/privacy', '/cookies', '/terms'].includes(path)) expect(llms).toContain(`(${address})`);
+    const html = await (await request.get(path)).text();
+    expect(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).toBe(path === '/' ? 'https://site.example' : address);
+    const image = html.match(/property="og:image" content="https:\/\/site\.example([^"]+\.jpg)"/)?.[1];
+    expect((await request.get(image!)).headers()['content-type'], path).toBe('image/jpeg');
+  }
+});
+
+test('the health check answers', async ({ request }) => {
+  expect(await (await request.get('/api/health')).json()).toEqual({ ok: true });
+});
+
+test('the menu stays on one line on a laptop, and becomes a button before it runs out of room', async ({ page }) => {
+  for (const width of [1181, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/resort');
+    for (const item of await page.locator('.nav ul a, .nav .wrap > .btn').filter({ visible: true }).all()) expect(await item.evaluate((e) => e.scrollHeight), width.toString()).toBeLessThan(50);
+  }
+  await page.setViewportSize({ width: 1180, height: 800 });
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
 });

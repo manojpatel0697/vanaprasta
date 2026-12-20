@@ -20,15 +20,15 @@ import { Split } from '@/components/site/InnerPage';
 import { PageLink } from '@/components/site/PageLink';
 import { Photo } from '@/components/site/Photo';
 import { pageMetadata } from '@/lib/metadata';
-import { OrganizationData } from '@/components/site/StructuredData';
+import { OrganizationData, WebSiteData } from '@/components/site/StructuredData';
 import { PhoneItem } from '@/components/site/PhoneLinks';
 
 /** The questions that decide whether someone leaves their details. The members page has them all. */
-const HOME_QUESTIONS = ['Is the community built yet?', 'Where will it be?', 'Is this a holiday stay or a permanent home?', 'What does membership cost?', 'Can I work remotely from the farm?', 'Will there be medical care nearby?'];
+const HOME_QUESTIONS = ['What is Vanaprastha?', 'Is the community built yet?', 'Where will it be?', 'Is this a holiday stay or a permanent home?', 'What does membership cost?', 'Can I work remotely from the farm?', 'Will there be medical care nearby?'];
 const HOME_FAQ = MEMBER_FAQ.filter(({ q }) => HOME_QUESTIONS.includes(q));
 
 export const metadata = pageMetadata({
-  title: 'Life @ Vanaprastha | Add life to your years',
+  title: 'Life @ Vanaprastha | A farming community for every age',
   description: 'Vanaprastha is a planned farming community for young families, working adults, elders and people planning a second innings. See the ten parts of life here.',
   path: '/', img: 'family',
 });
@@ -138,6 +138,7 @@ export default function HomePage() {
       </main>
       <StickyCta>Join the interest list</StickyCta>
       <OrganizationData />
+      <WebSiteData />
       <SiteFooter withLinks />
     </>
   );

@@ -29,7 +29,7 @@ footer .explore ul{grid-template-columns:1fr 1fr;column-gap:1.4rem}
 .split-copy h3{font-size:1.9rem;margin-bottom:1rem}
 .split-copy p{color:var(--muted);margin-bottom:1rem}
 .split-copy .btn{margin-top:.8rem}
-.resort-logo{display:block;width:min(340px,80%);height:auto;margin-bottom:2rem}
+.resort-logo{display:block;width:min(470px,100%);height:auto;margin-bottom:2rem}
 .photo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .photo-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(8,51,43,.5)}
 .photo-card img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -59,7 +59,7 @@ footer .explore ul{grid-template-columns:1fr 1fr;column-gap:1.4rem}
 .tours figcaption{display:grid;gap:.2rem;margin-top:.8rem}
 .tours figcaption span{color:#35503f;font-size:.95rem}
 
-@media(max-width:1080px){
+@media(max-width:1180px){
   .nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:.4rem 28px 1.2rem;box-shadow:0 20px 30px -20px rgba(8,51,43,.5)}
   .nav ul.open{display:flex}
   .nav .menu-only{display:block}
@@ -203,7 +203,6 @@ footer h2{line-height:1.3;letter-spacing:0}
 .consent label{font-size:.95rem;line-height:1.5;color:var(--muted);cursor:pointer}
 .consent a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 .consent .err{grid-column:2}
-.preview-note{margin:0 0 .9rem;padding:.6rem .8rem;border-left:3px solid var(--acc);background:#FFF6E0;color:var(--ink);font-size:.92rem;line-height:1.45}
 
 .split-copy .eyebrow{color:var(--leaf2);font-weight:600;margin-bottom:.6rem}
 .activities{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -218,7 +217,7 @@ footer h2{line-height:1.3;letter-spacing:0}
 .by a{text-decoration:underline;text-underline-offset:.2em}
 .pairs .personas{grid-template-columns:1fr 1fr}
 /* The logo already leads home, which leaves room for every page in the menu. */
-@media(min-width:1081px){.nav ul{gap:clamp(.8rem,1.5vw,1.25rem)}.nav li:first-child{display:none}}
+@media(min-width:1181px){.nav ul{gap:1rem}.nav ul a{font-size:.94rem;white-space:nowrap}.nav li:first-child{display:none}.nav .btn{flex:none}}
 @media(max-width:960px){.activities,.pairs .personas{grid-template-columns:1fr}}
 @media(max-width:520px){.activity{grid-template-columns:104px 1fr}.activity>div{padding:1rem 1.1rem}.context{grid-template-columns:1fr}}
 .vx-body h3{font-size:clamp(1.7rem,2.8vw,2.5rem);text-wrap:balance}

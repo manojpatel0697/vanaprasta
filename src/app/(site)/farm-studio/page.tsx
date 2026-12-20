@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
 export default function FarmStudioPage() {
   return (
     <StudioPage
+      path="/farm-studio"
       title="Farm Studio" lead="Choose a plot and what you would grow on it, and see a farm take shape." img="farm-overview" subject="farm"
       heading="Design your farm" intro="Start with the plot size, which decides the GrowBox. Then choose from ten growing categories. We have suggested a mix to begin with."
     >

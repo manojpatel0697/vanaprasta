@@ -3,6 +3,9 @@ import { expect, test } from '@playwright/test';
 const sent = (page: import('@playwright/test').Page) =>
   page.waitForRequest((r) => r.url().endsWith('/api/leads')).then((r) => r.postDataJSON());
 
+// Answered beforehand: otherwise the cookie question can appear under the pointer in the middle of a click.
+test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('vp_cookie_choice', 'rejected')));
+
 test('the contact form sends an enquiry about building one and shows the thank-you page', async ({ page }) => {
   await page.goto('/contact?utm_source=facebook&utm_campaign=launch');
   const form = page.locator('#join form');
@@ -17,6 +20,20 @@ test('the contact form sends an enquiry about building one and shows the thank-y
   expect(await request).toMatchObject({ mode: 'dev', name: 'Asha Rao', reason: 'A farm of my own', page: '/contact', utm_source: 'facebook', utm_campaign: 'launch' });
   await expect(page).toHaveURL(/\/thanks$/);
   await expect(page.getByRole('heading', { name: 'Thank you. We have your details.' })).toBeVisible();
+});
+
+test('a choice made before the page has finished loading is kept', async ({ page }) => {
+  let load = () => {};
+  const held = new Promise<void>((resolve) => { load = resolve; });
+  await page.route('**/_next/static/**/*.js', async (route) => { await held; await route.continue(); });
+  await page.goto('/contact', { waitUntil: 'commit' });
+  const form = page.locator('#join form');
+  await form.getByText('I want to build one').click();
+  await expect(form.getByLabel('Tier of interest')).toBeVisible();
+  load();
+  await page.waitForLoadState('networkidle');
+  await expect(form.getByLabel('I want to build one')).toBeChecked();
+  await expect(form.getByLabel('Tier of interest')).toBeVisible();
 });
 
 test('the member form keeps the ad source from an earlier page', async ({ page }) => {
