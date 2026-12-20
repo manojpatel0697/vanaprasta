@@ -1,5 +1,5 @@
 import { sharePhotoUrl, type SharePhoto } from '@/content/share-photos';
-import { BUSINESS, CONTACT_EMAIL, EXPLORE_LINKS, INSTAGRAM, SITE_URL } from '@/content/site';
+import { BUSINESS, CONTACT_EMAIL, EXPLORE_LINKS, INSTAGRAM, PROJECT_PAGES, SITE_URL } from '@/content/site';
 
 const address = (path: string) => `${SITE_URL ?? ''}${path}`;
 
@@ -26,10 +26,10 @@ export const WebSiteData = () => (
   }} />
 );
 
-/** Where the page sits: Home, then the journal for an article, then the page itself. */
+/** Where the page sits: Home, then the journal or Our Projects if it belongs there, then the page itself. */
 export function BreadcrumbData({ path, title }: { path: string; title: string }) {
   const name = EXPLORE_LINKS.find(({ href }) => href === path)?.label ?? title;
-  const crumbs = [{ name: 'Home', path: '/' }, ...(path.startsWith('/journal/') ? [{ name: 'Journal', path: '/journal' }] : []), { name, path }];
+  const crumbs = [{ name: 'Home', path: '/' }, ...(path.startsWith('/journal/') ? [{ name: 'Journal', path: '/journal' }] : []), ...(PROJECT_PAGES.includes(path) ? [{ name: 'Our Projects', path: '/projects' }] : []), { name, path }];
   return (
     <StructuredData data={{
       '@type': 'BreadcrumbList',

@@ -15,7 +15,7 @@ export const VILLAGE_SECTIONS = [
 ] as const;
 
 export const VILLAGE_FACTS = [
-  { value: '100 acres', label: 'approximately, in the working plan' },
+  { value: '250 acres', label: 'approximately, in the working plan' },
   { value: '298', label: 'miniature farms planned' },
   { value: '4 sizes', label: 'of plot, from 5.5 guntas to one acre' },
   { value: 'Planning stage', label: 'location to be announced' },

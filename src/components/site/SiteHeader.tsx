@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { JOIN_LINKS, NAV_LINKS } from '@/content/site';
+import { JOIN_LINKS, NAV_LINKS, PROJECT_PAGES } from '@/content/site';
 import { Brand } from './Brand';
 import { PageLink } from './PageLink';
 
@@ -31,6 +31,9 @@ export function SiteHeader({ cta, lite }: Props) {
     return () => document.removeEventListener('keydown', close);
   }, [open]);
 
+  const isHere = (href: string) =>
+    href === pathname || (href !== '/' && pathname.startsWith(`${href}/`)) || (href === '/projects' && PROJECT_PAGES.includes(pathname));
+
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -40,7 +43,7 @@ export function SiteHeader({ cta, lite }: Props) {
           <nav aria-label="Main">
             <ul className={open ? 'open' : undefined} onClick={() => setOpen(false)}>
               {NAV_LINKS.map(({ href, label }) => (
-                <li key={href}><PageLink href={href} aria-current={href === pathname || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'page' : undefined}>{label}</PageLink></li>
+                <li key={href}><PageLink href={href} aria-current={isHere(href) ? 'page' : undefined}>{label}</PageLink></li>
               ))}
               {/* The header button is hidden on small screens, so the menu offers these instead. */}
               {JOIN_LINKS.map(({ href, label }) => <li key={href} className="menu-only"><PageLink href={href}>{label}</PageLink></li>)}

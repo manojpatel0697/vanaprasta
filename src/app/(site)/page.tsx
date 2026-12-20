@@ -80,7 +80,7 @@ export default function HomePage() {
 
         <section className="band band-sage" id="projects">
           <div className="wrap">
-            <div className="sec-head"><h2>The first village</h2><p>The figures come from the current working plan and may change.</p></div>
+            <div className="sec-head"><h2>Our projects</h2><p>The figures come from the current working plan and may change.</p></div>
             <FirstProject />
           </div>
         </section>
@@ -109,7 +109,7 @@ export default function HomePage() {
             <h2>A village that works with its neighbours</h2>
             <p>We propose a women-led food cooperative, where local growers can take part and share in the benefits. Its food would reach the village café and the weekly Nammura Santhe.</p>
             <p>Farmers would also lead learning visits for government schools, and bring the farm to the school.</p>
-            <div className="hero-cta"><PageLink className="btn btn-primary" href="/agri-startup-village">See the Agri Startup Village</PageLink><PageLink className="btn btn-line" href="/learning">See farm learning</PageLink></div>
+            <div className="hero-cta"><PageLink className="btn btn-primary" href="/agri-startup-village">See the Agri Startup Village</PageLink><PageLink className="btn btn-line" href="/learning">See Learning Beyond Classrooms</PageLink></div>
           </Split>
         </section>
 

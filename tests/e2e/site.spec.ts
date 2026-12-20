@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/eco-village', '/farm-studio', '/home-studio', '/social-impact', '/learning', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
+const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/projects', '/eco-village', '/farm-studio', '/home-studio', '/social-impact', '/learning', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
 
 for (const path of PAGES) {
   test(`${path} loads without errors`, async ({ page }) => {
@@ -31,7 +31,7 @@ test('every internal link leads to a page that exists', async ({ page, request }
 test('addresses from vanaprastha.life lead to the new pages', async ({ request }) => {
   const moved = {
     '/vanaprastha': '/concept', '/vanaprastha/prakriti-resort': '/resort', '/vanaprastha/namma-clinic': '/clinic',
-    '/projects': '/eco-village', '/blog': '/journal', '/blog/what-biochar-does-for-soil': '/journal/what-biochar-does-for-soil',
+    '/blog': '/journal', '/blog/what-biochar-does-for-soil': '/journal/what-biochar-does-for-soil',
     '/blog/why-we-chose-this-land': '/journal', // offline until its claims are checked
   };
   for (const [from, to] of Object.entries(moved)) {
@@ -194,3 +194,17 @@ test('the menu stays on one line on a laptop, and becomes a button before it run
   await page.setViewportSize({ width: 1180, height: 800 });
   await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
 });
+
+for (const [device, width, h1, h2] of [['phone', 390, 34, 28], ['laptop', 1366, 50, 37]] as const) {
+  test(`text sizes on a ${device} stay within the usual range for a website`, async ({ page }) => {
+    test.slow(); // opens every page in turn
+    await page.setViewportSize({ width, height: 800 });
+    const largest = (selector: string) => page.locator(selector).evaluateAll((all) => Math.max(0, ...all.map((e) => parseFloat(getComputedStyle(e).fontSize))));
+    for (const path of PAGES) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' }); // the styles are in by then, the photos are not needed
+      expect(await largest('h1'), path).toBeLessThanOrEqual(h1);
+      expect(await largest('h2'), path).toBeLessThanOrEqual(h2);
+      expect(await largest('body'), path).toBe(16);
+    }
+  });
+}

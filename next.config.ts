@@ -46,7 +46,6 @@ const config: NextConfig = {
       { source: '/vanaprastha', destination: '/concept', permanent: true },
       { source: '/vanaprastha/prakriti-resort', destination: '/resort', permanent: true },
       { source: '/vanaprastha/namma-clinic', destination: '/clinic', permanent: true },
-      { source: '/projects', destination: '/eco-village', permanent: true },
       { source: '/blog', destination: '/journal', permanent: true },
       { source: '/blog/:slug', destination: '/journal/:slug', permanent: true },
       { source: '/journal/why-we-chose-this-land', destination: '/journal', permanent: false }, // offline until its claims are checked

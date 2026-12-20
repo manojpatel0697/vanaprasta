@@ -20,7 +20,7 @@ export const SITE_URL = process.env.SITE_URL || undefined;
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/concept', label: 'Our concept' },
-  { href: '/eco-village', label: 'Eco Village' },
+  { href: '/projects', label: 'Our Projects' },
   { href: '/agri-startup-village', label: 'Startup Village' },
   { href: '/resort', label: 'Prakriti Resort' },
   { href: '/social-impact', label: 'Social impact' },
@@ -28,7 +28,7 @@ export const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
-export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/farm-studio', label: 'Farm Studio' }, { href: '/home-studio', label: 'Home Studio' }, { href: '/learning', label: 'Learning' }, { href: '/philosophy', label: 'Our philosophy' }, { href: '/net-zero', label: 'Net zero' }, { href: '/journal', label: 'Journal' }] as const;
+export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/eco-village', label: 'Eco Village' }, { href: '/farm-studio', label: 'Farm Studio' }, { href: '/home-studio', label: 'Home Studio' }, { href: '/learning', label: 'Learning Beyond Classrooms' }, { href: '/philosophy', label: 'Our philosophy' }, { href: '/net-zero', label: 'Net zero' }, { href: '/journal', label: 'Journal' }] as const;
 
 export const LEGAL_LINKS = [
   { href: '/privacy', label: 'Privacy policy' },
@@ -36,8 +36,11 @@ export const LEGAL_LINKS = [
   { href: '/terms', label: 'Terms and disclaimer' },
 ] as const;
 
+/** Pages that belong under Our Projects in the menu. */
+export const PROJECT_PAGES: readonly string[] = ['/eco-village'];
+
 /** The only project announced so far. */
-export const FIRST_PROJECT = { name: 'Vanaprastha Eco Village', size: 'About 100 acres' } as const;
+export const FIRST_PROJECT = { name: 'Vanaprastha Eco Village', size: 'About 250 acres' } as const;
 
 /** The two landing pages with their own enquiry forms. */
 export const JOIN_LINKS = [
