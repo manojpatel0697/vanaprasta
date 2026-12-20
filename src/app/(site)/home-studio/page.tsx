@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
 export default function HomeStudioPage() {
   return (
     <StudioPage
+      path="/home-studio"
       title="Home Studio" lead="Choose a house made from natural materials, and make it your own." img="home-rammed-earth" position="50% 40%" subject="home"
       heading="Design your home" intro="Start with the plot size, then choose the house, its walls, floors and rooms. Every home is planned solar-ready and paired with its GrowBox."
     >

@@ -14,6 +14,7 @@ export const metadata = pageMetadata({
 export default function StartupVillagePage() {
   return (
     <InnerPage
+      path="/agri-startup-village"
       eyebrow="Proposed, at the planning stage" title="Agri Startup Village"
       lead="Helping local women and farmers turn what they grow and know into enterprises they can help own."
       img="startup-village" position="88% 40%" sections={STARTUP_SECTIONS}

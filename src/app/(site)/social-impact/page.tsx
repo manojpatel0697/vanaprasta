@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
 export default function SocialImpactPage() {
   return (
     <InnerPage
+      path="/social-impact"
       eyebrow="Social responsibility" title="Women and farmers come first"
       lead="Empowering local women and empowering farmers are the two main aims of our social responsibility work."
       img="farmer" position="60% 35%" sections={IMPACT_SECTIONS}
@@ -43,7 +44,7 @@ export default function SocialImpactPage() {
           <h2>Learning Beyond Classrooms</h2>
           <p>Farmers would lead visits for government schools, and children would follow a crop from seed to harvest more than once.</p>
           <p>Where a class cannot travel, the farm would come to the school.</p>
-          <PageLink className="btn btn-primary" href="/learning">See the learning programme</PageLink>
+          <PageLink className="btn btn-primary" href="/learning">See Learning Beyond Classrooms</PageLink>
         </Split>
       </section>
       <ClosingBand title="Want to work with us?" text="We would like to hear from growers, women’s groups, schools and partners." href="/contact" label="Get in touch" />

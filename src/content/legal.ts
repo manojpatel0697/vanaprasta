@@ -1,5 +1,5 @@
 import { ANALYTICS_ID, PIXEL_ID } from '@/lib/consent';
-import { BUSINESS, CONTACT_EMAIL, PREVIEW } from './site';
+import { BUSINESS, CONTACT_EMAIL } from './site';
 
 export type LegalSection = { title: string; paragraphs?: string[]; list?: string[] };
 type LegalPage = { title: string; description: string; sections: LegalSection[] };
@@ -11,25 +11,16 @@ const us = BUSINESS.legalName;
 const trackers = [PIXEL_ID && 'Meta', ANALYTICS_ID && 'Google'].filter(Boolean).join(' and ');
 const contact = `Write to ${CONTACT_EMAIL}.`;
 
-/** For the copy that is reviewed before launch. It has no database, email or tracking of its own. */
-const PREVIEW_PRIVACY: LegalSection[] = [
-  { title: 'This is a preview', paragraphs: [`This copy of the website is for review before launch. It is run by ${us}. ${contact} The full privacy policy will replace this page at launch.`] },
-  { title: 'What the forms do', paragraphs: ['The enquiry forms on this preview do not send or save your answers. The button opens your own email app with your answers written out, and nothing reaches us unless you send that email.'] },
-  { title: 'If you send us an email', paragraphs: ['We use what you write only to answer you and to contact you about Vanaprastha. It stays in our email account while we are in conversation with you. We do not sell your details.'] },
-  { title: 'Hosting and tracking', paragraphs: ['Vercel hosts this preview, and uses your internet address to deliver the pages and protect the site. No advertising or analytics tools are loaded.'] },
-  { title: 'Your choices', paragraphs: [`You can ask to see, correct or delete what you have sent us. Email ${CONTACT_EMAIL} with the subject "Delete my details", or "Grievance" if you have a complaint.`] },
-];
-
 export const PRIVACY: LegalPage = {
   title: 'Privacy policy',
   description: 'What we collect when you visit or contact Vanaprastha, why, and the choices you have.',
-  sections: PREVIEW ? PREVIEW_PRIVACY : [
+  sections: [
     { title: 'Who we are', paragraphs: [`This website is run by ${us}. In this policy, "we" means ${us}. ${contact}`] },
     { title: 'What we collect', list: [
       'What you enter in an enquiry form: your name and mobile number, and, if you give them, your email address, city, age group, when you may move, the support you are interested in, whether you have land, what draws you to Vanaprastha, and the farm or home you designed in our studios.',
       'Which page you sent the form from, and the labels in the link that brought you here, such as the name of an ad.',
       ...(trackers ? [`If you accept cookies, information about your visit collected by ${trackers}. Our cookie policy explains this.`] : []),
-      'Your internet address, which our hosting provider uses to deliver the pages and protect the site. When you send a form, we also keep a scrambled copy of it, and of your email address, for a few days to stop repeated or automated enquiries.',
+      'Your internet address, which is used to deliver the pages and protect the site. When you send a form, our server also remembers it for up to an hour, and your email address for up to a day, to stop repeated or automated enquiries. It does not save these.',
     ] },
     { title: 'Why we use it', paragraphs: ['We use your enquiry only to contact you about Vanaprastha, to answer your questions and to understand which of our links and pages are useful. We do this with the consent you give by ticking the box on the form. You can withdraw it at any time. We do not sell your details.'] },
     { title: 'Who else handles it', list: [
@@ -37,12 +28,12 @@ export const PRIVACY: LegalPage = {
       'Our email provider holds the enquiry emails that our team receives.',
       ...(trackers ? [`${trackers} ${PIXEL_ID && ANALYTICS_ID ? 'receive' : 'receives'} information about your visit, but only if you accept cookies. We do not send them your name, mobile number or email address.`] : []),
     ], paragraphs: ['These companies handle information for us, sometimes outside India. We may also share information when the law requires it.'] },
-    { title: 'How long we keep it', paragraphs: ['We keep your enquiry while we are in conversation with you about Vanaprastha. We delete it when you ask us to, unless the law requires us to keep it. Deleted details can remain in automatic backups for up to 35 days.'] },
+    { title: 'How long we keep it', paragraphs: ['We keep your enquiry while we are in conversation with you about Vanaprastha. We delete it when you ask us to, unless the law requires us to keep it. Deleted details can remain in automatic backups for up to 7 days.'] },
     { title: 'Your choices and rights', paragraphs: [`You can ask to see, correct or delete your details, withdraw your consent, or name someone to act for you if you die or cannot act yourself. ${contact} If you are not satisfied with our answer, you can complain to the Data Protection Board of India.`] },
     { title: 'How to have your details deleted', paragraphs: [`Email ${CONTACT_EMAIL} with the subject "Delete my details" and the mobile number you used in the form, so that we can find your enquiry. We will confirm when it is done.`] },
     { title: 'Complaints', paragraphs: [`If you have a complaint about how we handle your details, email ${CONTACT_EMAIL} with the subject "Grievance".`] },
     { title: 'Enquiring for someone else', paragraphs: ['If you enquire for a parent or relative, please give your own contact details, and tell us about them only with their agreement. This website is meant for adults.'] },
-    { title: 'Security and changes', paragraphs: ['Details are encrypted when they are sent to this website and when they are stored in our database. If we change this policy, we will publish the new version here with a new date.'] },
+    { title: 'Security and changes', paragraphs: ['Details are encrypted when they are sent to this website. Our copy is kept on a server that only the people who run this website can open. If we change this policy, we will publish the new version here with a new date.'] },
   ],
 };
 
@@ -52,7 +43,7 @@ export const COOKIES: LegalPage = {
   sections: [
     { title: 'What is stored without asking', paragraphs: ['This website sets no cookies of its own. It can store these small notes in your browser:'], list: [
       ...(trackers ? ['Your cookie choice, so that we do not ask on every page. It stays until you clear your browser data.'] : []),
-      `The labels in the link that brought you here, such as the name of an ad. ${PREVIEW ? 'They are' : 'They are added to your enquiry if you send one, and are'} removed when you close the tab.`,
+      'The labels in the link that brought you here, such as the name of an ad. They are added to your enquiry if you send one, and are removed when you close the tab.',
       'The plot, farm and home you choose in our studios, so that your choices stay as you move between pages. They are added to your enquiry if you send one, unless you leave them out, and are removed when you close the tab.',
     ] },
     ...(trackers ? [] : [{ title: 'Advertising and analytics', paragraphs: ['This website does not load any advertising or analytics tools now, so there is nothing to accept or reject. If we add them, we will ask you first and update this page.'] }]),

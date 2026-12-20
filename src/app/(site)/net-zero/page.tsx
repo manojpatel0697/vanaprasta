@@ -15,6 +15,7 @@ export const metadata = pageMetadata({
 export default function NetZeroPage() {
   return (
     <InnerPage
+      path="/net-zero"
       eyebrow="Beyond net zero" title="Give back more than we take"
       lead="We believe the land, water and air should be better cared for by the people who live here. Giving back more than we take is our long-term ambition."
       img="solar-floating" sections={NET_ZERO_SECTIONS}

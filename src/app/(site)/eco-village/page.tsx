@@ -9,14 +9,15 @@ import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
   title: 'Vanaprastha Eco Village | Our first project',
-  description: 'Vanaprastha Eco Village is planned on about 100 acres, with 298 miniature farms, traditional homes, a lakeside village square and an observatory.',
+  description: 'Vanaprastha Eco Village is planned on about 250 acres, with 298 miniature farms, traditional homes, a lakeside village square and an observatory.',
   path: '/eco-village', img: 'eco-village',
 });
 
 export default function EcoVillagePage() {
   return (
     <InnerPage
-      eyebrow="Our first project, at the planning stage" title="Vanaprastha Eco Village"
+      path="/eco-village"
+      eyebrow="Our Projects, at the planning stage" title="Vanaprastha Eco Village"
       lead="A village planned around a lake, with miniature farms, compact homes and neighbours you know."
       img="eco-village" position="50% 12%" sections={VILLAGE_SECTIONS}
       actions={<><PageLink className="btn btn-primary" href="/members#join">Join the interest list</PageLink><a className="btn btn-ghost" href="#tours">Watch the concept tours</a></>}
@@ -25,8 +26,9 @@ export default function EcoVillagePage() {
 
       <section className="band band-mist" id="plan">
         <Split img="eco-village" alt="Concept aerial of tiled farm homes, growing houses and a lake at the foot of wooded hills">
+          <img className="village-logo" src="/img/logo-eco-village.webp" alt="Vanaprastha Eco Village" width={440} height={620} loading="lazy" />
           <h2>The working plan</h2>
-          <p>The village is planned on about 100 acres, with 298 miniature farms in four plot sizes. Each farm is planned around a GrowBox and a compact home.</p>
+          <p>The village is planned on about 250 acres, with 298 miniature farms in four plot sizes. Each farm is planned around a GrowBox and a compact home.</p>
           <p>The picture is a first-cut aerial. It is a concept, and not a photograph of a finished place. The layout, numbers and sizes can change as surveys and approvals are completed.</p>
         </Split>
       </section>

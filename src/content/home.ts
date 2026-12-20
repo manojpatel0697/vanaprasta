@@ -10,7 +10,7 @@ export const REEL = [
 ] as const;
 
 export const STATS = [
-  { value: 100, label: 'acres, approximately, in the working plan' },
+  { value: 250, label: 'acres, approximately, in the working plan' },
   { value: 298, label: 'miniature farms planned' },
   { value: 4, label: 'plot sizes, from 5.5 guntas to one acre' },
   { value: 10, label: 'connected parts of village life' },
@@ -20,7 +20,7 @@ export const MODEL_STEPS = [
   { title: 'The concept', text: 'The Prakriti philosophy, ten verticals and a design framework, created by Sathyakkam V.' },
   { title: 'A developer’s land', text: 'Any location. The developer supplies the land.' },
   { title: 'Three levels of support', text: 'Adopt the concept, license the know-how, or agree a project partnership.' },
-  { title: 'A farming community', text: 'Homes for people of every age. The first, Vanaprastha Eco Village, is planned on about 100 acres.' },
+  { title: 'A farming community', text: 'Homes for people of every age. The first, Vanaprastha Eco Village, is planned on about 250 acres.' },
 ] as const;
 
 export const PRINCIPLES: { icon: IconName; title: string; text: string }[] = [
@@ -37,9 +37,9 @@ export const VERTICALS: Vertical[] = [
   { icon: 'growing', name: 'Farming & GrowBox', img: 'farm-hydroponics', position: '50% 50%', text: 'Miniature farms and fruit forests, with hydroponics and vertical growing.', includes: ['Miniature farms', 'Fruit forests', 'Hydroponics', 'Vertical growing'], link: { href: '/eco-village#farms', label: 'See the farms' } },
   { icon: 'enterprise', name: 'Agri Startup Village', img: 'startup-village', position: '85% 40%', text: 'A food processing centre where local women and farmers can build enterprises.', includes: ['Community Food Processing Centre', 'Women-led cooperative, proposed', '50 to 60 activities', '500+ product ideas'], link: { href: '/agri-startup-village', label: 'See the Agri Startup Village' } },
   { icon: 'agriculture', name: 'Farm-to-Table & Nammura Santhe', img: 'village-square', position: '50% 50%', text: 'A community café and a weekly market for fresh produce and local artisans.', includes: ['Community café', 'Fresh produce', 'Weekly market', 'Local artisans'], link: { href: '/eco-village#square', label: 'See the market' } },
-  { icon: 'resort', name: 'Nature Retreat', img: 'resort-lake', position: '50% 50%', text: 'Prakriti, a nature retreat proposed by the lake, for food, farm and family time.', includes: ['Farm stays', 'Regional food', 'Wellness experiences'], link: { href: '/resort', label: 'See Prakriti' } },
-  { icon: 'experiences', name: 'Learning Beyond Classrooms', img: 'farmer-training', position: '50% 40%', text: 'School visits led by farmers, with tent camps and nights under the stars.', includes: ['Farmer-led school programmes', 'Crop cycles', 'Tent camps', 'Stargazing'], link: { href: '/learning', label: 'See farm learning' } },
-  { icon: 'clinic', name: 'Health & Wellbeing', img: 'yoga', position: '50% 50%', text: 'The proposed Namma Clinic, with yoga and outdoor fitness.', includes: ['Namma Clinic', 'Yoga', 'Outdoor fitness'], link: { href: '/clinic', label: 'See the clinic' } },
+  { icon: 'resort', name: 'Nature Retreat', img: 'resort-lake', position: '50% 50%', text: 'Prakriti Resort, a nature retreat proposed by the lake, for food, farm and family time.', includes: ['Farm stays', 'Regional food', 'Wellness experiences'], link: { href: '/resort', label: 'See Prakriti Resort' } },
+  { icon: 'experiences', name: 'Learning Beyond Classrooms', img: 'farmer-training', position: '50% 40%', text: 'School visits led by farmers, with tent camps and nights under the stars.', includes: ['Farmer-led school programmes', 'Crop cycles', 'Tent camps', 'Stargazing'], link: { href: '/learning', label: 'See Learning Beyond Classrooms' } },
+  { icon: 'clinic', name: 'Health & Wellbeing', img: 'yoga', position: '50% 50%', text: 'The proposed Namma Clinic, with yoga and outdoor fitness.', includes: ['Namma Clinic', 'Yoga', 'Outdoor fitness'], link: { href: '/clinic', label: 'See Namma Clinic' } },
   { icon: 'adventure', name: 'Discovery Trail & Recreation', img: 'trail', position: '75% 30%', text: 'Walks with rest stops and outdoor gyms, and a separate route for electric ATVs.', includes: ['Walks', 'Rest stops', 'Outdoor gyms', 'Electric ATV route'], link: { href: '/eco-village#trail', label: 'See the trail' } },
   { icon: 'culture', name: 'Culture & Village Life', img: 'yakshagana', position: '50% 40%', text: 'Traditional games, Yakshagana and concerts in Nammura Square.', includes: ['Nammura Square', 'Traditional games', 'Yakshagana', 'Concerts'], link: { href: '/eco-village#square', label: 'See the village square' } },
   { icon: 'sun', name: 'Green Infrastructure', img: 'solar', position: '50% 50%', text: 'Clean energy, water and transport, with farmer-led biochar to feed the soil.', includes: ['Solar', 'Rainwater', 'Water reuse', 'Biogas', 'Farmer-led biochar', 'EV mobility', 'Connectivity'], link: { href: '/net-zero#infrastructure', label: 'See the green infrastructure' } },

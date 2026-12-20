@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 export default function LearningPage() {
   return (
     <InnerPage
+      path="/learning"
       eyebrow="Proposed, at the planning stage" title="Learning Beyond Classrooms"
       lead="Children would learn about food, soil and the sky from local farmers, on the farm and at their own school."
       img="farmer-training" position="50% 35%" sections={LEARNING_SECTIONS}
@@ -48,7 +49,7 @@ export default function LearningPage() {
       <section className="band band-mist" id="camps">
         <div className="wrap">
           <div className="sec-head"><h2>School tent camps</h2><p>Overnight camps are proposed for school groups, with farm work in the morning and stargazing at night.</p></div>
-          <p className="by">School camps would be kept separate from any tents for guests of the Prakriti retreat. Safety, staffing and permissions will be settled before any camp is offered.</p>
+          <p className="by">School camps would be kept separate from any tents for guests of Prakriti Resort. Safety, staffing and permissions will be settled before any camp is offered.</p>
         </div>
       </section>
       <ClosingBand title="Do you teach, or run a school?" text="Tell us what your students would find useful. The programme is still being planned." href="/contact#join" label="Get in touch" />

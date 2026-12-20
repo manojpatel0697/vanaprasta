@@ -28,6 +28,6 @@ export const CONVERSATION = [
 export const DEVELOPER_FAQ = [
   { q: 'Do I need to own land?', a: 'Yes. In every tier the land is yours, and you bring it to the project.' },
   { q: 'What does licensing cost?', a: 'Scope and terms are agreed in conversation, based on your land and goals, so you see the full picture before you decide.' },
-  { q: 'Has a Vanaprastha been built yet?', a: 'The first project, Vanaprastha Eco Village, is planned on about 100 acres and is not built yet. The images on this page are illustrative.' },
+  { q: 'Has a Vanaprastha been built yet?', a: 'The first project, Vanaprastha Eco Village, is planned on about 250 acres and is not built yet. The images on this page are illustrative.' },
   { q: 'What do I get at each tier?', a: 'Adopt the concept gives you the framework and a walkthrough of its requirements. License the know-how adds the full playbook for land selection, community design, systems and operations. A project partnership adds a role in design and delivery, only where the scope has been agreed in writing.' },
 ] as const;

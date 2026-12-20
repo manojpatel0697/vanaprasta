@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/eco-village', '/farm-studio', '/home-studio', '/social-impact', '/learning', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
+const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/projects', '/eco-village', '/farm-studio', '/home-studio', '/social-impact', '/learning', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
 
 for (const path of PAGES) {
   test(`${path} loads without errors`, async ({ page }) => {
@@ -31,7 +31,7 @@ test('every internal link leads to a page that exists', async ({ page, request }
 test('addresses from vanaprastha.life lead to the new pages', async ({ request }) => {
   const moved = {
     '/vanaprastha': '/concept', '/vanaprastha/prakriti-resort': '/resort', '/vanaprastha/namma-clinic': '/clinic',
-    '/projects': '/eco-village', '/blog': '/journal', '/blog/what-biochar-does-for-soil': '/journal/what-biochar-does-for-soil',
+    '/blog': '/journal', '/blog/what-biochar-does-for-soil': '/journal/what-biochar-does-for-soil',
     '/blog/why-we-chose-this-land': '/journal', // offline until its claims are checked
   };
   for (const [from, to] of Object.entries(moved)) {
@@ -87,9 +87,10 @@ test('the explorers respond to clicks', async ({ page }) => {
 });
 
 test('one visitor cannot send enquiries without end, even with made-up addresses', async ({ request }) => {
+  // serve-package.mjs replaces x-client-ip as Caddy does, and x-test-visitor stands for the real address.
   const send = (i: number, visitor: string) => request.post('/api/leads', {
     data: { mode: 'member', name: 'Flood', phone: '9876543210', consent: true },
-    headers: { 'x-forwarded-for': `10.0.0.${i}, ${visitor}`, 'x-client-ip': `10.0.1.${i}` },
+    headers: { 'x-test-visitor': visitor, 'x-forwarded-for': `10.0.0.${i}`, 'x-client-ip': `10.0.1.${i}` },
   }).then((r) => r.status());
   const visitor = `203.0.113.${Date.now() % 250}`;
   const statuses = [];
@@ -164,3 +165,46 @@ test('the phone menu closes with Escape', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('search and answer engines get the full address of every page', async ({ request }) => {
+  expect(await (await request.get('/robots.txt')).text()).toMatch(/Allow: \/\n[^]*Sitemap: https:\/\/site\.example\/sitemap\.xml/);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const llms = await (await request.get('/llms.txt')).text();
+  for (const path of PAGES.filter((p) => p !== '/thanks')) {
+    const address = `https://site.example${path}`;
+    expect(sitemap).toContain(`<loc>${address}</loc>`);
+    if (!['/privacy', '/cookies', '/terms'].includes(path)) expect(llms).toContain(`(${address})`);
+    const html = await (await request.get(path)).text();
+    expect(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).toBe(path === '/' ? 'https://site.example' : address);
+    const image = html.match(/property="og:image" content="https:\/\/site\.example([^"]+\.jpg)"/)?.[1];
+    expect((await request.get(image!)).headers()['content-type'], path).toBe('image/jpeg');
+  }
+});
+
+test('the health check answers', async ({ request }) => {
+  expect(await (await request.get('/api/health')).json()).toEqual({ ok: true });
+});
+
+test('the menu stays on one line on a laptop, and becomes a button before it runs out of room', async ({ page }) => {
+  for (const width of [1181, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/resort');
+    for (const item of await page.locator('.nav ul a, .nav .wrap > .btn').filter({ visible: true }).all()) expect(await item.evaluate((e) => e.scrollHeight), width.toString()).toBeLessThan(50);
+  }
+  await page.setViewportSize({ width: 1180, height: 800 });
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
+});
+
+for (const [device, width, h1, h2] of [['phone', 390, 34, 28], ['laptop', 1366, 50, 37]] as const) {
+  test(`text sizes on a ${device} stay within the usual range for a website`, async ({ page }) => {
+    test.slow(); // opens every page in turn
+    await page.setViewportSize({ width, height: 800 });
+    const largest = (selector: string) => page.locator(selector).evaluateAll((all) => Math.max(0, ...all.map((e) => parseFloat(getComputedStyle(e).fontSize))));
+    for (const path of PAGES) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' }); // the styles are in by then, the photos are not needed
+      expect(await largest('h1'), path).toBeLessThanOrEqual(h1);
+      expect(await largest('h2'), path).toBeLessThanOrEqual(h2);
+      expect(await largest('body'), path).toBe(16);
+    }
+  });
+}

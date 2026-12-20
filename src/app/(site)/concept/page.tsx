@@ -16,6 +16,7 @@ export const metadata = pageMetadata({
 export default function ConceptPage() {
   return (
     <InnerPage
+      path="/concept"
       eyebrow="Simple living. High thinking." title="Not a gated community. A complete world."
       lead="Vanaprastha is a framework for self-sufficient farming communities, where farming is the foundation and not the backdrop."
       img="terraces" sections={CONCEPT_SECTIONS} actions={<><a className="btn btn-primary" href="#verticals">Explore the verticals</a><PageLink className="btn btn-ghost" href="/net-zero">See the net-zero aim</PageLink></>}

@@ -20,15 +20,15 @@ import { Split } from '@/components/site/InnerPage';
 import { PageLink } from '@/components/site/PageLink';
 import { Photo } from '@/components/site/Photo';
 import { pageMetadata } from '@/lib/metadata';
-import { OrganizationData } from '@/components/site/StructuredData';
+import { OrganizationData, WebSiteData } from '@/components/site/StructuredData';
 import { PhoneItem } from '@/components/site/PhoneLinks';
 
 /** The questions that decide whether someone leaves their details. The members page has them all. */
-const HOME_QUESTIONS = ['Is the community built yet?', 'Where will it be?', 'Is this a holiday stay or a permanent home?', 'What does membership cost?', 'Can I work remotely from the farm?', 'Will there be medical care nearby?'];
+const HOME_QUESTIONS = ['What is Vanaprastha?', 'Is the community built yet?', 'Where will it be?', 'Is this a holiday stay or a permanent home?', 'What does membership cost?', 'Can I work remotely from the farm?', 'Will there be medical care nearby?'];
 const HOME_FAQ = MEMBER_FAQ.filter(({ q }) => HOME_QUESTIONS.includes(q));
 
 export const metadata = pageMetadata({
-  title: 'Life @ Vanaprastha | Add life to your years',
+  title: 'Life @ Vanaprastha | A farming community for every age',
   description: 'Vanaprastha is a planned farming community for young families, working adults, elders and people planning a second innings. See the ten parts of life here.',
   path: '/', img: 'family',
 });
@@ -80,7 +80,7 @@ export default function HomePage() {
 
         <section className="band band-sage" id="projects">
           <div className="wrap">
-            <div className="sec-head"><h2>The first village</h2><p>The figures come from the current working plan and may change.</p></div>
+            <div className="sec-head"><h2>Our projects</h2><p>The figures come from the current working plan and may change.</p></div>
             <FirstProject />
           </div>
         </section>
@@ -109,7 +109,7 @@ export default function HomePage() {
             <h2>A village that works with its neighbours</h2>
             <p>We propose a women-led food cooperative, where local growers can take part and share in the benefits. Its food would reach the village café and the weekly Nammura Santhe.</p>
             <p>Farmers would also lead learning visits for government schools, and bring the farm to the school.</p>
-            <div className="hero-cta"><PageLink className="btn btn-primary" href="/agri-startup-village">See the Agri Startup Village</PageLink><PageLink className="btn btn-line" href="/learning">See farm learning</PageLink></div>
+            <div className="hero-cta"><PageLink className="btn btn-primary" href="/agri-startup-village">See the Agri Startup Village</PageLink><PageLink className="btn btn-line" href="/learning">See Learning Beyond Classrooms</PageLink></div>
           </Split>
         </section>
 
@@ -138,6 +138,7 @@ export default function HomePage() {
       </main>
       <StickyCta>Join the interest list</StickyCta>
       <OrganizationData />
+      <WebSiteData />
       <SiteFooter withLinks />
     </>
   );

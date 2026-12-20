@@ -1,8 +1,8 @@
-import type { PhotoName } from '@/lib/photos';
+import type { SharePhoto } from './share-photos';
 
 type Article = {
   slug: string; tag: string; title: string; summary: string; minutes: number;
-  img: PhotoName; alt: string; paragraphs: string[];
+  img: SharePhoto; alt: string; paragraphs: string[];
 };
 
 export const ARTICLES: Article[] = [

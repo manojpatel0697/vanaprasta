@@ -32,7 +32,7 @@ export default function MembersPage() {
             <h1>Live among fields <em>and good company.</em></h1>
             <p className="lead">A planned farming community with miniature farms, compact Earth Nest homes and neighbours who chose the same way of living. Join the list to hear as the plans take shape.</p>
             <div className="hero-cta"><a className="btn btn-primary" href="#join">Join the interest list</a><a className="btn btn-ghost" href="#inside">See what is inside</a></div>
-            <div className="facts f4"><span>Created by <b>Sathyakkam V</b></span><span>Built on <b>Prakriti</b></span><span><b>10</b> verticals</span><span>About <b>100</b> acres</span></div>
+            <div className="facts f4"><span>Created by <b>Sathyakkam V</b></span><span>Built on <b>Prakriti</b></span><span><b>10</b> verticals</span><span>About <b>250</b> acres</span></div>
           </div>
           <div className="hero-form" id="join"><LeadForm variant="member" title="Join the interest list" /></div>
         </section>

@@ -1,0 +1,33 @@
+# "vanaprastha update" fills in the address and writes this to /etc/caddy/Caddyfile.
+# Caddy fetches and renews the HTTPS certificate by itself, and sends http to https.
+__SITE__ {
+	encode zstd gzip
+
+	# The forms send a few kilobytes at most.
+	request_body {
+		max_size 64KB
+	}
+
+	@photos path /img/*
+	header @photos {
+		Cache-Control "public, max-age=604800"
+		defer
+	}
+	# Browsers ask again for each page, so an update shows at once.
+	@pages not path /img/* /_next/* /api/*
+	header @pages {
+		Cache-Control "public, max-age=0, must-revalidate"
+		defer
+	}
+	header {
+		-Server
+		-Via
+	}
+
+	reverse_proxy 127.0.0.1:3000 {
+		# The real address of the visitor. This replaces anything that the visitor sent under this name.
+		header_up X-Client-IP {remote_host}
+		# Waits while the website restarts during an update.
+		lb_try_duration 15s
+	}
+}

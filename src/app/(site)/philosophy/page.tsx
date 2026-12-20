@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
 export default function PhilosophyPage() {
   return (
     <InnerPage
+      path="/philosophy"
       eyebrow="Our founding philosophy" title="A modern village with an ancient soul"
       lead="Simple living. High thinking. Shared prosperity."
       img="pond" position="50% 60%" sections={PHILOSOPHY_SECTIONS}

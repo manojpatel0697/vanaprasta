@@ -1,46 +1,33 @@
-// Runs the packaged site as AWS would: static files from dist/static (S3), everything else through
-// the real Lambda handler (API Gateway). The end-to-end tests use it.
-import { createServer } from 'node:http';
-import { gzipSync } from 'node:zlib';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { startLocalAws } from './local-aws.mjs';
+// Runs the packaged site as the server does, behind a small stand-in for Caddy. The end-to-end tests use it.
+import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { createServer, request } from 'node:http';
+import { createGzip } from 'node:zlib';
+import { startLocalEmail } from './local-email.mjs';
 
 const PORT = Number(process.env.E2E_PORT ?? 4100);
-const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp4': 'video/mp4', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-
 const outbox = [];
-const aws = await startLocalAws((email) => outbox.push(email));
-Object.assign(process.env, aws.env, { PORT: String(PORT + 1), ORIGIN_KEY: 'key' });
-const staticRoot = path.resolve('dist/static');
-const { handler } = await import(pathToFileURL(path.resolve('dist/lambda/handler.mjs')));
+const email = await startLocalEmail((message) => outbox.push(message));
 
-createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/__outbox') return res.setHeader('content-type', 'application/json').end(JSON.stringify(outbox)); // for the tests
-  if (/^\/(_next\/static|img)\//.test(url.pathname)) {
-    const file = path.join(staticRoot, decodeURIComponent(url.pathname));
-    const data = file.startsWith(staticRoot) ? await readFile(file).catch(() => null) : null;
-    return reply(req, res, data ? 200 : 404, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' }, data ?? '');
-  }
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const { cookie, ...headers } = req.headers;
-  const result = await handler({
-    rawPath: url.pathname,
-    rawQueryString: url.search.slice(1),
-    headers: { ...headers, 'x-origin-key': 'key' },
-    cookies: cookie?.split('; '),
-    requestContext: { http: { method: req.method } },
-    body: chunks.length ? Buffer.concat(chunks).toString('base64') : undefined,
-    isBase64Encoded: true,
+const site = spawn(process.execPath, ['server.js'], {
+  cwd: '.next/standalone', stdio: 'inherit',
+  env: { ...process.env, ...email.env, NODE_ENV: 'production', HOSTNAME: '127.0.0.1', PORT: String(PORT + 1) },
+});
+site.on('exit', (code) => process.exit(code ?? 1));
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => site.kill());
+
+createServer((req, res) => {
+  if (req.url === '/__outbox') return res.setHeader('content-type', 'application/json').end(JSON.stringify(outbox)); // for the tests
+  // Like Caddy, sets the visitor's address itself. Each request counts as a new visitor, unless a test names one.
+  const headers = { ...req.headers, 'x-client-ip': req.headers['x-test-visitor'] ?? randomUUID() };
+  const forwarded = request({ host: '127.0.0.1', port: PORT + 1, path: req.url, method: req.method, headers }, (answer) => {
+    const compress = /text|javascript|json|svg/.test(answer.headers['content-type'] ?? '') && /gzip/.test(req.headers['accept-encoding'] ?? '');
+    if (!compress) return answer.pipe(res.writeHead(answer.statusCode, answer.headers));
+    const rest = { ...answer.headers };
+    delete rest['content-length'];
+    answer.pipe(createGzip()).pipe(res.writeHead(answer.statusCode, { ...rest, 'content-encoding': 'gzip' }));
   });
-  reply(req, res, result.statusCode, { ...result.headers, 'set-cookie': result.cookies }, Buffer.from(result.body, result.isBase64Encoded ? 'base64' : 'utf8'));
+  forwarded.on('error', () => { if (!res.headersSent) res.writeHead(502); res.end(); });
+  res.on('close', () => forwarded.destroy());
+  req.pipe(forwarded);
 }).listen(PORT, '127.0.0.1', () => console.log(`Serving the packaged site on http://127.0.0.1:${PORT}`));
-
-/** Compresses text, as CloudFront does, so that speed measurements are realistic. */
-function reply(req, res, status, headers, body) {
-  const compress = /text|javascript|json|svg/.test(headers['content-type'] ?? '') && /gzip/.test(req.headers['accept-encoding'] ?? '');
-  res.writeHead(status, compress ? { ...headers, 'content-encoding': 'gzip' } : headers).end(compress ? gzipSync(body) : body);
-}
