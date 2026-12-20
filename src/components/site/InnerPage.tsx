@@ -14,10 +14,12 @@ type Props = {
   actions?: ReactNode; children: ReactNode;
   /** Where the page's buttons to the form lead. */
   joinHref?: string;
+  /** Replaces the button at the bottom of a phone screen. */
+  sticky?: { href: string; label: string };
 };
 
 /** Frame shared by the dedicated pages: header, photo banner, content and footer. */
-export function InnerPage({ eyebrow, title, lead, img, position, sections, actions, children, joinHref = '/members#join' }: Props) {
+export function InnerPage({ eyebrow, title, lead, img, position, sections, actions, children, joinHref = '/members#join', sticky = { href: joinHref, label: 'Join the interest list' } }: Props) {
   return (
     <>
       <SiteHeader cta={{ href: joinHref, label: 'Join the interest list' }} />
@@ -34,7 +36,7 @@ export function InnerPage({ eyebrow, title, lead, img, position, sections, actio
         {sections && <nav className="jump" aria-label="On this page"><ul className="wrap">{sections.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul></nav>}
         {children}
       </main>
-      <StickyCta href={joinHref}>Join the interest list</StickyCta>
+      <StickyCta href={sticky.href}>{sticky.label}</StickyCta>
       <SiteFooter withLinks />
     </>
   );

@@ -16,7 +16,7 @@ export const PRIVACY: LegalPage = {
   sections: [
     { title: 'Who we are', paragraphs: [`This website is run by ${us}. In this policy, "we" means ${us}. ${contact}`] },
     { title: 'What we collect', list: [
-      'What you enter in an enquiry form: your name and mobile number, and, if you give them, your email address, city, age group, when you may move, the support you are interested in, whether you have land and what draws you to Vanaprastha.',
+      'What you enter in an enquiry form: your name and mobile number, and, if you give them, your email address, city, age group, when you may move, the support you are interested in, whether you have land, what draws you to Vanaprastha, and the farm or home you designed in our studios.',
       'Which page you sent the form from, and the labels in the link that brought you here, such as the name of an ad.',
       `If you accept cookies, information about your visit collected by ${trackers}. Our cookie policy explains this.`,
       'Your internet address, which our hosting provider uses to deliver the pages and protect the site. When you send a form, we also keep a scrambled copy of it, and of your email address, for a few days to stop repeated or automated enquiries.',
@@ -40,9 +40,10 @@ export const COOKIES: LegalPage = {
   title: 'Cookie policy',
   description: 'What this website stores on your device, and how to change your choice.',
   sections: [
-    { title: 'What is stored without asking', paragraphs: ['This website sets no cookies of its own. It stores two small notes in your browser:'], list: [
+    { title: 'What is stored without asking', paragraphs: ['This website sets no cookies of its own. It stores up to three small notes in your browser:'], list: [
       'Your cookie choice, so that we do not ask on every page. It stays until you clear your browser data.',
       'The labels in the link that brought you here, such as the name of an ad. They are added to your enquiry if you send one, and are removed when you close the tab.',
+      'The farm and home you design in our studios, so that your choices stay as you move between pages. They are added to your enquiry if you send one, unless you leave them out, and are removed when you close the tab.',
     ] },
     { title: 'What is stored only if you accept', paragraphs: ['If you accept, we load the Meta Pixel, which tells us which of our Facebook and Instagram ads lead to enquiries. Meta learns which pages you open, which buttons you press and that a form was sent, and may link this to your Facebook or Instagram account and use it to show you ads. It sets these cookies:'], list: [
       '_fbp tells browsers apart. It lasts about 90 days.',

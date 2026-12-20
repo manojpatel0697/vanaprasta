@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_HOME, HOME_EXTRAS, everyPlant, farmText, homeText } from '@/content/studio';
 import { normaliseEmail, normalisePhone } from '@/lib/lead-fields';
 import { leadInputSchema } from '@/lib/leads';
 
@@ -47,6 +48,12 @@ describe('leadInputSchema', () => {
     for (const mode of ['member', 'dev']) expect(leadInputSchema.parse({ ...valid, mode, reason: 'The farm\r\nMobile: 1' }).reason).toBe('The farm Mobile: 1');
     expect(leadInputSchema.parse({ ...valid, reason: 'a'.repeat(600) }).reason).toHaveLength(500);
     expect(leadInputSchema.parse({ ...valid, reason: 5 }).reason).toBeUndefined();
+  });
+  it('keeps a studio design whole, even with everything chosen', () => {
+    const farm = farmText({ size: 'bigger', plants: everyPlant('bigger') });
+    const home = homeText({ ...DEFAULT_HOME, extras: HOME_EXTRAS.map(({ name }) => name) });
+    expect(leadInputSchema.parse({ ...valid, farm, home })).toMatchObject({ farm, home });
+    expect(leadInputSchema.parse({ ...valid, farm: 5 }).farm).toBeUndefined();
   });
   it('drops fields it does not know', () => {
     expect(leadInputSchema.parse({ ...valid, status: 'converted', id: 'x' })).not.toHaveProperty('status');

@@ -1,6 +1,7 @@
 import { ClosingBand, FactBand, InfoCards, InnerPage, Split } from '@/components/site/InnerPage';
 import { PageLink } from '@/components/site/PageLink';
 import { PhotoCards } from '@/components/site/PhotoCards';
+import { StudioLinks } from '@/components/site/StudioLinks';
 import { StepList } from '@/components/site/StepList';
 import { VideoTours } from '@/components/site/VideoTours';
 import { FARM_HELP, FARMS, HOMES, NEIGHBOURHOODS, OWNER_STEPS, SKY_GALLERY, VILLAGE_FACTS, VILLAGE_SECTIONS } from '@/content/eco-village';
@@ -26,14 +27,16 @@ export default function EcoVillagePage() {
         <div className="wrap">
           <div className="sec-head"><h2>Three steps to your farm home</h2><p>Start with the land, let the farm grow, then build your house.</p></div>
           <StepList steps={OWNER_STEPS} />
+          <StudioLinks />
         </div>
       </section>
 
       <section className="band band-sage" id="farms">
         <div className="wrap">
-          <div className="sec-head"><h2>Build your own farm</h2><p>Start with an orchard and a kitchen garden, and add modern growing if you enjoy it.</p></div>
+          <div className="sec-head"><h2>Build your own farm</h2><p>Every farm has room for trees and comes with a container farm. You choose the plants.</p></div>
           <PhotoCards items={FARMS} />
           <div className="below"><InfoCards items={FARM_HELP} /></div>
+          <PageLink className="btn btn-primary below" href="/farm-studio">Design your farm</PageLink>
         </div>
       </section>
 
@@ -41,6 +44,7 @@ export default function EcoVillagePage() {
         <div className="wrap">
           <div className="sec-head"><h2>A home designed around your farm</h2><p>These are ideas to start from, not fixed packages. You choose the layout, the finish and the budget.</p></div>
           <PhotoCards items={HOMES} />
+          <PageLink className="btn btn-primary below" href="/home-studio">Design your home</PageLink>
         </div>
       </section>
 

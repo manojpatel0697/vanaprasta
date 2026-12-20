@@ -27,7 +27,7 @@ export const OWNER_STEPS = [
 
 export const FARMS: PhotoCard[] = [
   { img: 'farm-garden', alt: 'Fruit trees and a kitchen garden in front of a tiled farmhouse', title: 'Fruit trees and a kitchen garden', text: 'Daily greens, herbs and vegetables close to the veranda, with shade and fruit trees beyond.' },
-  { img: 'farm-container', alt: 'A dark green container farm with solar panels on its roof', title: 'A solar-topped container farm', text: 'A compact growing room in a shipping container, with solar panels on its roof.' },
+  { img: 'farm-container', alt: 'A dark green container farm with solar panels on its roof', title: 'A solar-topped container farm', text: 'Included with every farm: a compact growing room with solar panels on its roof.' },
   { img: 'farm-hydroponics', alt: 'Tomatoes, yellow peppers and lettuce growing indoors', title: 'Hydroponics', text: 'Tomatoes, peppers and lettuce, grown in water and not in soil.' },
   { img: 'farm-aquaponics', alt: 'A fish tank beneath shelves of leafy greens', title: 'Aquaponics', text: 'Fish and leafy greens in one system, where each helps the other.' },
   { img: 'farm-microgreens', alt: 'A grower tending trays of microgreens on lit shelves', title: 'Microgreens, grown in tiers', text: 'Quick crops on lit shelves, for a lot of growing in very little space.' },

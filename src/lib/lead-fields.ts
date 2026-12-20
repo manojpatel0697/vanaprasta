@@ -6,6 +6,8 @@ export const TIERS = ['Adopt the concept', 'License the know-how', 'Full executi
 export const LAND_ANSWERS = ['Yes', 'Not yet'] as const;
 
 export const REASON_LIMIT = 500;
+/** Room for a design with everything chosen. */
+export const DESIGN_LIMIT = 1200;
 
 export type LeadMode = (typeof LEAD_MODES)[number];
 

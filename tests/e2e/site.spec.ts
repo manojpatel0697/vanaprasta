@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/eco-village', '/social-impact', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
+const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/eco-village', '/farm-studio', '/home-studio', '/social-impact', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
 
 for (const path of PAGES) {
   test(`${path} loads without errors`, async ({ page }) => {

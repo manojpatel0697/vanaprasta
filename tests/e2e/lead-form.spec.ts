@@ -9,10 +9,11 @@ test('the short form on the home page sends a lead and shows the thank-you page'
   await form.getByText('I want to build one').click();
   await form.getByLabel('Your name').fill('Asha Rao');
   await form.getByLabel('Mobile number').fill('98765 43210');
+  await form.getByLabel('What attracts or draws you to Vanaprastha?').fill('A farm of my own');
   await form.getByRole('checkbox').check();
   const request = sent(page);
   await form.getByRole('button', { name: 'Contact me' }).click();
-  expect(await request).toMatchObject({ mode: 'dev', name: 'Asha Rao', page: '/', utm_source: 'facebook', utm_campaign: 'launch' });
+  expect(await request).toMatchObject({ mode: 'dev', name: 'Asha Rao', reason: 'A farm of my own', page: '/', utm_source: 'facebook', utm_campaign: 'launch' });
   await expect(page).toHaveURL(/\/thanks$/);
   await expect(page.getByRole('heading', { name: 'Thank you. We have your details.' })).toBeVisible();
 });
@@ -41,7 +42,7 @@ test('an enquiry emails the team and confirms to the visitor', async ({ page, re
   await form.getByLabel('Full name').fill('Asha Rao');
   await form.getByLabel('Mobile number').fill('9876543210');
   await form.getByLabel('City').fill('Mysuru');
-  await form.getByLabel('What draws you to Vanaprastha?').fill('Fresh food and the night sky');
+  await form.getByLabel('What attracts or draws you to Vanaprastha?').fill('Fresh food and the night sky');
   await form.getByRole('textbox', { name: 'Email' }).fill('asha@');
   await form.getByRole('checkbox').check();
   await form.getByRole('button', { name: 'Send my details' }).click();
