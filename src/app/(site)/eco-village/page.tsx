@@ -26,6 +26,7 @@ export default function EcoVillagePage() {
 
       <section className="band band-mist" id="plan">
         <Split img="eco-village" alt="Concept aerial of tiled farm homes, growing houses and a lake at the foot of wooded hills">
+          <img className="village-logo" src="/img/logo-eco-village.webp" alt="Vanaprastha Eco Village" width={440} height={620} loading="lazy" />
           <h2>The working plan</h2>
           <p>The village is planned on about 100 acres, with 298 miniature farms in four plot sizes. Each farm is planned around a GrowBox and a compact home.</p>
           <p>The picture is a first-cut aerial. It is a concept, and not a photograph of a finished place. The layout, numbers and sizes can change as surveys and approvals are completed.</p>

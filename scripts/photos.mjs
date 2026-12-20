@@ -7,7 +7,7 @@ import { SHARE_PHOTOS } from '../src/content/share-photos.ts';
 
 const SOURCE = 'photos';
 const TARGET = 'public/img';
-const LOGOS = { logo: 540, 'logo-tagline': 540, 'logo-resort': 940 }; // and their widths
+const LOGOS = { logo: 540, 'logo-tagline': 540, 'logo-resort': 940, 'logo-eco-village': 440 }; // and their widths
 await rm(TARGET, { recursive: true, force: true });
 await mkdir(`${TARGET}/share`, { recursive: true });
 

@@ -30,6 +30,7 @@ footer .explore ul{grid-template-columns:1fr 1fr;column-gap:1.4rem}
 .split-copy p{color:var(--muted);margin-bottom:1rem}
 .split-copy .btn{margin-top:.8rem}
 .resort-logo{display:block;width:min(470px,100%);height:auto;margin-bottom:2rem}
+.village-logo{display:block;width:120px;height:auto;margin-bottom:1.4rem}
 .photo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .photo-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(8,51,43,.5)}
 .photo-card img{width:100%;aspect-ratio:3/2;object-fit:cover}
