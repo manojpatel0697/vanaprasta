@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { PREVIEW } from '@/content/site';
+import { farmText, homeText } from '@/content/studio';
 import { campaignTags } from '@/lib/campaign';
+import { saveDesign, useDesign } from '@/lib/design';
 import { AGE_GROUPS, LAND_ANSWERS, MOVE_TIMES, REASON_LIMIT, TIERS, normaliseEmail, normalisePhone, type LeadMode } from '@/lib/lead-fields';
 
 declare global {
@@ -24,6 +26,8 @@ type Props = {
   /** `book` is the short form, `both` lets the visitor choose, the others are fixed. */
   variant: 'book' | 'both' | LeadMode;
   title?: string;
+  /** The words on the button, when the usual ones do not fit. */
+  button?: string;
 };
 
 function check(field: CheckedField, value: string): string | undefined {
@@ -57,7 +61,7 @@ function afterPress(action: () => void) {
   else action();
 }
 
-export function LeadForm({ variant, title }: Props) {
+export function LeadForm({ variant, title, button }: Props) {
   const id = useId();
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
@@ -67,6 +71,9 @@ export function LeadForm({ variant, title }: Props) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'too-many'>('idle');
 
   const short = variant === 'book';
+  const design = useDesign();
+  const farm = design.farm && farmText(design.farm);
+  const home = design.home && homeText(design.home);
 
   // Links to the form move focus to its first field once the page has scrolled there.
   useEffect(() => {
@@ -109,7 +116,7 @@ export function LeadForm({ variant, title }: Props) {
 
     setStatus('sending');
     try {
-      if (!await send({ ...data, consent: true, mode, page: window.location.pathname, ...campaignTags() })) {
+      if (!await send({ ...data, consent: true, mode, farm, home, page: window.location.pathname, ...campaignTags() })) {
         setStatus('too-many');
         return;
       }
@@ -167,8 +174,21 @@ export function LeadForm({ variant, title }: Props) {
   const phone = textField('phone', 'Mobile number', { type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '+91' });
   const email = textField('email', 'Email (optional, for a confirmation)', { type: 'email', autoComplete: 'email', required: false });
 
+  const reason = (
+    <div className="field">
+      <label htmlFor={`reason-${id}`}>What attracts or draws you to Vanaprastha? (optional)</label>
+      <textarea id={`reason-${id}`} name="reason" rows={short ? 2 : 3} maxLength={REASON_LIMIT} />
+    </div>
+  );
+
   const submit = (
     <>
+      {(farm || home) && (
+        <div className="designs">
+          <b>{farm && home ? 'Your farm and home designs' : farm ? 'Your farm design' : 'Your home design'}</b> will be sent with your details.{' '}
+          <button type="button" onClick={() => saveDesign({ farm: undefined, home: undefined })}>Leave it out</button>
+        </div>
+      )}
       <div className="consent">
         <input
           id={`consent-${id}`} name="consent" type="checkbox" required aria-invalid={Boolean(errors.consent)} aria-describedby={`consent-${id}-error`}
@@ -180,7 +200,7 @@ export function LeadForm({ variant, title }: Props) {
       {PREVIEW && <p className="preview-note">This is a preview of the website. You can try the form, but your details will not be sent to anyone.</p>}
       <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? <><span className="spin" aria-hidden="true" /> Sending</>
-          : short ? 'Contact me' : variant === 'member' ? 'Join the interest list' : 'Send my details'}
+          : button ?? (short ? 'Contact me' : variant === 'member' ? 'Join the interest list' : 'Send my details')}
       </button>
       {status === 'failed' && <div className="err" role="alert">{SEND_FAILED}</div>}
       {status === 'too-many' && <div className="err" role="alert">{TOO_MANY}</div>}
@@ -197,6 +217,7 @@ export function LeadForm({ variant, title }: Props) {
           {modeSwitch}
           <div className="row">{name}{phone}</div>
           {email}
+          {reason}
           {submit}
         </div>
       ) : (
@@ -206,6 +227,7 @@ export function LeadForm({ variant, title }: Props) {
           {name}
           {phone}
           {email}
+          {reason}
           <div className="row">
             {textField('city', 'City', { autoComplete: 'address-level2' })}
             {selectField('age', 'Age group', AGE_GROUPS, 'is-member')}
@@ -213,10 +235,6 @@ export function LeadForm({ variant, title }: Props) {
           </div>
           {selectField('when', 'When are you thinking of moving?', MOVE_TIMES, 'is-member')}
           {selectField('land', 'Do you have land?', LAND_ANSWERS, 'is-dev')}
-          <div className="field">
-            <label htmlFor={`reason-${id}`}>What draws you to Vanaprastha? (optional)</label>
-            <textarea id={`reason-${id}`} name="reason" rows={3} maxLength={REASON_LIMIT} />
-          </div>
           {submit}
           <small>Costs and details are shared in your first conversation.</small>
         </div>

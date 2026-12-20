@@ -17,7 +17,7 @@ export default function ClinicPage() {
     >
       <FactBand facts={CLINIC_FACTS} />
       <section className="band band-mist">
-        <Split img="clinic-visit" alt="A doctor checking a man's blood pressure">
+        <Split img="clinic-visit" alt="A doctor checking a man’s blood pressure">
           <h2>Healthcare that belongs here</h2>
           <p>Namma Clinic is planned as a small, independent clinic near the estate entrance. It is designed to serve the Vanaprastha community and neighbouring villages that have no care nearby.</p>
           <p>The first phase has 10 beds and can grow to 15. The focus is outpatient care, basic diagnostics, short stays and emergency triage.</p>

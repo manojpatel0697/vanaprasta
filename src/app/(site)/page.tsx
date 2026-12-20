@@ -1,5 +1,6 @@
 import { ArticleCards } from '@/components/site/ArticleCards';
 import { CountUp } from '@/components/site/CountUp';
+import { StudioLinks } from '@/components/site/StudioLinks';
 import { StepList } from '@/components/site/StepList';
 import { DayExplorer } from '@/components/site/DayExplorer';
 import { Faq } from '@/components/site/Faq';
@@ -85,6 +86,7 @@ export default function HomePage() {
           <div className="wrap">
             <div className="sec-head"><h2>Three steps to your farm home</h2><p>Start with the land, let the farm grow, then build your house.</p></div>
             <StepList steps={OWNER_STEPS} />
+            <StudioLinks />
           </div>
         </section>
 

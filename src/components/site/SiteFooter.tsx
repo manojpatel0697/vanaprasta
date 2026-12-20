@@ -19,7 +19,7 @@ export function SiteFooter({ withLinks }: { withLinks?: boolean }) {
         <div><Brand tagline /><p>A replicable model for like-minded farming communities. A concept by Sathyakkam V.</p></div>
         {withLinks && (
           <>
-            <div><h2>Explore</h2><LinkList links={EXPLORE_LINKS} /></div>
+            <div className="explore"><h2>Explore</h2><LinkList links={EXPLORE_LINKS} /></div>
             <div><h2>Take part</h2><LinkList links={JOIN_LINKS} /></div>
             <div><h2>Talk to us</h2><ul><PhoneItem /><li><EmailLink /></li><li><InstagramLink /></li></ul></div>
           </>

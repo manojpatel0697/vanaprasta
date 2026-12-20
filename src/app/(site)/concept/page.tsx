@@ -69,7 +69,7 @@ export default function ConceptPage() {
           <Link className="btn btn-line" href="/journal/the-earth-nest-principle">Read the Earth Nest principle</Link>
         </Split>
       </section>
-      <ClosingBand title="Could this be your family's way of living?" text="Leave your details and our team will contact you." href="/members" label="Join the interest list" />
+      <ClosingBand title="Could this be your family’s way of living?" text="Leave your details and our team will contact you." href="/members" label="Join the interest list" />
     </InnerPage>
   );
 }

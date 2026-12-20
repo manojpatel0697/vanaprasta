@@ -31,7 +31,7 @@ export const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
-export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/philosophy', label: 'Our philosophy' }, { href: '/net-zero', label: 'Net zero' }, { href: '/journal', label: 'Journal' }] as const;
+export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/farm-studio', label: 'Farm Studio' }, { href: '/home-studio', label: 'Home Studio' }, { href: '/philosophy', label: 'Our philosophy' }, { href: '/net-zero', label: 'Net zero' }, { href: '/journal', label: 'Journal' }] as const;
 
 export const LEGAL_LINKS = [
   { href: '/privacy', label: 'Privacy policy' },

@@ -19,7 +19,7 @@ export const STATS = [
 
 export const MODEL_STEPS = [
   { title: 'The concept', text: 'The Prakriti philosophy, ten verticals and a design framework, created by Sathyakkam V.' },
-  { title: "A developer's land", text: 'Any location. The developer supplies the land.' },
+  { title: 'A developer’s land', text: 'Any location. The developer supplies the land.' },
   { title: 'Three levels of support', text: 'Adopt the concept, license the know-how, or full execution.' },
   { title: 'A farming community', text: 'Homes for people aged 25 to 60 and their families. The first, Vanaprastha Eco Village, is planned on 100 acres.' },
 ] as const;
