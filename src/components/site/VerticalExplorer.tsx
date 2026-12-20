@@ -34,7 +34,7 @@ export function VerticalExplorer() {
         <div className="vx-body">
           <h3>{vertical.name}</h3><p>{vertical.text}</p>
           <ul>{vertical.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-          {vertical.link && <Link className="vx-link" href={vertical.link.href}>{vertical.link.label}</Link>}
+          <Link className="vx-link" href={vertical.link.href}>{vertical.link.label}</Link>
         </div>
       </div>
     </div>

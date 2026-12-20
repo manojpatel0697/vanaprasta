@@ -1,55 +1,49 @@
 'use client';
 
 import Link from 'next/link';
-import { CONTAINER_SIZES, DEFAULT_FARM, DEFAULT_HOME, chosenTypes, everyPlant, houseOf, suggestedMix, typesFor, type FarmDesign } from '@/content/studio';
+import { DEFAULT_HOME, DEFAULT_PLOT, chosenTypes, everyPlant, houseOf, plotOf, suggestedMix, typesFor } from '@/content/studio';
 import { saveDesign, useDesign } from '@/lib/design';
 import { Chips, toggle } from './Chips';
 import { Photo } from './Photo';
+import { PlotPicker } from './PlotPicker';
 
-/** The visitor picks plants, and sees them take their place on a plan of the farm. */
+/** The visitor picks a plot and its plants, and sees them take their place on a plan of the farm. */
 export function FarmStudio() {
-  const { farm = DEFAULT_FARM, home } = useDesign();
-  const change = (next: Partial<FarmDesign>) => saveDesign({ farm: { ...farm, ...next } });
-  const chosen = chosenTypes(farm);
-  const count = chosen.reduce((sum, { plants }) => sum + plants.length, 0);
-  const inContainer = chosen.filter(({ place }) => place === 'container');
+  const { plot = DEFAULT_PLOT, home, ...design } = useDesign();
+  const plants = design.plants ?? suggestedMix(plot); // until the visitor changes it, the mix follows the plot
+  const choose = (next: readonly string[]) => saveDesign({ plants: next });
+  const { size, growBox } = plotOf(plot);
+  const chosen = chosenTypes(plot, plants);
+  const count = chosen.reduce((sum, type) => sum + type.plants.length, 0);
+  const inGrowBox = chosen.filter(({ place }) => place === 'container');
   const house = houseOf(home ?? DEFAULT_HOME);
-  const sizeLabel = CONTAINER_SIZES.find(({ id }) => id === farm.size)?.label;
 
   return (
     <div className="studio">
       <div className="studio-choices">
+        <PlotPicker plot={plot} />
         <div className="included">
           <Photo img="farm-container" alt="" sizes="120px" />
-          <div><h3>Your container farm</h3><p>Included with every farm. It is a growing room with solar panels on its roof.</p></div>
+          <div><h3>Your GrowBox</h3><p>{growBox}. It is a growing room in a container, planned for every farm.</p></div>
         </div>
-        <Chips
-          type="radio" title="Choose the container size" options={CONTAINER_SIZES.map(({ label }) => label)} selected={sizeLabel ? [sizeLabel] : []}
-          onPick={(label) => {
-            const size = CONTAINER_SIZES.find((option) => option.label === label)!.id;
-            // The berries that come with the bigger container are chosen at first, like the rest of the mix.
-            const added = suggestedMix(size).filter((plant) => !everyPlant(farm.size).includes(plant));
-            change({ size, plants: [...farm.plants.filter((plant) => everyPlant(size).includes(plant)), ...added] });
-          }}
-        />
         <div className="studio-tools">
-          <button type="button" onClick={() => change({ plants: everyPlant(farm.size) })}>Choose all plants</button>
-          <button type="button" onClick={() => change({ plants: suggestedMix(farm.size) })}>Use our suggested mix</button>
-          <button type="button" onClick={() => change({ plants: [] })}>Clear</button>
+          <button type="button" onClick={() => choose(everyPlant(plot))}>Choose all plants</button>
+          <button type="button" onClick={() => choose(suggestedMix(plot))}>Use our suggested mix</button>
+          <button type="button" onClick={() => choose([])}>Clear</button>
         </div>
-        {typesFor(farm.size).map(({ name, text, plants }) => (
-          <Chips key={name} type="checkbox" title={name} text={text} options={plants} selected={farm.plants} onPick={(plant) => change({ plants: toggle(farm.plants, plant) })} />
+        {typesFor(plot).map((type) => (
+          <Chips key={type.name} type="checkbox" title={type.name} text={type.text} options={type.plants} selected={plants} onPick={(plant) => choose(toggle(plants, plant))} />
         ))}
       </div>
 
       <div className="studio-output" id="output">
-        <h3>Your farm</h3>
+        <h3>Your farm, {size === 'One acre' ? 'one acre' : size}</h3>
         <p role="status">{count === 0 ? 'No plants chosen yet.' : `${count} ${count === 1 ? 'plant' : 'plants'} chosen`}</p>
         <div className="plan">
-          {chosen.filter(({ place }) => place === 'land').map(({ name, plants }) => (
-            <div className={name === 'Timber trees' ? 'zone timber' : 'zone orchard'} key={name}>
-              <div className="trees" aria-hidden="true">{plants.flatMap((plant) => [1, 2, 3].map((n) => <i key={plant + n} />))}</div>
-              <h4>{name}</h4><p>{plants.join(', ')}</p>
+          {chosen.filter(({ place }) => place === 'land').map((type) => (
+            <div className={type.name === 'Timber trees' ? 'zone timber' : 'zone orchard'} key={type.name}>
+              <div className="trees" aria-hidden="true">{type.plants.flatMap((plant) => [1, 2, 3].map((n) => <i key={plant + n} />))}</div>
+              <h4>{type.name}</h4><p>{type.plants.join(', ')}</p>
             </div>
           ))}
           <div className="zone plan-home">
@@ -58,14 +52,14 @@ export function FarmStudio() {
           </div>
           <div className="zone box">
             <div className="panels" aria-hidden="true" />
-            <h4>{farm.size === 'bigger' ? 'Your bigger container' : 'Your container'}</h4>
-            {inContainer.length ? (
-              <ul>{inContainer.map(({ name, plants }) => <li key={name}><b>{name}</b> {plants.join(', ')}</li>)}</ul>
+            <h4>{growBox}</h4>
+            {inGrowBox.length ? (
+              <ul>{inGrowBox.map((type) => <li key={type.name}><b>{type.name}</b> {type.plants.join(', ')}</li>)}</ul>
             ) : <p>Empty shelves, ready for your plants.</p>}
           </div>
         </div>
-        <a className="btn btn-primary" href="#join" onClick={() => saveDesign({ farm })}>Send this farm to our team</a>
-        <p className="note">This is an idea, not a final plan. Our team will check what suits your soil, water and container.</p>
+        <a className="btn btn-primary" href="#join" onClick={() => saveDesign({ plot, plants })}>Send this farm to our team</a>
+        <p className="note">This is an idea, not a final plan or an offer. What suits the soil, the water and the GrowBox still has to be checked.</p>
       </div>
     </div>
   );

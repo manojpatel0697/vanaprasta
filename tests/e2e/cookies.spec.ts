@@ -35,11 +35,12 @@ test('Accept loads the Pixel and Analytics, which report the visit and the lead,
   await expect.poll(() => meta.length).toBe(2);
   expect(await events(page)).toEqual(['init 0', 'track PageView']);
 
-  const form = page.locator('#book form');
-  await form.getByLabel('Your name').fill('Asha');
+  const form = page.locator('#join form');
+  await form.getByLabel('Full name').fill('Asha');
   await form.getByLabel('Mobile number').fill('9876543210');
+  await form.getByLabel('City').fill('Mysuru');
   await form.getByRole('checkbox').check();
-  await form.getByRole('button', { name: 'Contact me' }).click();
+  await form.getByRole('button', { name: 'Join the interest list' }).click();
   await expect(page).toHaveURL(/\/thanks$/);
   expect(await events(page)).toContain('track Lead');
 

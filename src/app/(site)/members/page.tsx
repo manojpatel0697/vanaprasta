@@ -16,7 +16,7 @@ import { FaqData } from '@/components/site/StructuredData';
 
 export const metadata = pageMetadata({
   title: 'Join Vanaprastha | A farming community for your family',
-  description: 'Join the interest list for Vanaprastha, a self-sufficient farming community for people aged 25 to 60 and their families: your own food, power and water, an on-site clinic and neighbours who chose the same life.',
+  description: 'Join the interest list for Vanaprastha, a planned farming community for young families, working adults, elders and people planning a second innings.',
   path: '/members', img: 'lunch',
 });
 
@@ -28,11 +28,11 @@ export default function MembersPage() {
         <section className="hero bg">
           <div className="hero-art"><Photo img="pond" alt="" priority style={{ objectPosition: '50% 45%' }} /></div>
           <div className="hero-copy">
-            <p className="eyebrow">For people aged 25 to 60 and their families</p>
-            <h1>Raise your family among fields <em>and good company.</em></h1>
-            <p className="lead">A planned, self-sufficient farming community with farm plots, Earth Nest homes, a 10-bed clinic and neighbours who chose the same way of living. Membership details are shared when you get in touch.</p>
+            <p className="eyebrow">Life @ Vanaprastha</p>
+            <h1>Live among fields <em>and good company.</em></h1>
+            <p className="lead">A planned farming community with miniature farms, compact Earth Nest homes and neighbours who chose the same way of living. Join the list to hear as the plans take shape.</p>
             <div className="hero-cta"><a className="btn btn-primary" href="#join">Join the interest list</a><a className="btn btn-ghost" href="#inside">See what is inside</a></div>
-            <div className="facts f4"><span>Created by <b>Sathyakkam V</b></span><span>Built on <b>Prakriti</b></span><span><b>10</b> verticals</span><span><b>100</b> acre first project</span></div>
+            <div className="facts f4"><span>Created by <b>Sathyakkam V</b></span><span>Built on <b>Prakriti</b></span><span><b>10</b> verticals</span><span>About <b>100</b> acres</span></div>
           </div>
           <div className="hero-form" id="join"><LeadForm variant="member" title="Join the interest list" /></div>
         </section>
@@ -40,9 +40,9 @@ export default function MembersPage() {
         <section className="band band-mist" id="for">
           <div className="wrap">
             <div className="sec-head"><h2>Who Vanaprastha is for</h2></div>
-            <div className="personas">
+            <div className="pairs"><div className="personas">
               {PERSONAS.map(({ title, text }) => <div className="persona" key={title}><h3>{title}</h3><p>{text}</p></div>)}
-            </div>
+            </div></div>
           </div>
         </section>
 
@@ -68,7 +68,7 @@ export default function MembersPage() {
 
         <section className="band band-mist" id="steps">
           <div className="wrap">
-            <div className="sec-head"><h2>Three steps to your farm home</h2><p>Start with the land, let the farm grow, then build your house.</p></div>
+            <div className="sec-head"><h2>Land, farm, then home</h2><p>This is how we plan for it to work. No plots are on offer yet.</p></div>
             <StepList steps={OWNER_STEPS} />
           </div>
         </section>

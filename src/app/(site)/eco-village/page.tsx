@@ -8,41 +8,49 @@ import { FARM_HELP, FARMS, HOMES, NEIGHBOURHOODS, OWNER_STEPS, SKY_GALLERY, VILL
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
-  title: 'Vanaprastha Eco Village | First project, coming soon',
-  description: 'Vanaprastha Eco Village is planned on 100 acres: your own farm, a traditional home, four neighbourhoods, a lakeside village square and an observatory.',
+  title: 'Vanaprastha Eco Village | Our first project',
+  description: 'Vanaprastha Eco Village is planned on about 100 acres, with 298 miniature farms, traditional homes, a lakeside village square and an observatory.',
   path: '/eco-village', img: 'eco-village',
 });
 
 export default function EcoVillagePage() {
   return (
     <InnerPage
-      eyebrow="Our first project, coming soon" title="Vanaprastha Eco Village"
-      lead="A 100-acre village around a lake, where you have your own farm, your own home and neighbours you know."
+      eyebrow="Our first project, at the planning stage" title="Vanaprastha Eco Village"
+      lead="A village planned around a lake, with miniature farms, compact homes and neighbours you know."
       img="eco-village" position="50% 12%" sections={VILLAGE_SECTIONS}
-      actions={<><PageLink className="btn btn-primary" href="/members#join">Join the interest list</PageLink><a className="btn btn-ghost" href="#tours">Watch the tours</a></>}
+      actions={<><PageLink className="btn btn-primary" href="/members#join">Join the interest list</PageLink><a className="btn btn-ghost" href="#tours">Watch the concept tours</a></>}
     >
       <FactBand facts={VILLAGE_FACTS} />
 
-      <section className="band band-mist" id="steps">
+      <section className="band band-mist" id="plan">
+        <Split img="eco-village" alt="Concept aerial of tiled farm homes, growing houses and a lake at the foot of wooded hills">
+          <h2>The working plan</h2>
+          <p>The village is planned on about 100 acres, with 298 miniature farms in four plot sizes. Each farm is planned around a GrowBox and a compact home.</p>
+          <p>The picture is a first-cut aerial. It is a concept, and not a photograph of a finished place. The layout, numbers and sizes can change as surveys and approvals are completed.</p>
+        </Split>
+      </section>
+
+      <section className="band band-sage" id="steps">
         <div className="wrap">
-          <div className="sec-head"><h2>Three steps to your farm home</h2><p>Start with the land, let the farm grow, then build your house.</p></div>
+          <div className="sec-head"><h2>Land, farm, then home</h2><p>This is how we plan for it to work. No plots are on offer yet.</p></div>
           <StepList steps={OWNER_STEPS} />
           <StudioLinks />
         </div>
       </section>
 
-      <section className="band band-sage" id="farms">
+      <section className="band band-mist" id="farms">
         <div className="wrap">
-          <div className="sec-head"><h2>Build your own farm</h2><p>Every farm has room for trees and comes with a container farm. You choose the plants.</p></div>
+          <div className="sec-head"><h2>A farm of your own</h2><p>Every farm is planned with room for trees and a GrowBox. You would choose the plants.</p></div>
           <PhotoCards items={FARMS} />
           <div className="below"><InfoCards items={FARM_HELP} /></div>
           <PageLink className="btn btn-primary below" href="/farm-studio">Design your farm</PageLink>
         </div>
       </section>
 
-      <section className="band band-mist" id="homes">
+      <section className="band band-sage" id="homes">
         <div className="wrap">
-          <div className="sec-head"><h2>A home designed around your farm</h2><p>These are ideas to start from, not fixed packages. You choose the layout, the finish and the budget.</p></div>
+          <div className="sec-head"><h2>A home designed around your farm</h2><p>Compact homes that leave most of the plot for growing, and are planned solar-ready. What can be built depends on the approvals for each plot.</p></div>
           <PhotoCards items={HOMES} />
           <PageLink className="btn btn-primary below" href="/home-studio">Design your home</PageLink>
         </div>
@@ -50,42 +58,50 @@ export default function EcoVillagePage() {
 
       <section className="band band-ink" id="tours">
         <div className="wrap">
-          <div className="sec-head"><h2>Take a tour</h2><p>Four short concept videos. They show the idea, not a finished site, and have no sound.</p></div>
+          <div className="sec-head"><h2>Concept tours</h2><p>Four short videos of the idea, made by computer. They do not show a finished site, and they play without sound.</p></div>
           <VideoTours />
         </div>
       </section>
 
       <section className="band band-mist" id="neighbourhoods">
         <Split img="orchard-court" alt="A paved court under mango trees, with a footpath leading into an orchard">
-          <h2>One village, four ways to live</h2>
+          <h2>Four neighbourhoods, four plot sizes</h2>
           <p>Each neighbourhood feels different. The trails, the square and the lake belong to everyone.</p>
         </Split>
         <div className="wrap below two"><InfoCards items={NEIGHBOURHOODS} /></div>
       </section>
 
-      <section className="band band-sage" id="square">
-        <Split flip img="village-square" alt="Farmers selling fresh vegetables at a lakeside market">
-          <h2>Nammura Village Square</h2>
-          <p>The meeting place of the village, on the shore of the lake. On market mornings, farmers bring the harvest straight to the weekly Nammura Santhe.</p>
-          <p>Watch a potter at work, stop for coffee by the water, or come back at dusk for Yakshagana, concerts and traditional games.</p>
+      <section className="band band-sage" id="trail">
+        <Split flip img="trail" alt="A walking trail through trees and fields">
+          <h2>The Discovery Trail</h2>
+          <p>A walking trail is planned to link the farms, the fruit forest and the lake, with rest stops and outdoor gyms along the way.</p>
+          <p>Electric ATVs would have a separate route, so the trail stays quiet and safe for walkers.</p>
         </Split>
       </section>
 
-      <section className="band band-mist" id="sky-gallery">
+      <section className="band band-mist" id="square">
+        <Split img="village-square" alt="Farmers selling fresh vegetables at a lakeside market">
+          <h2>Nammura Village Square</h2>
+          <p>The meeting place of the village, on the shore of the lake. On market mornings, farmers would bring the harvest straight to the weekly Nammura Santhe.</p>
+          <p>You could watch a potter at work, stop for coffee by the water, or come back at dusk for Yakshagana, concerts and traditional games.</p>
+        </Split>
+      </section>
+
+      <section className="band band-sage" id="sky-gallery">
         <div className="wrap">
           <div className="sec-head"><h2>Look up after dark</h2><p>The sky gallery is a proposed lakeside observatory with four telescopes and a roll-off roof, for families, children and visiting schools.</p></div>
           <PhotoCards items={SKY_GALLERY} />
         </div>
       </section>
 
-      <section className="band band-sage" id="work">
-        <Split img="work-from-farm" alt="A woman working on a laptop on the veranda of a farm cottage">
+      <section className="band band-mist" id="work">
+        <Split flip img="work-from-farm" alt="A woman working on a laptop on the veranda of a farm cottage">
           <h2>Work from the farm</h2>
           <p>Keep your career and live close to the land. High-speed internet is planned across the whole estate, using Wi-Fi and Li-Fi, which carries data over light.</p>
           <p>Join your calls from the veranda, then step out into the fields.</p>
         </Split>
       </section>
-      <ClosingBand title="Be the first to hear" text="People on the interest list hear first when the location is announced." href="/members#join" label="Join the interest list" />
+      <ClosingBand title="Be the first to hear" text="People on the interest list hear first as the plans and the location are confirmed." href="/members#join" label="Join the interest list" />
     </InnerPage>
   );
 }

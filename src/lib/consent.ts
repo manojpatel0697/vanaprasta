@@ -1,14 +1,12 @@
-import { PREVIEW } from '@/content/site';
-
 const KEY = 'vp_cookie_choice';
 
-/** Whether to show the cookie choice. The preview shows it for approval, although it loads nothing. */
-export const asksForCookies = () => Boolean(PIXEL_ID || ANALYTICS_ID || PREVIEW);
-
-/** Each is undefined until a real id is configured. Without any there is nothing to ask permission for. */
+/** Each is undefined until a real id is configured. */
 const valid = (id: string | undefined, pattern: RegExp) => (id && pattern.test(id) ? id : undefined);
 export const PIXEL_ID = valid(process.env.NEXT_PUBLIC_META_PIXEL_ID, /^\d+$/);
 export const ANALYTICS_ID = valid(process.env.NEXT_PUBLIC_GA_ID, /^G-[A-Z0-9]+$/);
+
+/** Without either tool there is nothing to ask permission for. */
+export const asksForCookies = () => Boolean(PIXEL_ID || ANALYTICS_ID);
 
 type CookieChoice = 'accepted' | 'rejected';
 

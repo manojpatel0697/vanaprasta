@@ -1,8 +1,8 @@
 // Used by the form in the browser. The server's full check is in leads.ts.
 export const LEAD_MODES = ['member', 'dev'] as const;
-export const AGE_GROUPS = ['25 to 34', '35 to 44', '45 to 54', '55 to 60', 'Above 60', 'Asking for a parent or relative'] as const;
+export const AGE_GROUPS = ['Under 35', '35 to 44', '45 to 54', '55 to 64', '65 or above', 'Asking for a parent or relative'] as const;
 export const MOVE_TIMES = ['Within a year', 'In one to three years', 'Just exploring'] as const;
-export const TIERS = ['Adopt the concept', 'License the know-how', 'Full execution', 'Not sure yet'] as const;
+export const TIERS = ['Adopt the concept', 'License the know-how', 'Project partnership', 'Not sure yet'] as const;
 export const LAND_ANSWERS = ['Yes', 'Not yet'] as const;
 
 export const REASON_LIMIT = 500;

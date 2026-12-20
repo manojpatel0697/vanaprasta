@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PageLink } from './PageLink';
 
 /** Places that already offer the form or a button to it. */
-const OFFERS = '.hero-copy, .page-hero, #join, #output, #book, .closing, #last, footer';
+const OFFERS = '.hero-copy, .page-hero, #join, #output, .closing, #last, footer';
 
 /** Button fixed to the bottom of a phone screen. It steps aside wherever the page already offers the same thing. */
 export function StickyCta({ children, href = '#join' }: { children: string; href?: string }) {

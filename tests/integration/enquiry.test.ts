@@ -10,7 +10,7 @@ let outbox: Email[] = [];
 let aws: Awaited<ReturnType<typeof startLocalAws>>;
 
 const enquiry = (extra: object = {}) =>
-  leadInputSchema.parse({ mode: 'dev', name: 'Ravi Shah', phone: '9876543210', consent: true, tier: 'Full execution', utm_source: 'facebook', ...extra });
+  leadInputSchema.parse({ mode: 'dev', name: 'Ravi Shah', phone: '9876543210', consent: true, tier: 'Project partnership', utm_source: 'facebook', ...extra });
 const copies = async () => ((await aws.client.send(new ScanCommand({ TableName: aws.tableName }))).Items ?? []).filter((item) => item.pk === 'LEAD');
 
 beforeAll(async () => { aws = await startLocalAws((email: Email) => outbox.push(email)); });
@@ -28,7 +28,7 @@ it('emails the team, confirms to the visitor and keeps a copy', async () => {
   const [team, visitor] = outbox;
   expect(outbox).toHaveLength(2);
   expect(team).toMatchObject({ from: 'Vanaprastha <website@example.com>', to: 'team@example.com', replyTo: 'ravi@example.com', subject: 'New Vanaprastha enquiry: Ravi Shah' });
-  for (const part of ['Wants to build one', 'Mobile: +919876543210', 'Tier: Full execution', 'Source: facebook']) expect(team!.text).toContain(part);
+  for (const part of ['Wants to build one', 'Mobile: +919876543210', 'Tier: Project partnership', 'Source: facebook']) expect(team!.text).toContain(part);
   expect(team!.text).toMatch(/Received: 3 Jan 2026, 1:30/);
   expect(team!.text).not.toContain('City');
   expect(visitor!.to).toBe('ravi@example.com');

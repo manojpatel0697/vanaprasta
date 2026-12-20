@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react';
-import type { FarmDesign, HomeDesign } from '@/content/studio';
+import type { HomeDesign, PlotId } from '@/content/studio';
 
-/** What the visitor has designed in the two studios. Empty until they choose something. */
-type Design = { farm?: FarmDesign; home?: HomeDesign };
+/** What the visitor has designed in the two studios, which share one plot. Empty until they choose something. */
+type Design = { plot?: PlotId; plants?: readonly string[]; home?: HomeDesign };
 
 const KEY = 'vp_design';
 const NOTHING: Design = {};

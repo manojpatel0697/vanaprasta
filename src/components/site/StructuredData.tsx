@@ -25,10 +25,10 @@ export const FaqData = ({ items }: { items: readonly { q: string; a: string }[] 
   }} />
 );
 
-type ArticleProps = { slug: string; title: string; summary: string; date: string; img: PhotoName };
-export const ArticleData = ({ slug, title, summary, date, img }: ArticleProps) => (
+type ArticleProps = { slug: string; title: string; summary: string; img: PhotoName };
+export const ArticleData = ({ slug, title, summary, img }: ArticleProps) => (
   <StructuredData data={{
-    '@type': 'Article', headline: title, description: summary, datePublished: new Date(`${date} UTC`).toISOString().slice(0, 10),
+    '@type': 'Article', headline: title, description: summary,
     image: address(photoUrl(img)), mainEntityOfPage: address(`/journal/${slug}`), author: ORGANIZATION, publisher: ORGANIZATION,
   }} />
 );

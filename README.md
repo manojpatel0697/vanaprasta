@@ -18,7 +18,8 @@ Open http://localhost:3000. Emails are printed in the terminal instead of being 
 For the client to approve the site before it goes on AWS. Import the GitHub repository at https://vercel.com/new, or run `npx vercel --prod` in this folder. No settings or environment variables are needed.
 
 - If the project is connected to GitHub, set the production branch under Settings, Environments, Production. Share the production address: Vercel asks visitors of other deployments to sign in.
-- Enquiries are not stored or sent there, and the forms say so. The cookie banner shows but loads nothing.
+- The forms store and send nothing there. Their button writes an email to the team in the visitor's own email app, and the privacy page says so.
+- No cookie banner shows, because the preview loads no advertising or analytics tools.
 - Search engines are told to stay away.
 
 `next.config.ts` detects Vercel by itself. The AWS build is not affected.
@@ -88,6 +89,14 @@ npm run package && npm run e2e
 ```
 
 `npm run e2e` drives a browser against the packaged build, through the same Lambda handler that runs on AWS. GitHub Actions runs all of these on every pull request. To include Firefox and Safari, run `npx playwright install firefox webkit` once, then set `ALL_BROWSERS=1`.
+
+## Before launch
+
+- Set `domainNames` to the vanaprastha.life address, and share only that one. The Vercel address is for review.
+- Send one real enquiry from the live site, with an email address. Check that it reaches the team, and that the confirmation reaches the visitor.
+- Read the privacy and cookie pages on the live site. They name Meta and Google only when their ids are set.
+- Play the four concept tours on a real Android phone.
+- The article "Why we chose this land" is offline until its claims are checked. Its address leads to the journal (see `next.config.ts`).
 
 ## Looking after the live site
 
