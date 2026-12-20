@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/eco-village', '/farm-studio', '/home-studio', '/social-impact', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
+const PAGES = ['/', '/concept', '/philosophy', '/resort', '/clinic', '/eco-village', '/farm-studio', '/home-studio', '/social-impact', '/learning', '/agri-startup-village', '/net-zero', '/journal', '/journal/the-earth-nest-principle', '/contact', '/members', '/developers', '/thanks', '/privacy', '/cookies', '/terms'];
 
 for (const path of PAGES) {
   test(`${path} loads without errors`, async ({ page }) => {
@@ -31,7 +31,8 @@ test('every internal link leads to a page that exists', async ({ page, request }
 test('addresses from vanaprastha.life lead to the new pages', async ({ request }) => {
   const moved = {
     '/vanaprastha': '/concept', '/vanaprastha/prakriti-resort': '/resort', '/vanaprastha/namma-clinic': '/clinic',
-    '/projects': '/eco-village', '/blog': '/journal', '/blog/why-we-chose-this-land': '/journal/why-we-chose-this-land',
+    '/projects': '/eco-village', '/blog': '/journal', '/blog/what-biochar-does-for-soil': '/journal/what-biochar-does-for-soil',
+    '/blog/why-we-chose-this-land': '/journal', // offline until its claims are checked
   };
   for (const [from, to] of Object.entries(moved)) {
     const response = await request.get(from);
@@ -63,6 +64,14 @@ test('the lead endpoint rejects bad requests and ignores bots', async ({ request
 
   expect((await request.post('/api/leads', { data: { ...lead, name: 'Bot entry', vp_check: 'x' } })).status()).toBe(201);
   expect(await (await request.get('/__outbox')).text()).not.toContain('Bot entry');
+});
+
+test('all ten parts of life are one tap from the top of the home page, before any form', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Add life to your years.');
+  const parts = page.locator('#life a');
+  await expect(parts).toHaveCount(10);
+  expect((await parts.last().boundingBox())!.y).toBeLessThan((await page.locator('form').first().boundingBox())!.y);
 });
 
 test('the explorers respond to clicks', async ({ page }) => {
@@ -121,7 +130,7 @@ test('the home page does not download the banner photos of other pages', async (
   const photos: string[] = [];
   page.on('request', (r) => { if (r.url().includes('/img/')) photos.push(r.url()); });
   await page.goto('/', { waitUntil: 'networkidle' });
-  expect(photos.filter((url) => /terraces|clinic-village|resort-lake|trail/.test(url))).toEqual([]);
+  expect(photos.filter((url) => /(terraces|clinic-village|resort-lake|trail)(?!-480)/.test(url))).toEqual([]); // small copies are fine
 });
 
 test('the home banner lines up with the logo, and the questions lead to the full list', async ({ page }) => {
@@ -139,8 +148,8 @@ test('on a phone, the fixed button appears only where the page offers no other w
   await page.goto('/');
   const button = page.locator('.sticky-cta');
   await expect(button).toBeHidden();
-  await page.locator('#explore').scrollIntoViewIfNeeded();
-  await page.locator('#explore .photo-card').nth(3).scrollIntoViewIfNeeded();
+  await page.locator('#life').scrollIntoViewIfNeeded();
+  await page.locator('#life li').nth(9).scrollIntoViewIfNeeded();
   await expect(button).toBeVisible();
   await page.locator('footer .copy').scrollIntoViewIfNeeded();
   await expect(button).toBeHidden();

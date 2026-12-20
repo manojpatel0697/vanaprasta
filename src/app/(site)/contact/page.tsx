@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <InnerPage
-      eyebrow="Contact" title="Talk to our team" lead="Whether you want to move your family to a community or build one, we would love to hear from you."
+      eyebrow="Contact" title="Talk to our team" lead="Whether you would like to live in a community or build one, we would love to hear from you."
       img="trail" position="78% 20%" joinHref="#join"
       actions={<a className="btn btn-primary" href="#join">Leave your details</a>}
     >
@@ -25,7 +25,7 @@ export default function ContactPage() {
         <div className="wrap join">
           <div className="join-copy">
             <h2>Leave your details. We will contact you.</h2>
-            <p>Membership details, costs and land requirements are shared in your first conversation. There is no obligation.</p>
+            <p>The project is at the planning stage. We will tell you what is confirmed so far, and there is no obligation.</p>
             <NextSteps />
             <ul className="contact-list"><PhoneItem label="Phone: " /><li>Email: <EmailLink /></li><li>Instagram: <InstagramLink /></li></ul>
           </div>

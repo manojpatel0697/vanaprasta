@@ -23,11 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const article = await findArticle(params);
-  const { slug, tag, title, summary, date, minutes, img, paragraphs } = article;
+  const { slug, tag, title, summary, minutes, img, paragraphs } = article;
   return (
     <InnerPage eyebrow={tag} title={title} lead={summary} img={img}>
       <section className="band band-mist">
-        <div className="wrap"><article className="article"><p className="meta">{date}, {minutes} min read</p>{paragraphs.map((p) => <p key={p}>{p}</p>)}</article></div>
+        <div className="wrap"><article className="article"><p className="meta">{minutes} min read</p>{paragraphs.map((p) => <p key={p}>{p}</p>)}</article></div>
       </section>
       <section className="band band-sage"><div className="wrap"><div className="sec-head"><h2>Read next</h2></div><ArticleCards except={slug} /></div></section>
       <ArticleData {...article} />

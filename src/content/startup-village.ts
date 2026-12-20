@@ -3,6 +3,7 @@ import type { PhotoName } from '@/lib/photos';
 
 export const STARTUP_SECTIONS = [
   { id: 'stake', label: 'A stake for makers' },
+  { id: 'connections', label: 'Café, market and biochar' },
   { id: 'crop', label: 'From crop to café' },
   { id: 'activities', label: 'Activities' },
   { id: 'making', label: 'How it is made' },
@@ -23,6 +24,16 @@ export const STAKE = [
   { title: 'More ways for farmers to earn', text: 'Suitable produce is bought from nearby growers on clear quality and price terms, and they can take part in what is made from it. They can also lead farm visits for children and families.' },
   { title: 'Help makers become entrepreneurs', text: 'A shared kitchen, packing and storage help interested members lead their own product lines, sold through the café, Nammura Santhe and other buyers.' },
   { title: 'Waste less', text: 'By-products stay in use where it is practical and safe, as compost, biogas or garden inputs.' },
+] as const;
+
+/** How the cooperative would fit with the rest of the village. */
+export const CONNECTIONS = [
+  { title: 'The community café', text: 'The café would cook with what local growers bring and what the cooperative makes.' },
+  { title: 'Nammura Santhe', text: 'Growers and makers would sell directly at the weekly market by the lake.' },
+  { title: 'The biochar pilot', text: 'Growers would bring crop residues and help run a small unit. Vanaprastha plans to be its first buyer.' },
+  { title: 'A place for local growers', text: 'Growers from nearby villages could take part as suppliers, trainers or members, with a say in how the work is run.' },
+  { title: 'Sharing the benefits', text: 'We propose that the value created together is shared, on terms that members agree and can check.' },
+  { title: 'Starting small', text: 'Each part would begin as a pilot, and grow only if it works for the people in it.' },
 ] as const;
 
 export const CROP_STEPS = [

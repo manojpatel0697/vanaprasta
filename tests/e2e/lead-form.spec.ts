@@ -3,24 +3,25 @@ import { expect, test } from '@playwright/test';
 const sent = (page: import('@playwright/test').Page) =>
   page.waitForRequest((r) => r.url().endsWith('/api/leads')).then((r) => r.postDataJSON());
 
-test('the short form on the home page sends a lead and shows the thank-you page', async ({ page }) => {
-  await page.goto('/?utm_source=facebook&utm_campaign=launch');
-  const form = page.locator('#book form');
+test('the contact form sends an enquiry about building one and shows the thank-you page', async ({ page }) => {
+  await page.goto('/contact?utm_source=facebook&utm_campaign=launch');
+  const form = page.locator('#join form');
   await form.getByText('I want to build one').click();
-  await form.getByLabel('Your name').fill('Asha Rao');
+  await form.getByLabel('Full name').fill('Asha Rao');
   await form.getByLabel('Mobile number').fill('98765 43210');
+  await form.getByLabel('City').fill('Mysuru');
   await form.getByLabel('What attracts or draws you to Vanaprastha?').fill('A farm of my own');
   await form.getByRole('checkbox').check();
   const request = sent(page);
-  await form.getByRole('button', { name: 'Contact me' }).click();
-  expect(await request).toMatchObject({ mode: 'dev', name: 'Asha Rao', reason: 'A farm of my own', page: '/', utm_source: 'facebook', utm_campaign: 'launch' });
+  await form.getByRole('button', { name: 'Send my details' }).click();
+  expect(await request).toMatchObject({ mode: 'dev', name: 'Asha Rao', reason: 'A farm of my own', page: '/contact', utm_source: 'facebook', utm_campaign: 'launch' });
   await expect(page).toHaveURL(/\/thanks$/);
   await expect(page.getByRole('heading', { name: 'Thank you. We have your details.' })).toBeVisible();
 });
 
 test('the member form keeps the ad source from an earlier page', async ({ page }) => {
   await page.goto('/?utm_campaign=family');
-  await page.locator('.fork a[href="/members"]').click();
+  await page.locator('#for a[href="/members"]').click();
   await expect(page).toHaveURL(/\/members$/);
   const form = page.locator('#join form');
   await form.getByLabel('Full name').fill('Meera');
@@ -80,13 +81,14 @@ test('mistakes are explained and nothing is sent', async ({ page }) => {
 test('a failed request is reported, keeps the answers and can be retried', async ({ page }) => {
   await page.route('**/api/leads', (route) => route.fulfill({ status: 500, json: {} }), { times: 1 });
   await page.goto('/');
-  const form = page.locator('#book form');
-  await form.getByLabel('Your name').fill('Asha');
+  const form = page.locator('#join form');
+  await form.getByLabel('Full name').fill('Asha');
   await form.getByLabel('Mobile number').fill('9876543210');
+  await form.getByLabel('City').fill('Mysuru');
   await form.getByRole('checkbox').check();
-  await form.getByRole('button', { name: 'Contact me' }).click();
+  await form.getByRole('button', { name: 'Join the interest list' }).click();
   await expect(form.getByRole('alert')).toContainText('We could not send your details');
-  await expect(form.getByLabel('Your name')).toHaveValue('Asha');
-  await form.getByRole('button', { name: 'Contact me' }).click();
+  await expect(form.getByLabel('Full name')).toHaveValue('Asha');
+  await form.getByRole('button', { name: 'Join the interest list' }).click();
   await expect(page).toHaveURL(/\/thanks$/);
 });

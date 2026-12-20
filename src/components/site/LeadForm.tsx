@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { PREVIEW } from '@/content/site';
-import { farmText, homeText } from '@/content/studio';
+import { CONTACT_EMAIL, PREVIEW } from '@/content/site';
+import { DEFAULT_PLOT, farmText, homeText } from '@/content/studio';
 import { campaignTags } from '@/lib/campaign';
 import { saveDesign, useDesign } from '@/lib/design';
-import { AGE_GROUPS, LAND_ANSWERS, MOVE_TIMES, REASON_LIMIT, TIERS, normaliseEmail, normalisePhone, type LeadMode } from '@/lib/lead-fields';
+import { enquiryMail } from '@/lib/enquiry-mail';
+import { AGE_GROUPS, LAND_ANSWERS, MODE_LABELS, MOVE_TIMES, REASON_LIMIT, TIERS, normaliseEmail, normalisePhone, type LeadMode } from '@/lib/lead-fields';
 
 declare global {
   interface Window { fbq?: (...args: unknown[]) => void; gtag?: (...args: unknown[]) => void }
@@ -23,8 +24,8 @@ type CheckedField = (typeof CHECKED)[number];
 type Errors = Partial<Record<CheckedField | 'consent', string>>;
 
 type Props = {
-  /** `book` is the short form, `both` lets the visitor choose, the others are fixed. */
-  variant: 'book' | 'both' | LeadMode;
+  /** `both` lets the visitor choose, the others are fixed. */
+  variant: 'both' | LeadMode;
   title?: string;
   /** The words on the button, when the usual ones do not fit. */
   button?: string;
@@ -69,11 +70,12 @@ export function LeadForm({ variant, title, button }: Props) {
   const [mode, setMode] = useState<LeadMode>(variant === 'dev' ? 'dev' : 'member');
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'too-many'>('idle');
+  const [mail, setMail] = useState<string>(); // used on the preview only
 
-  const short = variant === 'book';
   const design = useDesign();
-  const farm = design.farm && farmText(design.farm);
-  const home = design.home && homeText(design.home);
+  const plot = design.plot ?? DEFAULT_PLOT;
+  const farm = design.plants && farmText(plot, design.plants);
+  const home = design.home && homeText(plot, design.home);
 
   // Links to the form move focus to its first field once the page has scrolled there.
   useEffect(() => {
@@ -111,6 +113,13 @@ export function LeadForm({ variant, title, button }: Props) {
     const firstBad = [...fields, 'consent' as const].find((field) => found[field]);
     if (firstBad) {
       (e.currentTarget.elements.namedItem(firstBad) as HTMLInputElement).focus();
+      return;
+    }
+
+    if (PREVIEW) {
+      const link = enquiryMail({ ...data, farm, home }, MODE_LABELS[mode]);
+      setMail(link);
+      window.location.href = link;
       return;
     }
 
@@ -170,14 +179,14 @@ export function LeadForm({ variant, title, button }: Props) {
       ))}
     </div>
   );
-  const name = textField('name', short ? 'Your name' : 'Full name', { autoComplete: 'name' });
+  const name = textField('name', 'Full name', { autoComplete: 'name' });
   const phone = textField('phone', 'Mobile number', { type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '+91' });
   const email = textField('email', 'Email (optional, for a confirmation)', { type: 'email', autoComplete: 'email', required: false });
 
   const reason = (
     <div className="field">
       <label htmlFor={`reason-${id}`}>What attracts or draws you to Vanaprastha? (optional)</label>
-      <textarea id={`reason-${id}`} name="reason" rows={short ? 2 : 3} maxLength={REASON_LIMIT} />
+      <textarea id={`reason-${id}`} name="reason" rows={3} maxLength={REASON_LIMIT} />
     </div>
   );
 
@@ -186,7 +195,7 @@ export function LeadForm({ variant, title, button }: Props) {
       {(farm || home) && (
         <div className="designs">
           <b>{farm && home ? 'Your farm and home designs' : farm ? 'Your farm design' : 'Your home design'}</b> will be sent with your details.{' '}
-          <button type="button" onClick={() => saveDesign({ farm: undefined, home: undefined })}>Leave it out</button>
+          <button type="button" onClick={() => saveDesign({ plot: undefined, plants: undefined, home: undefined })}>Leave it out</button>
         </div>
       )}
       <div className="consent">
@@ -197,11 +206,12 @@ export function LeadForm({ variant, title, button }: Props) {
         <label htmlFor={`consent-${id}`}>I agree that the Vanaprastha team may contact me by phone, WhatsApp or email about my enquiry, as the <Link href="/privacy">privacy policy</Link> explains.</label>
         <div className="err" id={`consent-${id}-error`}>{errors.consent}</div>
       </div>
-      {PREVIEW && <p className="preview-note">This is a preview of the website. You can try the form, but your details will not be sent to anyone.</p>}
+      {PREVIEW && <p className="preview-note">This website is still a preview, so the form does not send or save anything itself. The button opens your email app with your answers written out, for you to check and send to our team.</p>}
       <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? <><span className="spin" aria-hidden="true" /> Sending</>
-          : button ?? (short ? 'Contact me' : variant === 'member' ? 'Join the interest list' : 'Send my details')}
+        {PREVIEW ? 'Write to our team' : status === 'sending' ? <><span className="spin" aria-hidden="true" /> Sending</>
+          : button ?? (variant === 'member' ? 'Join the interest list' : 'Send my details')}
       </button>
+      {mail && <p className="preview-note" role="status">If no email opened, <a href={mail}>try again</a> or write to {CONTACT_EMAIL}.</p>}
       {status === 'failed' && <div className="err" role="alert">{SEND_FAILED}</div>}
       {status === 'too-many' && <div className="err" role="alert">{TOO_MANY}</div>}
     </>
@@ -212,36 +222,26 @@ export function LeadForm({ variant, title, button }: Props) {
     <form ref={form} className={status === 'sent' ? 'form sent' : 'form'} data-mode={mode} method="post" noValidate onSubmit={onSubmit} onFocus={() => router.prefetch('/thanks')}>
       {/* Only bots fill this in; the server ignores those submissions. */}
       <input className="sr" name="vp_check" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      {short ? (
-        <div className="fields bk">
-          {modeSwitch}
-          <div className="row">{name}{phone}</div>
-          {email}
-          {reason}
-          {submit}
+      <div className="fields">
+        {title && <h2>{title}</h2>}
+        {variant === 'both' && modeSwitch}
+        {name}
+        {phone}
+        {email}
+        {reason}
+        <div className="row">
+          {textField('city', 'City', { autoComplete: 'address-level2' })}
+          {selectField('age', 'Age group', AGE_GROUPS, 'is-member')}
+          {selectField('tier', 'Tier of interest', TIERS, 'is-dev')}
         </div>
-      ) : (
-        <div className="fields">
-          {title && <h2>{title}</h2>}
-          {variant === 'both' && modeSwitch}
-          {name}
-          {phone}
-          {email}
-          {reason}
-          <div className="row">
-            {textField('city', 'City', { autoComplete: 'address-level2' })}
-            {selectField('age', 'Age group', AGE_GROUPS, 'is-member')}
-            {selectField('tier', 'Tier of interest', TIERS, 'is-dev')}
-          </div>
-          {selectField('when', 'When are you thinking of moving?', MOVE_TIMES, 'is-member')}
-          {selectField('land', 'Do you have land?', LAND_ANSWERS, 'is-dev')}
-          {submit}
-          <small>Costs and details are shared in your first conversation.</small>
-        </div>
-      )}
+        {selectField('when', 'When are you thinking of moving?', MOVE_TIMES, 'is-member')}
+        {selectField('land', 'Do you have land?', LAND_ANSWERS, 'is-dev')}
+        {submit}
+        <small>This does not reserve a plot or commit you to anything.</small>
+      </div>
       <div className="thanks" role="status" aria-live="polite" tabIndex={-1} ref={thanks}>
-        <h3>{short ? 'Thank you.' : 'Thank you. We have your details.'}</h3>
-        <p>{short ? 'Our team will contact you.' : 'Our team will contact you soon.'}</p>
+        <h3>Thank you. We have your details.</h3>
+        <p>Our team will contact you soon.</p>
       </div>
     </form>
   );

@@ -14,7 +14,7 @@ import { PhoneItem } from '@/components/site/PhoneLinks';
 
 export const metadata = pageMetadata({
   title: 'License the Vanaprastha model | For developers and landowners',
-  description: 'License the Vanaprastha model for self-sufficient farming communities for people aged 25 to 60 and their families. Choose concept only, concept plus know-how, or full execution on your land.',
+  description: 'License the Vanaprastha model for self-sufficient farming communities. Choose the concept, the know-how, or a project partnership with an agreed scope.',
   path: '/developers', img: 'aerial',
 });
 
@@ -32,7 +32,7 @@ export default function DevelopersPage() {
           <div className="hero-copy">
             <p className="eyebrow">For landowners and developers</p>
             <h1>Build a Vanaprastha <em>on your land.</em></h1>
-            <p className="lead">The framework is not tied to one location or one developer. You bring the land, and we bring everything else: the concept, the playbook, or the whole project.</p>
+            <p className="lead">The framework is not tied to one location or one developer. You bring the land. We bring the concept and, if you want it, the know-how to build it. Any wider role is agreed with you first.</p>
             <div className="hero-cta"><a className="btn btn-primary" href="#join">Talk about my project</a><a className="btn btn-ghost" href="#tiers">See the three tiers</a></div>
             <div className="facts"><span>Created by <b>Sathyakkam V</b></span><span><b>10</b> verticals</span><span><b>3</b> licensing tiers</span></div>
           </div>
@@ -42,7 +42,7 @@ export default function DevelopersPage() {
         <section className="band band-mist" id="why">
           <div className="wrap prakriti">
             <h2 className="sr">What the model includes</h2>
-            <p className="quote">One model, repeated <em>wherever the land allows.</em> Each community includes all ten verticals, from farming to a clinic.</p>
+            <p className="quote">One model, repeated <em>wherever the land allows.</em> Each community is planned around the same ten verticals, from farming to health.</p>
             <div className="pillars">
               {PILLARS.map(({ title, text }) => <div className="pillar" key={title}><h3>{title}</h3><p>{text}</p></div>)}
             </div>

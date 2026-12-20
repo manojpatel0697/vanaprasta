@@ -1,25 +1,26 @@
 export const PERSONAS = [
   { title: 'Young families', text: 'You want your children to grow up outdoors, close to the farm and to neighbours you know.' },
-  { title: 'Working people and couples', text: 'Single or together, you want to leave the noise of the city for a home with fresh food, good neighbours and fast internet for remote work.' },
-  { title: 'In your forties or fifties', text: 'You want more time outdoors, land to grow things on, and active neighbours who think alike.' },
+  { title: 'Working adults', text: 'Single or together, you want to leave the noise of the city for a home with fresh food, good neighbours and fast internet for remote work.' },
+  { title: 'Planning a second innings', text: 'You want to change pace while you are still active: time outdoors, land to grow things on and something new to learn.' },
+  { title: 'Elders', text: 'You want company, fresh food and gentle walks, with family and neighbours close by.' },
 ] as const;
 
 export const MEMBER_FAQ = [
-  { q: 'Who is Vanaprastha for?', a: 'Mainly people aged 25 to 60 and their families: couples raising children, single people and couples who want to leave the noise of the city, and people in their forties and fifties who want an active life outdoors.' },
-  { q: 'Is the community built yet?', a: 'Vanaprastha is a concept created by Sathyakkam V. The first project, Vanaprastha Eco Village, is planned on 100 acres and is coming soon. The pictures on this page are illustrative and show the intended way of life.' },
-  { q: 'Is this a holiday stay or a permanent home?', a: 'Vanaprastha is a permanent community with farming as its foundation. The proposed 50-room Prakriti Resort is for visitors.' },
-  { q: 'What is daily life like?', a: 'You can be as involved in the farm as you like. There are farm plots and community farming, the Discovery Trail, stargazing at the observatory, mind games, and farm experiences such as Berry to Bake classes, guided farm walks and harvest days.' },
-  { q: 'Where will it be?', a: 'The first project, Vanaprastha Eco Village, is planned on 100 acres. Its location is still to be announced.' },
-  { q: 'What are the steps to living there?', a: 'There are three: buy your land, build your farm as you grow and sell your crops, then complete your house.' },
+  { q: 'Who is Vanaprastha for?', a: 'Young families, working adults, elders and people planning a second innings. There is no age limit on joining the interest list.' },
+  { q: 'Is the community built yet?', a: 'Vanaprastha is a concept created by Sathyakkam V. The first project, Vanaprastha Eco Village, is planned on about 100 acres and is not built yet. The pictures on this page are illustrative and show the intended way of life.' },
+  { q: 'Is this a holiday stay or a permanent home?', a: 'Vanaprastha is a permanent community with farming as its foundation. Prakriti, the proposed nature retreat, is for visitors.' },
+  { q: 'What is daily life like?', a: 'We plan for you to be as involved in the farm as you like, with farm plots and community farming, the Discovery Trail, stargazing at the observatory, mind games, and farm experiences such as Berry to Bake classes, guided farm walks and harvest days.' },
+  { q: 'Where will it be?', a: 'The first project, Vanaprastha Eco Village, is planned on about 100 acres. Its location is still to be announced.' },
+  { q: 'What are the steps to living there?', a: 'The plan has three: start with the land, shape your farm, then build your home. No plots are on offer yet.' },
   { q: 'Can I work remotely from the farm?', a: 'Yes, that is the plan. High-speed internet is planned across the whole estate, using Wi-Fi and Li-Fi, so working professionals can do their jobs from the farm.' },
-  { q: 'What does membership cost?', a: 'Costs and membership details are shared in your first conversation, once we understand what you are looking for.' },
-  { q: 'Will there be medical care nearby?', a: 'Namma Clinic is planned as a 10-bed rural clinic with emergency triage and outpatient care, including vaccination drives and maternal and child health support.' },
-  { q: 'Can relatives and friends visit?', a: 'Yes. The proposed 50-room Prakriti Resort, with a spa and a farm-to-table restaurant, is planned so visitors have a place to stay.' },
-  { q: 'What happens when I join the list?', a: 'A member of our team gets in touch with you. Joining is a request to hear more, and costs and membership details are shared in that first conversation so you can decide with the full picture.' },
+  { q: 'What does membership cost?', a: 'Costs are not fixed yet. People on the interest list will hear about them first.' },
+  { q: 'Will there be medical care nearby?', a: 'Namma Clinic is proposed as a small rural clinic for outpatient care, basic diagnostics and emergency triage. The working plan has 20 beds, and the services depend on licensing.' },
+  { q: 'Can relatives and friends visit?', a: 'Yes. Prakriti, the nature retreat proposed at Vanaprastha, is planned so visitors have a place to stay.' },
+  { q: 'What happens when I join the list?', a: 'A member of our team gets in touch with you. Joining is a request to hear more and does not commit you to anything. We share each detail as it is confirmed.' },
 ] as const;
 
 export const AFTER_JOINING = [
   { title: 'Our team gets in touch', text: 'Our team will contact you on the number you give us.' },
-  { title: 'You hear about the project', text: 'Location, costs and membership details, starting with the interest list.' },
+  { title: 'You hear about the project', text: 'The location, the plans and the costs, as each one is confirmed.' },
   { title: 'You decide at your pace', text: 'Ask questions, bring your family, and take the time you need.' },
 ] as const;

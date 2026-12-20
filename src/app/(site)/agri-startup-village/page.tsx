@@ -2,7 +2,7 @@ import { ClosingBand, FactBand, InfoCards, InnerPage } from '@/components/site/I
 import { Photo } from '@/components/site/Photo';
 import { PhotoCards } from '@/components/site/PhotoCards';
 import { StepList } from '@/components/site/StepList';
-import { ACTIVITIES, CROP_STEPS, MAKING, STAKE, STARTUP_FACTS, STARTUP_SECTIONS, TRIBUTES } from '@/content/startup-village';
+import { ACTIVITIES, CONNECTIONS, CROP_STEPS, MAKING, STAKE, STARTUP_FACTS, STARTUP_SECTIONS, TRIBUTES } from '@/content/startup-village';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -28,14 +28,22 @@ export default function StartupVillagePage() {
         </div>
       </section>
 
-      <section className="band band-sage" id="crop">
+      <section className="band band-sage" id="connections">
+        <div className="wrap">
+          <div className="sec-head"><h2>Part of one village</h2><p>The cooperative would work with the café, the weekly market and the biochar pilot.</p></div>
+          <InfoCards items={CONNECTIONS} />
+          <p className="by">These are proposals. No income or return is promised.</p>
+        </div>
+      </section>
+
+      <section className="band band-mist" id="crop">
         <div className="wrap">
           <div className="sec-head"><h2>One crop, different livelihoods</h2><p>An example of how one harvest can support several people, whose work you can see.</p></div>
           <StepList steps={CROP_STEPS} />
         </div>
       </section>
 
-      <section className="band band-mist" id="activities">
+      <section className="band band-sage" id="activities">
         <div className="wrap">
           <div className="sec-head"><h2>50 to 60 activities, 500+ product ideas</h2><p>These are 60 possible lines in ten groups. They will be shortlisted and tested in small batches before launch.</p></div>
           <div className="activities">
@@ -49,14 +57,14 @@ export default function StartupVillagePage() {
         </div>
       </section>
 
-      <section className="band band-sage" id="making">
+      <section className="band band-mist" id="making">
         <div className="wrap">
           <div className="sec-head"><h2>How it is made</h2><p>Traditional methods and modern equipment, side by side.</p></div>
           <PhotoCards items={MAKING} />
           <p className="by">This is a proposed model, not an operating or registered cooperative. Membership, ownership and sharing terms are still to be agreed, and no income or return is promised.</p>
         </div>
       </section>
-      <section className="band band-mist" id="tributes">
+      <section className="band band-sage" id="tributes">
         <div className="wrap">
           <div className="sec-head"><h2>Inspired by three great lives</h2><p>Two tributes and one dedication, and what each of them inspires us to do.</p></div>
           <div className="tributes">

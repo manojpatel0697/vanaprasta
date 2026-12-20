@@ -1,19 +1,24 @@
 import type { PhotoName } from '@/lib/photos';
 
-export const CONTAINER_SIZES = [
-  { id: 'standard', label: 'Standard container' },
-  { id: 'bigger', label: 'Bigger container, with more berries' },
+/** The four plot sizes in the working plan. 1 gunta is 1,089 sq ft. As a design target, the home covers about a tenth of the plot. */
+export const PLOTS = [
+  { id: 'g5', size: '5.5 guntas', area: 'About 6,000 sq ft', place: 'Orchard Courts', growBox: 'One GrowBox', home: 'about 600 sq ft', larger: false },
+  { id: 'g10', size: '10 guntas', area: 'About 10,900 sq ft', place: 'Garden Streets', growBox: 'Two connected GrowBoxes', home: 'about 1,100 sq ft', larger: true },
+  { id: 'g20', size: '20 guntas', area: 'About 21,800 sq ft', place: 'Grove Lanes, by invitation', growBox: 'GrowBox layout to be confirmed', home: 'about 2,200 sq ft', larger: true },
+  { id: 'g40', size: 'One acre', area: 'About 43,600 sq ft', place: 'The One-Acre Estates, by invitation', growBox: 'GrowBox layout to be confirmed', home: 'about 4,400 sq ft', larger: true },
 ] as const;
-export type ContainerSize = (typeof CONTAINER_SIZES)[number]['id'];
+export type PlotId = (typeof PLOTS)[number]['id'];
+export const DEFAULT_PLOT: PlotId = 'g5';
+export const plotOf = (id: PlotId) => PLOTS.find((plot) => plot.id === id) ?? PLOTS[0];
 
 type PlantType = {
   name: string; text: string; plants: readonly string[];
   place: 'land' | 'container';
-  /** Offered only with the bigger container. */
-  biggerOnly?: boolean;
+  /** Offered as well on plots of 10 guntas and more. */
+  larger?: readonly string[];
 };
 
-/** The plant mix that every farm starts from. Plant names are unique, because a farm is stored as a list of them. */
+/** The ten growing categories. Plant names are unique, because a farm is stored as a list of them. */
 export const PLANT_TYPES: readonly PlantType[] = [
   { name: 'Timber trees', text: 'Planted along the edge of your land.', place: 'land', plants: ['Teak', 'Silver oak', 'Mahogany', 'Malabar neem'] },
   { name: 'Fruit trees', text: 'Your own small orchard, for shade and fruit.', place: 'land', plants: ['Mango', 'Guava', 'Sapota', 'Lime', 'Papaya', 'Jackfruit'] },
@@ -24,25 +29,25 @@ export const PLANT_TYPES: readonly PlantType[] = [
   { name: 'Greens and herbs', text: 'For everyday cooking.', place: 'container', plants: ['Coriander (dhania)', 'Mint (pudina)', 'Fenugreek (methi)', 'Spinach (palak)'] },
   { name: 'Chillies', text: 'From mild to very hot.', place: 'container', plants: ['Green chilli', 'Byadagi chilli', 'Bird’s eye chilli'] },
   { name: 'Bell peppers', text: 'Also called capsicum.', place: 'container', plants: ['Green peppers', 'Red peppers', 'Yellow peppers'] },
-  { name: 'Strawberries', text: 'Kept cool inside the container.', place: 'container', plants: ['Sweet Charlie', 'Winter Dawn', 'Camarosa'] },
-  { name: 'More berries', text: 'Only in the bigger container.', place: 'container', biggerOnly: true, plants: ['Blueberries', 'Raspberries', 'Blackberries'] },
+  { name: 'Berries', text: 'Strawberries for every farm, and more berries on plots of 10 guntas and above.', place: 'container', plants: ['Sweet Charlie strawberries', 'Winter Dawn strawberries', 'Camarosa strawberries'], larger: ['Blueberries', 'Raspberries', 'Blackberries'] },
 ];
 
-export type FarmDesign = { size: ContainerSize; plants: readonly string[] };
+export const typesFor = (plot: PlotId) =>
+  PLANT_TYPES.map((type) => (type.larger && plotOf(plot).larger ? { ...type, plants: [...type.plants, ...type.larger] } : type));
+export const everyPlant = (plot: PlotId) => typesFor(plot).flatMap(({ plants }) => plants);
+/** The first two plants of every category, and two more berries on the larger plots. */
+export const suggestedMix = (plot: PlotId) =>
+  PLANT_TYPES.flatMap(({ plants, larger = [] }) => [...plants.slice(0, 2), ...(plotOf(plot).larger ? larger.slice(0, 2) : [])]);
 
-export const typesFor = (size: ContainerSize) => PLANT_TYPES.filter((type) => size === 'bigger' || !type.biggerOnly);
-export const everyPlant = (size: ContainerSize) => typesFor(size).flatMap(({ plants }) => plants);
-/** The first two plants of every type. */
-export const suggestedMix = (size: ContainerSize) => typesFor(size).flatMap(({ plants }) => plants.slice(0, 2));
-export const DEFAULT_FARM: FarmDesign = { size: 'standard', plants: suggestedMix('standard') };
-
-/** The chosen plants, type by type. Types with nothing chosen are left out. */
-export const chosenTypes = ({ size, plants }: FarmDesign) =>
-  typesFor(size).map((type) => ({ ...type, plants: type.plants.filter((plant) => plants.includes(plant)) })).filter((type) => type.plants.length);
+/** The chosen plants, category by category. Categories with nothing chosen are left out. */
+export const chosenTypes = (plot: PlotId, chosen: readonly string[]) =>
+  typesFor(plot).map((type) => ({ ...type, plants: type.plants.filter((plant) => chosen.includes(plant)) })).filter((type) => type.plants.length);
 
 /** One line for the team's email. */
-export const farmText = (farm: FarmDesign) =>
-  [farm.size === 'bigger' ? 'Bigger container' : 'Standard container', ...chosenTypes(farm).map(({ name, plants }) => `${name}: ${plants.join(', ')}`)].join('. ');
+export const farmText = (id: PlotId, chosen: readonly string[]) => {
+  const { size, place, growBox } = plotOf(id);
+  return [`${size} (${place})`, growBox, ...chosenTypes(id, chosen).map(({ name, plants }) => `${name}: ${plants.join(', ')}`)].join('. ');
+};
 
 type House = { name: string; text: string; img: PhotoName; alt: string };
 export const HOUSES: readonly House[] = [
@@ -80,7 +85,6 @@ export const HOME_EXTRAS: readonly Extra[] = [
   { name: 'Guest room' },
   { name: 'Home theatre' },
   { name: 'Garden gazebo' },
-  { name: 'Solar panels' },
 ];
 
 export type HomeDesign = { house: string; extras: readonly string[] } & Record<QuestionId, string>;
@@ -96,4 +100,7 @@ export function homeSentence(home: HomeDesign) {
 }
 
 /** One line for the team's email. */
-export const homeText = (home: HomeDesign) => homeSentence(home) + (home.extras.length ? ` Also: ${home.extras.join(', ')}.` : '');
+export const homeText = (id: PlotId, home: HomeDesign) => {
+  const { size, place, home: area } = plotOf(id);
+  return `${size} (${place}), home covering ${area}. ${homeSentence(home)} Solar-ready.${home.extras.length ? ` Also: ${home.extras.join(', ')}.` : ''}`;
+};

@@ -28,7 +28,7 @@ export function StudioPage({ title, lead, img, position, heading, intro, subject
         <div className="wrap join">
           <div className="join-copy">
             <h2>Send your {subject} to our team</h2>
-            <p>We will go through your choices with you in the first conversation. There is no obligation.</p>
+            <p>Your choices help us understand what people want. Sending them does not reserve a plot, and there is no obligation.</p>
             <NextSteps />
           </div>
           <LeadForm variant="member" button="Send my details" />

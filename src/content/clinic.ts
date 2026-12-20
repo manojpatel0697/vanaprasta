@@ -1,15 +1,15 @@
 export const CLINIC_FACTS = [
-  { value: '10 beds', label: 'in the first phase' },
-  { value: '15 beds', label: 'after the planned expansion' },
-  { value: '24 / 7', label: 'emergency triage' },
-  { value: 'Own road', label: 'and an independent ambulance bay' },
+  { value: '20 beds', label: 'in the current working plan' },
+  { value: 'Outpatient', label: 'care and basic diagnostics' },
+  { value: 'Triage', label: 'and stabilising before a transfer' },
+  { value: 'Own access', label: 'planned for ambulances' },
 ] as const;
 
 export const CLINIC_SERVICES = [
-  { title: 'Outpatient consultations', text: 'General medicine, preventive check-ups and follow-up care. No referral needed for a first visit.' },
-  { title: 'Basic diagnostics', text: 'Blood work, basic imaging and routine screening on site, so common tests do not need a trip to the city.' },
+  { title: 'Outpatient consultations', text: 'General medicine, preventive check-ups and follow-up care.' },
+  { title: 'Basic diagnostics', text: 'Blood work, basic imaging and routine screening, so common tests need fewer trips to the city.' },
   { title: 'Short-stay observation', text: 'A small ward for patients who need monitoring but not full hospital care.' },
-  { title: 'Emergency triage', text: 'A bay to assess and stabilise patients and arrange an ambulance to a larger hospital when needed.' },
+  { title: 'Emergency triage', text: 'A bay to assess and stabilise patients, and to arrange a transfer to a larger hospital when needed.' },
   { title: 'Preventive health', text: 'Health camps, vaccination drives, maternal and child health support, and long-term condition care.' },
-  { title: 'Community outreach', text: 'Regular health camps, health education and referral support in neighbouring villages.' },
+  { title: 'Community outreach', text: 'Health camps, health education and referral support in neighbouring villages.' },
 ] as const;
