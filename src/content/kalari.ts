@@ -5,7 +5,7 @@ export const KALARI_SECTIONS = [
   { id: 'warrior', label: 'The warrior within' },
   { id: 'practice', label: 'The practice' },
   { id: 'any-age', label: 'Seven or seventy' },
-  { id: 'wellness', label: 'Wellness' },
+  { id: 'wellness', label: 'Siddha & massage' },
   { id: 'films', label: 'Films' },
 ] as const;
 
@@ -34,9 +34,9 @@ export const KALARI_PRACTICE: PhotoCard[] = [
 ];
 
 export const KALARI_WELLNESS: PhotoCard[] = [
-  { img: 'kalari-herbs', alt: 'An older man holding a medicinal plant in a herb garden', title: 'The medicinal herb garden', text: 'Living knowledge of Siddha medicine, medicinal plants and traditional oils.' },
-  { img: 'kalari-oils', alt: 'A man grinding herbs with a stone mortar beside brass vessels', title: 'Traditional herbal preparations', text: 'Time-honoured oils and botanicals, prepared under qualified guidance.' },
-  { img: 'kalari-uzhichil', alt: 'A woman giving another woman a shoulder massage', title: 'Kalari Uzhichil', text: 'Traditional massage, Marma therapies and Siddha wellness practices.' },
+  { img: 'kalari-oils', alt: 'A man grinding herbs with a stone mortar beside brass vessels', title: 'Siddha treatment', text: 'Traditional Siddha therapies with time-honoured oils and botanicals, under qualified guidance.' },
+  { img: 'kalari-uzhichil', alt: 'A woman giving another woman a shoulder massage', title: 'Kalari massage', text: 'Kalari Uzhichil, the traditional Kalari massage, with Marma therapies.' },
+  { img: 'kalari-herbs', alt: 'An older man holding a medicinal plant in a herb garden', title: 'The medicinal herb garden', text: 'Medicinal plants grown on site for the Siddha oils and treatments.' },
 ];
 
 export const KALARI_FILMS: VideoTour[] = [

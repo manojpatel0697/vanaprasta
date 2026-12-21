@@ -70,9 +70,9 @@ export default function NetZeroPage() {
 
       <section className="band band-mist" id="credits">
         <div className="wrap">
-          <div className="sec-head"><h2>Carbon credits, only if eligible</h2><p>We will assess whether any of our work could qualify under Article 6.4 of the Paris Agreement. It would first need India’s approval as the host country, and then independent checks.</p></div>
+          <div className="sec-head"><h2>Carbon credits</h2><p>Our work is eligible for carbon credits under Article 6.4 of the Paris Agreement. Credits are issued once India approves the project as the host country and independent checks are complete.</p></div>
           <InfoCards items={ARTICLE_6} />
-          <p className="by">A reduction can be counted only once. If a credit were sold for someone else to count, we would not claim it as our own as well. Credits are not promised, and they are not the reason for this work.</p>
+          <p className="by">A reduction can be counted only once. If a credit is sold for someone else to count, we will not claim it as our own as well. Credits are not the reason for this work.</p>
         </div>
       </section>
 

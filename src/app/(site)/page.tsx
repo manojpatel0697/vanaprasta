@@ -29,7 +29,7 @@ const HOME_FAQ = MEMBER_FAQ.filter(({ q }) => HOME_QUESTIONS.includes(q));
 
 export const metadata = pageMetadata({
   title: 'Life @ Vanaprastha | A farming community for every age',
-  description: 'Vanaprastha is a planned farming community for young families, working adults, elders and people planning a second innings. See the ten parts of life here.',
+  description: 'Vanaprastha is a planned farming community for young families, working adults, elders and people planning a second innings. See the 10 verticals of life here.',
   path: '/', img: 'family',
 });
 
@@ -43,14 +43,14 @@ export default function HomePage() {
             <p className="eyebrow">Life @ Vanaprastha</p>
             <h1>Add life to your years.</h1>
             <p className="lead">A planned farming community where you can grow food, learn something new and live beside neighbours you know.</p>
-            <div className="hero-cta"><a className="btn btn-primary" href="#life">Explore the ten parts</a><PageLink className="btn btn-ghost" href="/eco-village">See the Eco Village</PageLink></div>
+            <div className="hero-cta"><a className="btn btn-primary" href="#life">Explore the 10 verticals</a><PageLink className="btn btn-ghost" href="/eco-village">See the Eco Village</PageLink></div>
           </div>
           <HeroReel />
         </section>
 
         <section className="band band-mist" id="life">
           <div className="wrap">
-            <div className="sec-head"><h2>Ten parts of life here</h2><p>Choose one to see what we are planning.</p></div>
+            <div className="sec-head"><h2>10 verticals of life here</h2><p>Choose one to see what we are planning.</p></div>
             <ul className="life">
               {VERTICALS.map(({ name, img, position, link }) => (
                 <li key={name}><PageLink href={link.href}><Photo img={img} alt="" sizes="(max-width: 960px) 50vw, 240px" style={{ objectPosition: position }} /><span>{name}</span></PageLink></li>
