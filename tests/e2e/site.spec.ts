@@ -139,7 +139,7 @@ test('the home banner lines up with the logo, and the questions lead to the full
   const left = async (selector: string) => (await page.locator(selector).first().boundingBox())!.x;
   expect(Math.abs(await left('.hero-hook h1') - await left('.nav .brand'))).toBeLessThanOrEqual(1);
   await page.getByText('Where will it be?').click();
-  await expect(page.getByText('Its location is still to be announced.')).toBeVisible();
+  await expect(page.getByText('at Doddenahalli, in Tumakuru district, Karnataka.', { exact: false })).toBeVisible();
   await page.getByRole('link', { name: 'See all questions' }).click();
   await expect(page).toHaveURL(/\/members#faq$/);
 });

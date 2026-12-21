@@ -40,7 +40,7 @@ export const LEGAL_LINKS = [
 export const PROJECT_PAGES: readonly string[] = ['/eco-village', '/kalari'];
 
 /** The only project announced so far. */
-export const FIRST_PROJECT = { name: 'Vanaprastha Eco Village', size: 'About 250 acres' } as const;
+export const FIRST_PROJECT = { name: 'Vanaprastha Eco Village', size: 'About 250 acres', place: 'Doddenahalli, Tumakuru, Karnataka' } as const;
 
 /** The two landing pages with their own enquiry forms. */
 export const JOIN_LINKS = [

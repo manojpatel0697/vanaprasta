@@ -9,7 +9,7 @@ const PAGES = [
   ['/concept', 'Our concept', 'The Prakriti philosophy, the ten verticals and Earth Nest homes.'],
   ['/philosophy', 'Our philosophy', 'A modern village with an ancient soul, open to every faith and culture.'],
   ['/projects', 'Our Projects', 'The first village, and what else is planned at Vanaprastha.'],
-  ['/eco-village', 'Eco Village', 'The first project: about 250 acres, 298 miniature farms, homes, a village square, an observatory and an Enchanted Forest of fireflies.'],
+  ['/eco-village', 'Eco Village', 'The first project: about 250 acres at Doddenahalli, Tumakuru, Karnataka, with miniature farms in four plot sizes, homes, a village square, an observatory and an Enchanted Forest of fireflies.'],
   ['/farm-studio', 'Farm Studio', 'Choose a plot size and plants, and see a farm take shape.'],
   ['/home-studio', 'Home Studio', 'Choose a terracotta, rammed earth or mud house and its rooms.'],
   ['/agri-startup-village', 'Agri Startup Village', 'A proposed food processing centre for enterprises by local women and farmers.'],

@@ -3,6 +3,7 @@ import type { PhotoName } from '@/lib/photos';
 
 export const VILLAGE_SECTIONS = [
   { id: 'plan', label: 'The plan' },
+  { id: 'map', label: 'Bird’s-eye plan' },
   { id: 'steps', label: 'Three steps' },
   { id: 'farms', label: 'Your farm' },
   { id: 'homes', label: 'Your home' },
@@ -17,9 +18,9 @@ export const VILLAGE_SECTIONS = [
 
 export const VILLAGE_FACTS = [
   { value: '250 acres', label: 'approximately, in the working plan' },
-  { value: '298', label: 'miniature farms planned' },
+  { value: 'One lake', label: 'at the heart of the village' },
   { value: '4 sizes', label: 'of plot, from 5.5 guntas to one acre' },
-  { value: 'Planning stage', label: 'location to be announced' },
+  { value: 'Doddenahalli', label: 'Tumakuru, Karnataka' },
 ] as const;
 
 export const OWNER_STEPS = [

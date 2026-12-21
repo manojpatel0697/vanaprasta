@@ -11,7 +11,7 @@ export const REEL = [
 
 export const STATS = [
   { value: 250, label: 'acres, approximately, in the working plan' },
-  { value: 298, label: 'miniature farms planned' },
+  { value: 1, label: 'village lake at the heart of the plan' },
   { value: 4, label: 'plot sizes, from 5.5 guntas to one acre' },
   { value: 10, label: 'connected verticals of village life' },
 ] as const;
