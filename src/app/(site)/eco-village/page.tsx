@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
   title: 'Vanaprastha Eco Village | Our first project',
-  description: 'Vanaprastha Eco Village is planned on about 250 acres, with 298 miniature farms, traditional homes, a lakeside village square and an observatory.',
+  description: 'Vanaprastha Eco Village is planned on about 250 acres, with 298 miniature farms, traditional homes, a lakeside village square, an observatory and an Enchanted Forest of fireflies.',
   path: '/eco-village', img: 'eco-village',
 });
 
@@ -96,7 +96,16 @@ export default function EcoVillagePage() {
         </div>
       </section>
 
-      <section className="band band-mist" id="work">
+      <section className="band band-mist" id="fireflies">
+        <Split img="fireflies" alt="A grandfather, his daughter and a small girl with a lantern on a forest path lit by fireflies">
+          <h2>The Enchanted Forest</h2>
+          <p>There was a time when we chased fireflies instead of deadlines, when the stars were our ceiling and the earth was our playground. Somewhere along the way, we forgot what it meant to stand still and marvel at a tiny light in the dark.</p>
+          <p>We dream of a forest where fireflies light up the night, where grandparents rediscover their childhood and grandchildren discover a world their grandparents once knew. Three generations, walking together beneath the same stars.</p>
+          <p className="by">Perhaps we cannot turn back the clock. <b>But we can bring back the magic.</b></p>
+        </Split>
+      </section>
+
+      <section className="band band-sage" id="work">
         <Split flip img="work-from-farm" alt="A woman working on a laptop on the veranda of a farm cottage">
           <h2>Work from the farm</h2>
           <p>Keep your career and live close to the land. High-speed internet is planned across the whole estate, using Wi-Fi and Li-Fi, which carries data over light.</p>

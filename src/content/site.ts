@@ -28,7 +28,7 @@ export const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
-export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/eco-village', label: 'Eco Village' }, { href: '/farm-studio', label: 'Farm Studio' }, { href: '/home-studio', label: 'Home Studio' }, { href: '/learning', label: 'Learning Beyond Classrooms' }, { href: '/philosophy', label: 'Our philosophy' }, { href: '/net-zero', label: 'Net zero' }, { href: '/journal', label: 'Journal' }] as const;
+export const EXPLORE_LINKS = [...NAV_LINKS, { href: '/eco-village', label: 'Eco Village' }, { href: '/farm-studio', label: 'Farm Studio' }, { href: '/home-studio', label: 'Home Studio' }, { href: '/learning', label: 'Learning Beyond Classrooms' }, { href: '/kalari', label: 'Kalari Centre' }, { href: '/philosophy', label: 'Our philosophy' }, { href: '/net-zero', label: 'Net zero' }, { href: '/journal', label: 'Journal' }] as const;
 
 export const LEGAL_LINKS = [
   { href: '/privacy', label: 'Privacy policy' },
@@ -37,7 +37,7 @@ export const LEGAL_LINKS = [
 ] as const;
 
 /** Pages that belong under Our Projects in the menu. */
-export const PROJECT_PAGES: readonly string[] = ['/eco-village'];
+export const PROJECT_PAGES: readonly string[] = ['/eco-village', '/kalari'];
 
 /** The only project announced so far. */
 export const FIRST_PROJECT = { name: 'Vanaprastha Eco Village', size: 'About 250 acres' } as const;

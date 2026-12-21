@@ -11,6 +11,7 @@ export const VILLAGE_SECTIONS = [
   { id: 'trail', label: 'Discovery Trail' },
   { id: 'square', label: 'Village square' },
   { id: 'sky-gallery', label: 'Observatory' },
+  { id: 'fireflies', label: 'Enchanted Forest' },
   { id: 'work', label: 'Work from the farm' },
 ] as const;
 
