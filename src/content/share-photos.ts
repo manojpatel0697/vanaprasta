@@ -3,7 +3,7 @@
  * so `npm run photos` makes a JPEG of each one. The pages themselves never load these.
  */
 export const SHARE_PHOTOS = [
-  'aerial', 'biochar', 'clinic-village', 'eco-village', 'family', 'farm-overview', 'farmer-training', 'home-rammed-earth', 'journal',
+  'aerial', 'biochar', 'clinic-village', 'eco-village', 'family', 'farm-overview', 'farmer-training', 'home-rammed-earth', 'journal', 'kalari-hall', 'fireflies',
   'lunch', 'pond', 'resort-garden', 'resort-lake', 'solar-floating', 'startup-village', 'terraces', 'trail', 'women-training',
 ] as const;
 

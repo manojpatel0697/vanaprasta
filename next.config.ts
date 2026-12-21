@@ -18,7 +18,8 @@ const csp = [
 ].join('; ');
 
 const config: NextConfig = {
-  output: 'standalone', // a folder that runs on its own, see scripts/package.mjs
+  // A folder that runs on its own on the Lightsail server, see scripts/package.mjs. Vercel, used for review copies, builds its own way.
+  output: process.env.VERCEL ? undefined : 'standalone',
   poweredByHeader: false,
   compress: false, // Caddy compresses, see infra/Caddyfile
   reactStrictMode: true,

@@ -14,7 +14,8 @@ export async function POST(request: Request) {
     const fields = Object.fromEntries(parsed.error.issues.map((i) => [i.path.join('.'), i.message]));
     return fail(400, 'Please check the form.', { fields });
   }
-  const visitor = request.headers.get('x-client-ip'); // set by infra/Caddyfile, never by the visitor
+  // Set by infra/Caddyfile on the server, or by Vercel on a review copy; never by the visitor.
+  const visitor = request.headers.get(process.env.VERCEL ? 'x-vercel-forwarded-for' : 'x-client-ip');
   if ((visitor && !withinLimit(ENQUIRIES, visitor)) || !withinLimit(ALL_ENQUIRIES, 'everyone')) return fail(429, 'Too many enquiries. Please try again in an hour.');
   try {
     await receiveEnquiry(parsed.data);
