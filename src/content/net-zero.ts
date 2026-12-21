@@ -20,7 +20,7 @@ export const AMBITION = [
 export const THREE_PARTS = [
   { title: 'Estate emissions', text: 'The footprint of the whole village, from construction to energy, travel, food and waste. We plan to measure it, cut it and show the progress.' },
   { title: 'Building certification', text: 'The Living Building Challenge assesses buildings, one by one. It would not certify the whole estate.' },
-  { title: 'Carbon credits', text: 'A separate route, only for work that proves eligible. It has its own rules, approvals and checks.' },
+  { title: 'Carbon credits', text: 'Our work is eligible for carbon credits. They follow a separate route, with its own rules, approvals and checks.' },
 ] as const;
 
 export const FOOTPRINT_STEPS = [
@@ -37,7 +37,7 @@ export const MORE_INFRASTRUCTURE = [
 
 export const ARTICLE_6 = [
   { title: 'Article 6.2', text: 'Countries can transfer emissions reductions to one another. The same reduction cannot count towards two countries’ climate targets.' },
-  { title: 'Article 6.4', text: 'Eligible projects can earn credits under a mechanism supervised by the United Nations, with the approval of the host country. This is the route we will assess.' },
+  { title: 'Article 6.4', text: 'Projects earn credits under a mechanism supervised by the United Nations, with the approval of the host country. This is the route we will follow.' },
   { title: 'Article 6.8', text: 'Countries can work together without trading credits, by sharing funding, technology and know-how. In the same spirit, we will share what we learn with families, farmers and schools.' },
 ] as const;
 

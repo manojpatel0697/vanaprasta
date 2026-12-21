@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
   title: 'Kalari Training & Wellness Centre | Vanaprastha',
-  description: 'Awaken the warrior within. A proposed two-acre Kalaripayattu training and wellness centre at Vanaprastha, for every age from seven to seventy.',
+  description: 'Awaken the warrior within. A proposed two-acre Kalaripayattu training and wellness centre at Vanaprastha, with Siddha treatment and Kalari massage, for every age from seven to seventy.',
   path: '/kalari', img: 'kalari-hall',
 });
 
@@ -47,7 +47,7 @@ export default function KalariPage() {
 
       <section className="band band-sage" id="wellness">
         <div className="wrap">
-          <div className="sec-head"><h2>Wellness and Siddha heritage</h2><p>Complementary care, not a medical cure. It is not a substitute for medical advice or care.</p></div>
+          <div className="sec-head"><h2>Siddha treatment and Kalari massage</h2><p>Part of the Kalari Village. Complementary care, not a medical cure, and not a substitute for medical advice or care.</p></div>
           <PhotoCards items={KALARI_WELLNESS} />
           <p className="by">We hope to nurture a culture of lifelong health and mindful living among the residents of Vanaprastha, and to share this ancient Indian wisdom with the world beyond our community.</p>
         </div>

@@ -66,7 +66,7 @@ test('the lead endpoint rejects bad requests and ignores bots', async ({ request
   expect(await (await request.get('/__outbox')).text()).not.toContain('Bot entry');
 });
 
-test('all ten parts of life are one tap from the top of the home page, before any form', async ({ page }) => {
+test('all 10 verticals of life are one tap from the top of the home page, before any form', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Add life to your years.');
   const parts = page.locator('#life a');

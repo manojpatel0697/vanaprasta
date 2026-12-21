@@ -1,4 +1,5 @@
 import { ClosingBand, FactBand, InfoCards, InnerPage, Split } from '@/components/site/InnerPage';
+import { PageLink } from '@/components/site/PageLink';
 import { CLINIC_FACTS, CLINIC_SERVICES } from '@/content/clinic';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -35,6 +36,14 @@ export default function ClinicPage() {
           <h2>Ready for an emergency</h2>
           <p>The clinic is planned with its own ambulance bay and direct road access, separate from the resort and the homes.</p>
           <p>Patients would be assessed and stabilised, then taken to a district or city hospital when they need more care.</p>
+        </Split>
+      </section>
+      <section className="band band-sage" id="kalari">
+        <Split img="kalari-hall" alt="Three generations practising Kalari stances together in a tiled training hall">
+          <h2>Kalari Village, on 2 acres</h2>
+          <p>Alongside the clinic, a two-acre Kalari Training and Wellness Centre is proposed, for Kalaripayattu, yoga and fitness at every age, from seven to seventy.</p>
+          <p>Siddha treatment and Kalari massage are planned inside the Kalari Village, as complementary care, never in place of medical advice.</p>
+          <PageLink className="btn btn-primary" href="/kalari">See the Kalari Village</PageLink>
         </Split>
       </section>
       <ClosingBand title="Support Namma Clinic" text="Interested in the project or a partnership? We would like to hear from you." href="/contact" label="Get in touch" />

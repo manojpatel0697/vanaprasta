@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, INSTAGRAM, SITE_URL } from '@/content/site';
 export const dynamic = 'force-static';
 
 const PAGES = [
-  ['/', 'Home', 'The ten parts of life at Vanaprastha, a day there, and the first village.'],
+  ['/', 'Home', 'The 10 verticals of life at Vanaprastha, a day there, and the first village.'],
   ['/concept', 'Our concept', 'The Prakriti philosophy, the ten verticals and Earth Nest homes.'],
   ['/philosophy', 'Our philosophy', 'A modern village with an ancient soul, open to every faith and culture.'],
   ['/projects', 'Our Projects', 'The first village, and what else is planned at Vanaprastha.'],
@@ -16,7 +16,7 @@ const PAGES = [
   ['/resort', 'Prakriti Resort', 'A proposed nature retreat on a working farm.'],
   ['/learning', 'Learning Beyond Classrooms', 'Proposed school visits led by farmers.'],
   ['/social-impact', 'Social impact', 'Training and shared enterprise for women and farmers.'],
-  ['/kalari', 'Kalari Training & Wellness Centre', 'A proposed two-acre Kalaripayattu and wellness centre for every age, from seven to seventy.'],
+  ['/kalari', 'Kalari Training & Wellness Centre', 'A proposed two-acre Kalaripayattu and wellness centre with Siddha treatment and Kalari massage, for every age from seven to seventy.'],
   ['/clinic', 'Namma Clinic', 'A proposed rural clinic for the community and neighbouring villages.'],
   ['/net-zero', 'Net zero', 'How the community plans to measure and cut its footprint.'],
   ['/journal', 'Journal', 'Notes on farming, homes and the way of living.'],

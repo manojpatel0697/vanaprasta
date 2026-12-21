@@ -13,7 +13,7 @@ export const STATS = [
   { value: 250, label: 'acres, approximately, in the working plan' },
   { value: 298, label: 'miniature farms planned' },
   { value: 4, label: 'plot sizes, from 5.5 guntas to one acre' },
-  { value: 10, label: 'connected parts of village life' },
+  { value: 10, label: 'connected verticals of village life' },
 ] as const;
 
 export const MODEL_STEPS = [
@@ -39,7 +39,7 @@ export const VERTICALS: Vertical[] = [
   { icon: 'agriculture', name: 'Farm-to-Table & Nammura Santhe', img: 'village-square', position: '50% 50%', text: 'A community café and a weekly market for fresh produce and local artisans.', includes: ['Community café', 'Fresh produce', 'Weekly market', 'Local artisans'], link: { href: '/eco-village#square', label: 'See the market' } },
   { icon: 'resort', name: 'Nature Retreat', img: 'resort-lake', position: '50% 50%', text: 'Prakriti Resort, a nature retreat proposed by the lake, for food, farm and family time.', includes: ['Farm stays', 'Regional food', 'Wellness experiences'], link: { href: '/resort', label: 'See Prakriti Resort' } },
   { icon: 'experiences', name: 'Learning Beyond Classrooms', img: 'farmer-training', position: '50% 40%', text: 'School visits led by farmers, with tent camps and nights under the stars.', includes: ['Farmer-led school programmes', 'Crop cycles', 'Tent camps', 'Stargazing'], link: { href: '/learning', label: 'See Learning Beyond Classrooms' } },
-  { icon: 'clinic', name: 'Health & Wellbeing', img: 'yoga', position: '50% 50%', text: 'The proposed Namma Clinic and Kalari centre, with yoga and outdoor fitness.', includes: ['Namma Clinic', 'Kalari centre', 'Yoga', 'Outdoor fitness'], link: { href: '/clinic', label: 'See Namma Clinic' } },
+  { icon: 'clinic', name: 'Health, Wellness & Fitness', img: 'yoga', position: '50% 50%', text: 'The proposed Namma Clinic and a 2-acre Kalari Village with Siddha treatment and massage, plus yoga and outdoor fitness.', includes: ['Namma Clinic', 'Kalari Village, 2 acres', 'Siddha treatment & Kalari massage', 'Yoga', 'Outdoor fitness'], link: { href: '/clinic', label: 'See Namma Clinic' } },
   { icon: 'adventure', name: 'Discovery Trail & Recreation', img: 'trail', position: '75% 30%', text: 'Walks with rest stops and outdoor gyms, and a separate route for electric ATVs.', includes: ['Walks', 'Rest stops', 'Outdoor gyms', 'Electric ATV route'], link: { href: '/eco-village#trail', label: 'See the trail' } },
   { icon: 'culture', name: 'Culture & Village Life', img: 'yakshagana', position: '50% 40%', text: 'Traditional games, Yakshagana and concerts in Nammura Square.', includes: ['Nammura Square', 'Traditional games', 'Yakshagana', 'Concerts'], link: { href: '/eco-village#square', label: 'See the village square' } },
   { icon: 'sun', name: 'Green Infrastructure', img: 'solar', position: '50% 50%', text: 'Clean energy, water and transport, with farmer-led biochar to feed the soil.', includes: ['Solar', 'Rainwater', 'Water reuse', 'Biogas', 'Farmer-led biochar', 'EV mobility', 'Connectivity'], link: { href: '/net-zero#infrastructure', label: 'See the green infrastructure' } },
